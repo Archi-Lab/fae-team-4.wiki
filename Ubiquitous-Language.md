@@ -1,7 +1,7 @@
 1. DVP = Dementiell veraenderte Person
-1e. PD = Person with Demetia
+1e. DP = Demented Person
 2. UV = Ungewoehnliches Verhalten
-2e. AB = Abnormal Behavior
+2e. UB = Unusual Behavior
 3. SN = Sprachnachricht
 3e. VM = Voice Message
 4. DN = Danke Nachricht
@@ -13,11 +13,11 @@
 7. AS Position = AS Position
 7e. CP Position = Contact Point Position (address)
 8. DVP Liste = Liste aller DVPs mit aktueller Position bzw Positionsverlauf der letzten x Minuten
-8e. PD list = list of all PD with their current position and the history of their position of the last x minutes
+8e. DP list = list of all PD with their current position and the history of their position of the last x minutes
 9. DVP Position = GPS-Position, an der sich die DVP befindet oder befunden hat
-9e. PD position = current or past GPS position of the PD
+9e. DP position = current or past GPS position of the DP
 10. Potentielle DVP(s) = DVP(s), die bei einem UV-Event infrage kommen bzw sich in den letzten x Minuten in der Nähe der AS aufgehalten haben oder aufhalten
-10e. Potential PD(s) = PD(s) to be considered during an AB-Event if they were near the CP during the last x minutes or are still there
+10e. Potential DP(s) = DP(s) to be considered during an AB-Event if they were near the CP during the last x minutes or are still there
 11. UV-Event = Wird ausgelöst sobald ein(e) MAS einen bestimmten Knopf drückt, um anzuzeigen, dass eine DVP UV aufweist
 11e. AB-Event = Triggered when a SCP pushes a specific button to notify that a PD shows AB
 12. DVP Bild = Ein Foto der DVP aus der Datenbank
@@ -25,4 +25,4 @@
 13. Bezugsperson (BP) = Eine nahestehende Person oder PflegerIn der DVP
 13e. Attachement Figure (AF) = A close person or nurse of the PD
 14. Hilfsbeduerftige DVP = Eine Liste der DVP(s), die nach der Bestaetigung der MAS bei einem UV-Event infrage kommen und deren Bezugspersonen kontaktiert werden.
-14e. Needy PD(s) = A  list of PD(s) that actually need help since he or she shows AB and the SCP has confirmed the situation
+14e. Needy DP(s) = A  list of DP(s) that actually need help since he or she shows AB and the SCP has confirmed the situation
