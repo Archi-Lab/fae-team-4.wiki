@@ -3,6 +3,6 @@
     1. [REST Beyond the Obvious Oliver Gierke](1.1-REST-Beyond-the-Obvious---Oliver-Gierke)
 3. [Design Entscheidungen](2-Design-Entscheidungen)
     1. [Bounded Context](Bounded-Context)
-    2. [Konzept API] (2.3-Konzept-APIs)
+    2. [Konzept APIs](2.3-Konzept-APIs)
 4. [Meeting](2.-Meeting)
 5. [Ubiquitous Language](Ubiquitous-Language)
