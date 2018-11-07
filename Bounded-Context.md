@@ -1,1 +1,1 @@
-[Bounded Context Image](https://drive.google.com/file/d/1NYIt9NDtbLZtHUIVPQX3lc0JOqTRrB6Z/view?usp=sharing)
+[[https://github.com/Archi-Lab/fae-team-4/blob/master/WikiAssets/ContextMap_071118.png|alt=Bounded Context Map]]
