@@ -28,34 +28,6 @@ Sprachnachricht der MAS abhören (durch BP)
 MAS Dankeschön-Nachricht senden
 Ggfs. Kommunikationskanal für MAS konfigurieren (fachl. Admin)
 
-**Mögliche Überlappungen mit anderen Subdomains: **
-* Behebung einer Notlage
-
-**Entities:**
-* Anlaufstelle
-* MAS
-* UV-Event mit Sprachnachricht und Danke-Nachricht (hat hilfsbedürftige DVPs)
-
-**Value Objects:**
-* DVP-Liste
-* potenzielle DVPs
-* hilfsbedürftige DVPs
-* DVP-Position
-* AS-Position
-* DVP-Bild
-* Sprachnachricht
-* Danke-Nachricht
-
-**Aggregates?** (not sure bout that)
-* Anlaufstelle (AS) - MAS - AS-Position
-* UV-Event - Sprachnachricht- Danke-Nachricht - DVP-Liste - potenzielle DVPs - hilfsbedürftige DVPs
-
-**Repositories:**
-* Anlaufstellen
-* Mitarbeiter
-* Events (mit Sprachnachrichten)
-* Danke-Nachricht
-
 ### Scenario:
 1. MAS drückt Button
 2. Liste aller DVPs von “Draußen Ortung” anfordern
