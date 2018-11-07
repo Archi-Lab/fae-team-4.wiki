@@ -4,5 +4,4 @@
 3. [Design Entscheidungen](2-Design-Entscheidungen)
     1. [Bounded Context](Bounded-Context)
     2. [Konzept APIs](2.3-Konzept-APIs)
-4. [Meeting](2.-Meeting)
-5. [Ubiquitous Language](Ubiquitous-Language)
+4. [Ubiquitous Language](Ubiquitous-Language)
