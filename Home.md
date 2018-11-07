@@ -70,7 +70,3 @@ Nur eine Person: Bestätigung durch ???
 8.	Liste der hilfsbedürftigen DVPs (UV-Event) an “Behebung einer Notlage” senden
 ...
 9.	Dankenachricht anzeigen. 	
-
-### Zwei Teams, ein Team pro Aggregate:
-* UV-Event: Florian, Jann, Selina: Donnerstag 15 Uhr
-* AS: David, Franzi, Sebastian: Mittwoch
