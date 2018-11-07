@@ -32,21 +32,49 @@ Sprachnachricht der MAS abhören (durch BP)
 MAS Dankeschön-Nachricht senden
 Ggfs. Kommunikationskanal für MAS konfigurieren (fachl. Admin)
 
+Mögliche Überlappung: 
+Ereignishistorie DVP
 
-Fragen:
-Wie wird DVP identifiziert? Welcher DVP ist gemeint, wenn MAS auf den Knopf drückt?
-oder über Standort: Welche DVP ist gerade in der Nähe der Anlaufstelle?
-evtl. zusätzlich über eingetragenen Anlaufstellen
-AS muss DVPs nicht kennen! Unser System muss selber herausfinden welche DVP gemeint ist
-Was passiert, wenn 2 DVPs zur gleichen Zeit bei AS sind?
-→  evtl. über ungewöhnliche Route abgleichen
-Wirklich nur ein Knopf? Ohne Auswahl der DVP?
-Schwierigkeit bzw Fehleranfälligkeit, wenn gemeinte DVP weiter weg läuft und eine andere DVP aber gerade näher an Anlaufstelle ist.
-→ evtl. alle benachrichtigen, lieber eine Falschmeldung als eine gar nicht melden
-ODER: Macht das die andere Gruppe? Gehört das zu einer anderen Subdomain?
-Oder bezieht sich das nur auf die Nachricht an die BP
-→ Am Freitag klären
-Verwaltet eine Anlaufstelle ALLE DVPs im Dorf oder nur bestimmte, also eingetragene? → Muss evtl mit AOK Fachbereich abgeklärt werden, aber vielleicht auch nicht relevant, weil AS DVPs nicht unbedingt registriert (kennen) haben muss.
-In unserer Subdomain sind Nachrichten auch enthalten
- Behebung einer Notlage kümmert sich um Nachricht.
-Was sind die “Kümmer-Services”? → generisch! Irgendein Service, der darauf anspringt
+Entities:
+* Anlaufstelle
+* MAS
+* UV-Event mit Sprachnachricht und Danke-Nachricht (hat hilfsbedürftige DVPs)
+
+Value Object:
+* DVP-Liste
+* potenzielle DVPs
+* hilfsbedürftige DVPs
+* DVP-Position
+* AS-Position
+* DVP-Bild
+* Sprachnachricht
+* Danke-Nachricht
+
+Aggregates? (not sure bout that)
+* Anlaufstelle (AS) - MAS - AS-Position
+* UV-Event - Sprachnachricht- Danke-Nachricht - DVP-Liste - potenzielle DVPs - hilfsbedürftige DVPs
+
+Repository:
+* Anlaufstellen
+* Mitarbeiter
+* Events (mit Sprachnachrichten)
+* Danke-Nachricht
+
+Scenario:	
+1. MAS drückt Button
+2. Liste aller DVPs von “Draußen Ortung” anfordern
+3. Liste aller DVPs filtern anhand des Umkreises um AS und 1 Min.
+		=> Potentielle DVPs
+4.	Bilder der potentiellen DVPs von “DVP Service” anfordern
+5. 	Bilder der potentiellen DVPs anzeigen und Auswahl durch MAS
+Button: “Keine Ahnung”
+Nur eine Person: Bestätigung durch ???
+6.	Sprachnachricht aufnehmen
+7.	Liste der hilfsbedürftigen DVPs erstellen
+8.	Liste der hilfsbedürftigen DVPs (UV-Event) an “Behebung einer Notlage” senden
+...
+9.	Dankenachricht anzeigen. 	
+
+Zwei Teams, ein Team pro Aggregate:
+* UV-Event: Florian, Jann, Selina: Donnerstag 15 Uhr
+* AS: David, Franzi, Sebastian: Mittwoch
