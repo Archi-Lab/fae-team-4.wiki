@@ -1,8 +1,8 @@
 ### Gastvorträge
 In das Modul Fachspezifischer Architekturentwurf ist im WS18/19 externe Expertise eingebunden. Einige Themen des Moduls werden den Studierenden von Gastreferenten nahegebracht.
 
-In einer Zusammenfassung schreibt jedes Subteam die aus ihrer Sicht zentralen Erkenntnisse auf. 
+Jedes Subteam hat die Aufgabe die aus ihrer Sicht zentralen Erkenntnisse zusammenzufassen. 
 
 Unsere Zusammenfassungen:
-1. 02.10.2018 - Oliver Gierke: REST Beyond the Obvious
+1. [Oliver Gierke: REST Beyond the Obvious (02.10.2018)](1.1-Oliver-Gierke%3A-REST-Beyond-the-Obvious)
  
