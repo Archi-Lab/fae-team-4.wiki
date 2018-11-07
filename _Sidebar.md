@@ -1,5 +1,5 @@
 1. [Home](Home)
-2. [Vorträge](1-Vorträge)
+2. [Gastvorträge](1-Gastvorträge)
     1. [Oliver Gierke: REST Beyond the Obvious](1.1-Oliver-Gierke%3A-REST-Beyond-the-Obvious)
 3. [Design Entscheidungen](2-Design-Entscheidungen)
     1. [Bounded Context](2.1-Bounded-Context)
