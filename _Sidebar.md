@@ -1,6 +1,6 @@
 1. [Home](Home)
 2. [Vorträge](1-Vorträge)
-    1. [Oliver Gierke: REST Beyond the Obvious ](1.1-Oliver-Gierke:---REST-Beyond-the-Obvious)
+    1. [Oliver Gierke: REST Beyond the Obvious](1.1-Oliver-Gierke:---REST-Beyond-the-Obvious)
 3. [Design Entscheidungen](2-Design-Entscheidungen)
     1. [Bounded Context](2.1-Bounded-Context)
     2. [Konzept APIs](2.2-Konzept-APIs)
