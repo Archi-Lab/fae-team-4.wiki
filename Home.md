@@ -1,12 +1,8 @@
-Welcome to the fae-team-4 wiki!
+# Willkommen im FAE-Team-4-WIKI!
 
-Our team is responsible for "Ungewoehnliches Verhalten", abnormal behavior of the DVP, a person with dementia (PD).
-1. Requirements: The requirements determined to be fullfilled in the course of this project and the lecture of FAE at the Technical University of Cologne (TH Köln) .
-2. Ubiquitous Language: Find words and expressions used within this project.
-3. 
+Unser Team ist für das "Ungewoehnliche Verhalten" der DVP verantwortlich, oder besser gesagt dafür, dass, wenn ungewöhnliches Verhalten von Anlaufstellen bemerkt wird, dieses entsprechend gemeldet werden kann.
 
-
-Gruppe UV “Ungewöhnliches Verhalten”
+**Mitglieder der Gruppe UV “Ungewöhnliches Verhalten”**
 
 * Jann
 * Franzi
@@ -15,11 +11,11 @@ Gruppe UV “Ungewöhnliches Verhalten”
 * Selina
 * Sebastian
 
-Diese Subdomäne hat folg. Mission:
+**Diese Subdomäne hat folg. Mission:**
 Die DVP scheint sich ungewöhnlich zu verhalten. Dies wird als Event versandt, so dass die zuständigen „Kümmer-Services“ handeln können.
 Der Fokus liegt darauf, einem Stadtteil-Netzwerk (z.B. Bäckerei-Verkäuferin) eine schnelle Meldung zu ermöglichen.
 
-Leitfragen:
+**Leitfragen:**
 Wirkt eine Person verwirrt und hilfsbedürftig?
 (Ich kann gerade selbst nicht helfen, aber ich kann mit kurzer Sprachnachricht Bescheid geben.)
 An welchem Ort ist das ungewöhnliche Verhalten aufgefallen?
@@ -32,15 +28,15 @@ Sprachnachricht der MAS abhören (durch BP)
 MAS Dankeschön-Nachricht senden
 Ggfs. Kommunikationskanal für MAS konfigurieren (fachl. Admin)
 
-Mögliche Überlappung: 
-Ereignishistorie DVP
+**Mögliche Überlappungen mit anderen Subdomains: **
+* Behebung einer Notlage
 
-Entities:
+**Entities:**
 * Anlaufstelle
 * MAS
 * UV-Event mit Sprachnachricht und Danke-Nachricht (hat hilfsbedürftige DVPs)
 
-Value Object:
+**Value Objects:**
 * DVP-Liste
 * potenzielle DVPs
 * hilfsbedürftige DVPs
@@ -50,17 +46,17 @@ Value Object:
 * Sprachnachricht
 * Danke-Nachricht
 
-Aggregates? (not sure bout that)
+**Aggregates?** (not sure bout that)
 * Anlaufstelle (AS) - MAS - AS-Position
 * UV-Event - Sprachnachricht- Danke-Nachricht - DVP-Liste - potenzielle DVPs - hilfsbedürftige DVPs
 
-Repository:
+**Repositories:**
 * Anlaufstellen
 * Mitarbeiter
 * Events (mit Sprachnachrichten)
 * Danke-Nachricht
 
-Scenario:	
+### Scenario:
 1. MAS drückt Button
 2. Liste aller DVPs von “Draußen Ortung” anfordern
 3. Liste aller DVPs filtern anhand des Umkreises um AS und 1 Min.
@@ -75,6 +71,6 @@ Nur eine Person: Bestätigung durch ???
 ...
 9.	Dankenachricht anzeigen. 	
 
-Zwei Teams, ein Team pro Aggregate:
+### Zwei Teams, ein Team pro Aggregate:
 * UV-Event: Florian, Jann, Selina: Donnerstag 15 Uhr
 * AS: David, Franzi, Sebastian: Mittwoch
