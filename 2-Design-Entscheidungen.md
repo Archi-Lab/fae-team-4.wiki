@@ -5,5 +5,6 @@ Unsere Design Entscheidung
 
 ## 9.11
 - Bounded Context überarbeitet ([Version 4](2.1-Bounded-Context#version-4))
-  - Aggregate zur Speicherung der letzten Positionen aller DVPs hinzugefügt
+  - Aggregate zur Speicherung der letzten Positionen aller DVPs hinzugefügt (DVP-Positions-Historie)
 - Zustandsdiagramm erstellt
+- API überarbeiten (Neuer Service: DVP-Positions-Historie)
