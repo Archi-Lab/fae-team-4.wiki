@@ -16,17 +16,17 @@ Die DVP scheint sich ungewöhnlich zu verhalten. Dies wird als Event versandt, s
 Der Fokus liegt darauf, einem Stadtteil-Netzwerk (z.B. Bäckerei-Verkäuferin) eine schnelle Meldung zu ermöglichen.
 
 **Leitfragen:**
-Wirkt eine Person verwirrt und hilfsbedürftig?
-(Ich kann gerade selbst nicht helfen, aber ich kann mit kurzer Sprachnachricht Bescheid geben.)
-An welchem Ort ist das ungewöhnliche Verhalten aufgefallen?
-Use Cases (rot = nicht im Lastenheft)
-Anlaufstellen verwalten (CRUD)
-Mitarbeiter/in einer Anlaufstelle (MAS) kann durch einfachen Knopfdruck melden „verwirrte / hilfsbedürftige Person“
-MAS kann zusätzlich mit einem Tastendruck Sprachnachricht übermitteln I2_UC17
-Letzten Aufenthaltsort und Kontaktdaten einer Anlaufstelle (AS) anfragen (durch BP, zur direkten Nachfrage)
-Sprachnachricht der MAS abhören (durch BP) 
-MAS Dankeschön-Nachricht senden
-Ggfs. Kommunikationskanal für MAS konfigurieren (fachl. Admin)
+* Wirkt eine Person verwirrt und hilfsbedürftig? (Ich kann gerade selbst nicht helfen, aber ich kann mit kurzer Sprachnachricht Bescheid geben.)
+* An welchem Ort ist das ungewöhnliche Verhalten aufgefallen?
+
+**Use Cases (rot = nicht im Lastenheft)**
+* Anlaufstellen verwalten (CRUD)
+* Mitarbeiter/in einer Anlaufstelle (MAS) kann durch einfachen Knopfdruck melden „verwirrte / hilfsbedürftige Person“
+* MAS kann zusätzlich mit einem Tastendruck Sprachnachricht übermitteln I2_UC17
+* Letzten Aufenthaltsort und Kontaktdaten einer Anlaufstelle (AS) anfragen (durch BP, zur direkten Nachfrage)
+* Sprachnachricht der MAS abhören (durch BP) 
+* MAS Dankeschön-Nachricht senden
+* Ggfs. Kommunikationskanal für MAS konfigurieren (fachl. Admin)
 
 ### Scenario:
 1. MAS drückt Button
