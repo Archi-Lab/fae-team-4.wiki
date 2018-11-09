@@ -29,16 +29,15 @@ Der Fokus liegt darauf, einem Stadtteil-Netzwerk (z.B. Bäckerei-Verkäuferin) e
 * Ggfs. Kommunikationskanal für MAS konfigurieren (fachl. Admin)
 
 ### Scenario:
-1. MAS drückt Button
+1. MAS drückt Button in einer Handy-App
 2. Liste aller DVPs von “Draußen Ortung” anfordern
 3. Liste aller DVPs filtern anhand des Umkreises um AS und 1 Min.
 		=> Potentielle DVPs
-4.	Bilder der potentiellen DVPs von “DVP Service” anfordern
-5. 	Bilder der potentiellen DVPs anzeigen und Auswahl durch MAS
+4.	Bilder der potentiellen DVPs von “DVP Subdomain” anfordern
+5. 	Bilder der potentiellen DVPs anzeigen und Auswahl mehrere Bilder durch MAS
 Button: “Keine Ahnung”
-Nur eine Person: Bestätigung durch ???
 6.	Sprachnachricht aufnehmen
 7.	Liste der hilfsbedürftigen DVPs erstellen
 8.	Liste der hilfsbedürftigen DVPs (UV-Event) an “Behebung einer Notlage” senden
 ...
-9.	Dankenachricht anzeigen. 	
+9.	generische Dankenachricht anzeigen. 	
