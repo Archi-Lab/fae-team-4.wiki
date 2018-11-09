@@ -4,4 +4,5 @@
 3. [Design Entscheidungen](2-Design-Entscheidungen)
     1. [Bounded Context](2.1-Bounded-Context)
     2. [Konzept APIs](2.2-Konzept-APIs)
+    3. [Zustandsdiagramm](2.3-Zustandsdiagramm)
 4. [Ubiquitous Language](3.-Ubiquitous-Language)
