@@ -3,7 +3,7 @@ Unsere Design Entscheidung
 1. [Bounded Context](2.1-Bounded-Context)
 2. [Konzept APIs](2.2-Konzept-APIs)
 
--- 9.11
+## 9.11
 - Bounded Context überarbeitet (Version 4. siehe Seite)
   - Aggregate zur Speicherung der letzten Positionen aller DVPs hinzugefügt
 - Zustandsdiagramm erstellt
