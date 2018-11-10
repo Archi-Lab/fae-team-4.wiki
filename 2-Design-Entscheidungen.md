@@ -6,7 +6,7 @@
 - Bounded Context überarbeitet ([Version 4](2.1-Bounded-Context#version-4))
   - Aggregate zur Speicherung der letzten Positionen aller DVPs hinzugefügt (DVP-Positions-Historie)
   - Service "Hilfebedürftige DVP herausfinden" aufgrund des neuen Aggregates irrelevant. Daher wurde der Service aus dem Bounded Context entfernt.
-- Konzept REST API überarbeitet 
+- Konzept REST API überarbeitet ([Konzept API](2.2-Konzept-APIs))
   - Neuen Microservice, der eine Historie der DVP Positionen beinhaltet, in REST Konzept integriert
   - Service "Hilfebedürftige DVP herausfinden" aus Konzept herausgenommen
   - Zustandsdiagramm basierend auf einem Scenario erstellt ([Zustandsdiagramm einsehen](2.3-Zustandsdiagramm))
