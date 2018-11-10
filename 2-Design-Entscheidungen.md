@@ -14,16 +14,16 @@
 
 ### 02.11.2018
 - Bounded Context überarbeitet ([Version 3](2.1-Bounded-Context#version-3))
-- Wechsel der Implementierungssprache
-Um keinen Zwiespalt zwischen Ubiquitous Language und unserem Code zu haben, erfolgte ein Wechsel der Implementierungssprache vom Englischen ins Deutsche. 
-- Konzept REST API erstellt 
+- Wechsel der Sprache im Code     
+Um keinen Zwiespalt zwischen Ubiquitous Language und unserem Code zu haben, erfolgte ein Wechsel der Sprache vom Englischen ins Deutsche. 
+- Konzept REST API erstellt   
 Die bisher angedachten Geschäftsprozesse wurden skizziert. Die Dokumentation der Entwürfe für "Anlaufstelle", "UV-Ereignis" und "Hilfebedürftige DVP herausfinden" geschah in tabellarischer Form.
   
 ### 26.10.2018
 - Bounded Context überarbeitet ([Version 2](2.1-Bounded-Context#version-2))
-- Beginn Implementierung der Mircoservices: Anlaufstelle und UV-Event  
+- Beginn Implementierung der Mircoservices: Anlaufstelle und UV-Event   
 Auf Basis unseres Bounded Context haben wir eine erste Version unseres Domain-Layers erstellt. Die Microservices werden in Spring Boot implementiert. Eine Persisitierung der Domänenklassen erfolgt mit JPA Notationen. Die Implementierung erfolgt in englisch. 
-- Scenario erstellt ([Scenario einsehen](https://github.com/Archi-Lab/fae-team-4/wiki#scenario)) 
+- Scenario erstellt ([Scenario einsehen](https://github.com/Archi-Lab/fae-team-4/wiki#scenario))      
 Das Scenario, für welches unser Team "Ungewöhnliches Verhalten" zuständig ist, haben wir in einer Schritt-für-Schritt Anleitung schriftlich festgehalten.  
 
 ### 19.10.2018
