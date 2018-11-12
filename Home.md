@@ -1,43 +1,50 @@
 # Willkommen im FAE-Team-4-WIKI!
 
-Unser Team ist für das "Ungewoehnliche Verhalten" der DVP verantwortlich, oder besser gesagt dafür, dass, wenn ungewöhnliches Verhalten von Anlaufstellen bemerkt wird, dieses entsprechend gemeldet werden kann.
+Unser Team ist für die Subdomäne "Ungewöhnliche Verhalten" verantwortlich. Unsere Aufgabe ist es, eine Möglichkeit zu schaffen, ungewöhnliches Verhalten von DVPs schnellstmöglich der entsprechenden Bezugsperson zu melden. Um diese schnelle Meldung möglich zu machen, wird ein Stadtteil-Netzwerk aus Anlaufstellen (z.B. Bäckereien oder Supermärkten) und deren Mitarbeitern aufgebaut. Wenn ein Mitarbeiter ein ungewöhnliches Verhalten einer DVP bemerkt, kann dieses entsprechend gemeldet werden. 
 
 **Mitglieder der Gruppe UV “Ungewöhnliches Verhalten”**
 
-* Jann
-* Franzi
 * David
 * Florian
-* Selina
+* Franzi
+* Jann
 * Sebastian
+* Selina
 
-**Diese Subdomäne hat folg. Mission:**
+## Beschreibung
+
+### Diese Subdomäne hat folgende Mission:
+
 Die DVP scheint sich ungewöhnlich zu verhalten. Dies wird als Event versandt, so dass die zuständigen „Kümmer-Services“ handeln können.
 Der Fokus liegt darauf, einem Stadtteil-Netzwerk (z.B. Bäckerei-Verkäuferin) eine schnelle Meldung zu ermöglichen.
 
-**Leitfragen:**
+### Leitfragen:
 * Wirkt eine Person verwirrt und hilfsbedürftig? (Ich kann gerade selbst nicht helfen, aber ich kann mit kurzer Sprachnachricht Bescheid geben.)
 * An welchem Ort ist das ungewöhnliche Verhalten aufgefallen?
 
-**Use Cases (rot = nicht im Lastenheft)**
+### Use Cases
 * Anlaufstellen verwalten (CRUD)
 * Mitarbeiter/in einer Anlaufstelle (MAS) kann durch einfachen Knopfdruck melden „verwirrte / hilfsbedürftige Person“
-* MAS kann zusätzlich mit einem Tastendruck Sprachnachricht übermitteln I2_UC17
+* MAS kann zusätzlich mit einem Tastendruck Sprachnachricht übermitteln (I2_UC17)
 * Letzten Aufenthaltsort und Kontaktdaten einer Anlaufstelle (AS) anfragen (durch BP, zur direkten Nachfrage)
 * Sprachnachricht der MAS abhören (durch BP) 
 * MAS Dankeschön-Nachricht senden
 * Ggfs. Kommunikationskanal für MAS konfigurieren (fachl. Admin)
 
-### Scenario:
-1. MAS drückt Button in einer Handy-App
-2. Liste aller DVPs von “Draußen Ortung” anfordern
-3. Liste aller DVPs filtern anhand des Umkreises um AS und 1 Min.
-		=> Potentielle DVPs
-4.	Bilder der potentiellen DVPs von “DVP Subdomain” anfordern
-5. 	Bilder der potentiellen DVPs anzeigen und Auswahl mehrere Bilder durch MAS
-Button: “Keine Ahnung”
-6.	Sprachnachricht aufnehmen
-7.	Liste der hilfsbedürftigen DVPs erstellen
-8.	Liste der hilfsbedürftigen DVPs (UV-Event) an “Behebung einer Notlage” senden
+## Szenario:
+
+### Fachliche Sicht
+* MAS drückt Button in einer Handy-App, weil sich eine ältere Person merkwürdig verhält. System prüft anhand der von „Draußen-Ortung“ empfangenen Location-Events und der Position der AS, ob das eine DVP sein kann. Wenn sich eine oder mehrere DVPs finden, auf die das zutrifft, dann werden diese Bilder auf der Handy-App darstellt.
+* Die MAS bestätigt durch Klicken eines oder mehrerer Bilder, dass es sich um diese DVP handeln kann. Daraufhin wird vom System ein Ereignis „Ungewöhnliches Verhalten“ mit den/der DVP-ID ausgelöst.
+* Nach Auflösung der Notlage wird auf dem Handy eine generische Dankenachricht an die MAS angezeigt.
+
+### Technische Sicht
+1. Die MAS drückt den Button auf ihrer Handy-App
+2. Eine Liste aller DVPs, die sich innerhalb der letzten Minute im Umkreis der Anlaufstelle befunden haben, wird zusammengestellt (Potentielle DVPs)
+3.	Die Bilder der potentiellen DVPs werden von der Subdomäne “DVP” angefordert
+4. 	Der MAS werden die Bilder der potentiellen DVPs angezeigt. Diese wählt die Bilder (0 bis n) aus, die augenscheinlich die verwirrte DVP darstellen könnte
+5.	Ausgewählte DVPs werden in einer Liste zusammengefasst (hilfsbedürftigen DVPs) 
+6.	Eine Sprachnachricht kann optional von der MAS aufgenommen werden
+7.	Die Liste der hilfsbedürftigen DVPs wird gemeinsam mit der Sprachnachricht (UV-Event) an die Subdomäne “Behebung einer Notlage” versandt.
 ...
-9.	generische Dankenachricht anzeigen. 	
+8.	Die Subdomäne "Behebung einer Notlage" schickt eine generische Danke-Nachricht, sobald die entsprechenden Bezugspersonen informiert wurden, die der MAS angezeigt wird. 	
