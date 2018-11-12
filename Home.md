@@ -46,5 +46,4 @@ Der Fokus liegt darauf, einem Stadtteil-Netzwerk (z.B. Bäckerei-Verkäuferin) e
 5.	Ausgewählte DVPs werden in einer Liste zusammengefasst (hilfsbedürftigen DVPs) 
 6.	Eine Sprachnachricht kann optional von der MAS aufgenommen werden
 7.	Die Liste der hilfsbedürftigen DVPs wird gemeinsam mit der Sprachnachricht (UV-Event) an die Subdomäne “Behebung einer Notlage” versandt.
-...
 8.	Die Subdomäne "Behebung einer Notlage" schickt eine generische Danke-Nachricht, sobald die entsprechenden Bezugspersonen informiert wurden, die der MAS angezeigt wird. 	
