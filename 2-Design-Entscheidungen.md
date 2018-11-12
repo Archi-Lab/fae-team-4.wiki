@@ -9,7 +9,7 @@
 - Konzept REST API überarbeitet ([Konzept API](2.2-Konzept-APIs))
   - Neuen Microservice, der eine Historie der DVP Positionen beinhaltet, in REST Konzept integriert
   - Service "Hilfebedürftige DVP herausfinden" aus Konzept herausgenommen
-  - Zustandsdiagramm basierend auf einem Scenario erstellt ([Zustandsdiagramm einsehen](2.3-Zustandsdiagramm))
+  - Zustandsdiagramm basierend auf einem Szenario erstellt ([Zustandsdiagramm einsehen](2.3-Zustandsdiagramm))
 - Umsetzung des API Konzepts im Code
 
 ### 02.11.2018
@@ -23,8 +23,8 @@ Die bisher angedachten Geschäftsprozesse wurden skizziert. Die Dokumentation de
 - Bounded Context überarbeitet ([Version 2](2.1-Bounded-Context#version-2))
 - Beginn Implementierung der Mircoservices: Anlaufstelle und UV-Event   
 Auf Basis unseres Bounded Context haben wir eine erste Version unseres Domain-Layers erstellt. Die Microservices werden in Spring Boot implementiert. Eine Persisitierung der Domänenklassen erfolgt mit JPA Notationen. Die Implementierung erfolgt in englisch. 
-- Scenario erstellt ([Scenario einsehen](https://github.com/Archi-Lab/fae-team-4/wiki#scenario))      
-Das Scenario, für welches unser Team "Ungewöhnliches Verhalten" zuständig ist, haben wir in einer Schritt-für-Schritt Anleitung schriftlich festgehalten.  
+- Szenario erstellt ([Szenario einsehen](https://github.com/Archi-Lab/fae-team-4/wiki#szenario))      
+Das Szenario, für welches unser Team "Ungewöhnliches Verhalten" zuständig ist, haben wir in einer Schritt-für-Schritt Anleitung schriftlich festgehalten.  
 
 ### 19.10.2018
 - Bounded Context erstellt ([Version 1](2.1-Bounded-Context#version-1))
