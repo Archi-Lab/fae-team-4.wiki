@@ -1,6 +1,6 @@
 # Willkommen im FAE-Team-4-WIKI!
 
-Unser Team ist für die Subdomäne "Ungewöhnliche Verhalten" verantwortlich. Unsere Aufgabe ist es, eine Möglichkeit zu schaffen, ungewöhnliches Verhalten von DVPs schnellstmöglich der entsprechenden Bezugsperson zu melden. Um diese schnelle Meldung möglich zu machen, wird ein Stadtteil-Netzwerk aus Anlaufstellen (z.B. Bäckereien oder Supermärkten) und deren Mitarbeitern aufgebaut. Wenn ein Mitarbeiter ein ungewöhnliches Verhalten einer DVP bemerkt, kann dieses entsprechend gemeldet werden. 
+Unser Team ist für die Subdomäne "Ungewöhnliches Verhalten" verantwortlich. Unsere Aufgabe ist es, eine Möglichkeit zu schaffen, ungewöhnliches Verhalten von DVPs schnellstmöglich der entsprechenden Bezugsperson zu melden. Um diese schnelle Meldung möglich zu machen, wird ein Stadtteil-Netzwerk aus Anlaufstellen (z.B. Bäckereien oder Supermärkten) und deren Mitarbeitern aufgebaut. Wenn ein Mitarbeiter ein ungewöhnliches Verhalten einer DVP bemerkt, kann dieses entsprechend gemeldet werden. 
 
 **Mitglieder der Gruppe UV “Ungewöhnliches Verhalten”**
 
