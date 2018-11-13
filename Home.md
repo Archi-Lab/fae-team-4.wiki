@@ -42,8 +42,8 @@ Der Fokus liegt darauf, einem Stadtteil-Netzwerk (z.B. Bäckerei-Verkäuferin) e
 1. Die MAS drückt den Button auf ihrer Handy-App
 2. Eine Liste aller DVPs, die sich innerhalb der letzten Minute im Umkreis der Anlaufstelle befunden haben, wird zusammengestellt (Potentielle DVPs)
 3.	Die Bilder der potentiellen DVPs werden von der Subdomäne “DVP” angefordert
-4. 	Der MAS werden die Bilder der potentiellen DVPs angezeigt. Diese wählt die Bilder (0 bis n) aus, die augenscheinlich die verwirrte DVP darstellen könnte
+4. 	Der MAS werden die Bilder der potentiellen DVPs angezeigt. Diese wählt die Bilder (0 bis n) aus, die augenscheinlich die verwirrte DVP darstellen könnte(n)
 5.	Ausgewählte DVPs werden in einer Liste zusammengefasst (hilfsbedürftigen DVPs) 
-6.	Eine Sprachnachricht kann optional von der MAS aufgenommen werden
+6.	Eine Sprachnachricht kann optional von der MAS aufgenommen werden. MAS bestätigt die Auswahl und versendet somit das UV-Ereignis.
 7.	Die Liste der hilfsbedürftigen DVPs wird gemeinsam mit der Sprachnachricht (UV-Event) an die Subdomäne “Behebung einer Notlage” versandt.
 8.	Die Subdomäne "Behebung einer Notlage" schickt eine generische Danke-Nachricht, sobald die entsprechenden Bezugspersonen informiert wurden, die der MAS angezeigt wird. 	
