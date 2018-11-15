@@ -1,6 +1,6 @@
 ## Version 4
 Bei den vorherigen Versionen wurde angenommen, dass die Subdomäne "Draußen-Ortung" die Positionen aller DVPs nachhält und diese dort angefragt werden können. Jedoch verteilt die Subdomäne die Positionen der DVPs in Form von Events. Das bedeutet, dass die "Draußen-Ortung" bei jeder Positionsänderung eines DVPs ein Event feuert.
-Aus diesem Grund musste ein neues Aggregat "DVP" hinzugefügt werden. Aus diesem Aggregat wird ein Service resultieren, welcher die einkommenden Events verarbeitet und für jede DVP eine Positionsliste pflegt. Auch die Funktionalität der Filterung anhand von Positionen wurde in diesem neuen Service integriert, sodass der bisher existierende Service "Hilfebedürftige DVP herausfinden" irrelevant geworden ist.
+Aus diesem Grund musste ein neues Aggregat "DVP" hinzugefügt werden. Aus diesem Aggregat wird ein Service resultieren, welcher die einkommenden Events verarbeitet und für jede DVP eine Positionsliste pflegt. Eine Positionsliste enthält dabei historisierte Positionsangaben einer DVP über einen Zeitraum, welcher einige Minuten umfasst. Historisierte Positionsangaben werden aus dem Grund benötigt, dass sich auffällig verhaltende DVPs wieder von einer Anlaufstelle wegbewegen könnten, bis eine MAS ein UV-Ereignis auslöst. Diese könnten ohne Historisieren nicht korrekt identifiziert werden. Auch die Funktionalität der Filterung anhand von Positionen wurde in diesen neuen Service integriert, sodass der bisher existierende Service "Hilfebedürftige DVP herausfinden" irrelevant geworden ist.
 
 **Entities:**
 * Anlaufstelle
@@ -89,11 +89,11 @@ Mithilfe der Darstellung als „Bounded Context“ kann ein fachlicher Eindruck 
 
 Die Subdomäne „Ungewöhnliches Verhalten“ erlaubt es Mitarbeitern von Anlaufstellen ungewöhnliches Verhalten von dementiell Veränderten zu melden, sodass die dementsprechende Bezugspersonen im Anschluss benachrichtigt werden. Zusätzlich zur Meldung des ungewöhnlichen Verhaltens kann der Mitarbeiter eine Sprachnachricht aufnehmen. Der genaue Ablauf der Meldung kann [hier](https://github.com/Archi-Lab/fae-team-4/wiki#szenario) eingesehen werden.  
 
-Insgesamt drei Überlappungen zu anderen Bounded Contexten wurden ermittelt. Die DVPs mit ihren Positionsdaten werden von der Subdomäne „Draußen-Ortung“ bezogen. Hier wird die Überlappung nach dem Customer/Supplier Prinzip geregelt. Der Bounded Context der Subdomäne „Draußen-Ortung“ stellt dabei den Supplier. Unsere Subdomäne stellt somit nur Anforderungen über Änderungen und Erweiterungen.
+Insgesamt drei Überlappungen zu anderen Bounded Contexten wurden ermittelt. Die DVPs mit ihren Positionsdaten werden von der Subdomäne „Draußen-Ortung“ bezogen. Hier wird die Überlappung nach dem Customer/Supplier Prinzip geregelt. Der Bounded Context der Subdomäne „Draußen-Ortung“ stellt dabei den Supplier. Unsere Subdomäne stellt somit nur Anforderungen über Änderungen und Erweiterungen.
 
 Wenn zusätzliche Daten bezüglich der DVP benötigt werden, kann die Subdomäne „DVP“ angefragt werden. 
 
-Nach Erstellung des UV-Events wird dieses an die Subdomäne „Behebung einer Notlage“ gesendet. Diese Subdomäne wird die Sprachnachricht der entsprechenden Bezugspersonen zustellen und anschließend deren Danke-Nachricht an unsere Subdomäne „Ungewöhnliches Verhalten“ zurücksenden. Auch hier wird die Überlappung nach dem Customer/Supplier Prinzip geregelt. Jedoch stellt diesmal der Bounded Context unserer Subdomäne "Ungewöhnliches Verhalten" den Supplier. Das bedeutet, dass unsere Subdomäne das Ownership über die Datenmodellierung hat.
+Nach Erstellung des UV-Events wird dieses an die Subdomäne „Behebung einer Notlage“ gesendet. Diese Subdomäne wird die Sprachnachricht der entsprechenden Bezugspersonen zustellen und anschließend deren Danke-Nachricht an unsere Subdomäne „Ungewöhnliches Verhalten“ zurücksenden. Auch hier wird die Überlappung nach dem Customer/Supplier Prinzip geregelt. Jedoch stellt diesmal der Bounded Context unserer Subdomäne "Ungewöhnliches Verhalten" den Supplier. Das bedeutet, dass unsere Subdomäne das Ownership über die Datenmodellierung hat.
 
 **Entities:**
 * Anlaufstelle
