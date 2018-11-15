@@ -1,6 +1,6 @@
 1. [Home](Home)
 2. [Gastvorträge](Gastvorträge)
-    1. [Oliver Drotbohm: REST Beyond the Obvious](Oliver-Drotbohm%3A-REST-Beyond-the-Obvious)
+    1. [Oliver Drotbohm: REST Beyond the Obvious](Oliver Drotbohm - REST Beyond the Obvious)
 3. [Design Entscheidungen](Design-Entscheidungen)
     1. [Bounded Context](Bounded-Context)
     2. [Konzept APIs](Konzept-APIs)
