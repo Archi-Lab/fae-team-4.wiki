@@ -1,6 +1,13 @@
 ## Architecture Decision Log
 
 ### 16.11.2018
+- API:
+  - Synchrone Bilder von DVP abrufen (von Team 2 - DVP)
+  - Asynchrone Messages (DVP mit Position, UVE absenden, DN erhalten)
+- Eventuell Microservices (wieder) zusammenlegen
+- UI relevante API:
+  - Mobile UI API (MAS meldet UV, erhält DN)
+  - Web UI API (AS verwalten)
 
 ### 9.11.2018
 - Bounded Context überarbeitet ([Version 4](2.1-Bounded-Context#version-4))
