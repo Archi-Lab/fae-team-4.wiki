@@ -11,6 +11,8 @@
   - Service "Hilfebedürftige DVP herausfinden" aus Konzept herausgenommen
   - Zustandsdiagramm basierend auf einem Szenario erstellt ([Zustandsdiagramm einsehen](2.3-Zustandsdiagramm))
 - Umsetzung des API Konzepts im Code
+  - Neues Projekt für die Positions Historie der DVPs hinzugefügt
+  - Spring Data Rest in alle Projekte eingebaut
 
 ### 02.11.2018
 - Bounded Context überarbeitet ([Version 3](2.1-Bounded-Context#version-3))
