@@ -4,6 +4,7 @@
 - API:
   - Synchrone Bilder von DVP abrufen (von Team 2 - DVP)
   - Asynchrone Messages (DVP mit Position, UVE absenden, DN erhalten)
+  - Hypermedia-API sinnvoll? Integration techn. Details in API
 - Eventuell Microservices (wieder) zusammenlegen
 - UI relevante API:
   - Mobile UI API (MAS meldet UV, erhält DN)
@@ -24,14 +25,14 @@
 ### 02.11.2018
 - Bounded Context überarbeitet ([Version 3](2.1-Bounded-Context#version-3))
 - Wechsel der Sprache im Code     
-Um keinen Zwiespalt zwischen Ubiquitous Language und unserem Code zu haben, erfolgte ein Wechsel der Sprache vom Englischen ins Deutsche. 
+Um keinen Zwiespalt zwischen Ubiquitous Language und unserem Code zu haben, erfolgte ein Wechsel der Sprache vom Englischen ins Deutsche.
 - Konzept REST API erstellt   
 Die bisher angedachten Geschäftsprozesse wurden skizziert. Die Dokumentation der Entwürfe für "Anlaufstelle", "UV-Ereignis" und "Hilfebedürftige DVP herausfinden" geschah in tabellarischer Form.
-  
+
 ### 26.10.2018
 - Bounded Context überarbeitet ([Version 2](2.1-Bounded-Context#version-2))
 - Beginn Implementierung der Mircoservices: Anlaufstelle und UV-Event   
-Auf Basis unseres Bounded Context haben wir eine erste Version unseres Domain-Layers erstellt. Die Microservices werden in Spring Boot implementiert. Eine Persisitierung der Domänenklassen erfolgt mit JPA Notationen. Die Implementierung erfolgt in englisch. 
+Auf Basis unseres Bounded Context haben wir eine erste Version unseres Domain-Layers erstellt. Die Microservices werden in Spring Boot implementiert. Eine Persisitierung der Domänenklassen erfolgt mit JPA Notationen. Die Implementierung erfolgt in englisch.
 - Szenario erstellt ([Szenario einsehen](https://github.com/Archi-Lab/fae-team-4/wiki#szenario))      
 Das Szenario, für welches unser Team "Ungewöhnliches Verhalten" zuständig ist, haben wir in einer Schritt-für-Schritt Anleitung schriftlich festgehalten.  
 
