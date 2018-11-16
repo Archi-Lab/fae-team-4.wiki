@@ -8,12 +8,12 @@ Zu einer Anlaufstelle müssen zusätzlich die Mitarbeiter gepflegt werden. Das b
 
 | Method | URI                                    | Action                                      | Response           |
 |--------|----------------------------------------|---------------------------------------------|--------------------|
-| GET    | /anlaufstellen                         | Rufe alle Anlaufstellen ab                  | List<Anlaufstelle> |
+| GET    | /anlaufstellen                         | Rufe alle Anlaufstellen ab                  | List&lt;Anlaufstelle> |
 | GET    | /anlaufstellen/{aId}                   | Rufe Anlaufstelle ab                        | Anlaufstelle        |
 | POST   | /anlaufstellen                         | Erstelle Anlaufstelle                       |                    |
 | PUT    | /anlaufstellen/{aId}                   | Bearbeite Anlaufstelle                      |                    |
 | DELETE | /anlaufstellen/{aId}                   | Lösche Anlaufstelle                         | Status 204         |
-| GET    | /anlaufstellen/{aId}/mitarbeiter       | Rufe alle Mitarbeiter einer Anlaufstelle ab | List<Mitarbeiter>  |
+| GET    | /anlaufstellen/{aId}/mitarbeiter       | Rufe alle Mitarbeiter einer Anlaufstelle ab | List&lt;Mitarbeiter>  |
 | GET    | /anlaufstellen/{aId}/mitarbeiter/{mId} | Rufe Mitarbeiter einer Anlaufstelle ab      | Mitarbeiter        |
 | POST   | /anlaufstellen/{aId}/mitarbeiter       | Erstelle Mitarbeiter für eine Anlaufstelle  |                    |
 | PUT    | /anlaufstellen/{aId}/mitarbeiter/{mId} | Bearbeite Mitarbeiter einer Anlaufstelle    |                    |
@@ -24,8 +24,17 @@ Die Aufgabe des DVP-Services ist es, die GPS-Positionen der DVPs von der Drausse
 
 | Method | URI                                    | Action                                      | Response           |
 |--------|----------------------------------------|---------------------------------------------|--------------------|
-| GET    | /dvps                                  | Rufe alle DVPs ab (Filter ?lat=X&lon=Y&radius=Z&timestamp=A...)                          | List<DVP>          |
+| GET    | /dvps                                  | Rufe alle DVPs ab (Filter)                          | List&lt;DVP>          |
 | GET    | /dvps/{id}                             | Rufe eine DVPs ab                           | DVP                |
+
+#### Filter
+| Parameter | Typ | Beschreibung |
+|---|---|---|
+| lat | double | GPS-Koordinate (lat) |
+| lon | double | GPS-Korrdinate (lon) |
+| radius | int | Umkreis |
+| timestamp | long | Zeitstempel |
+| time_diff | int | Zeit in Sekunden von Differenz <> Timestamp |
 
 ## UV-Ereignis
 Die UV-Ereignisse müssen verwaltet werden. Daher muss es möglich sein, ein UV-Ereignis zu erstellen, zu bearbeiten und zu löschen, sowie eine Sprachnachricht hinzuzufügen und das Event zum Senden zu markieren. Alle UV-Ereignisse bzw. ein spezielles UV-Ereignis ist abrufbar.
@@ -36,16 +45,13 @@ Zu einem UV-Ereignis müssen zusätzlich die Danke-Nachrichten gepflegt werden. 
 
 | Method 	| URI                             	| Action                                              	| Request                       	| Response                                                	|
 |--------	|---------------------------------	|-----------------------------------------------------	|-------------------------------	|---------------------------------------------------------	|
-| GET    	| /uvereignisse                   	| Rufe UV-Ereignisse ab                               	|                               	| List<UVEreignis>                                        	|
+| GET    	| /uvereignisse                   	| Rufe UV-Ereignisse ab                               	|                               	| List&lt;UVEreignis>                                        	|
 | POST   	| /uvereignisse                   	| Erstelle UV-Ereignis                                	| Anlaufstelle 	|                                                         	|
-| GET    	| /uvereignisse/{eId}             	| Rufe UV-Ereignis ab                                 	|                               	| UVEreignis { Anlaufstelle, Sprachnachricht, List<DVP> } 	|
-| PUT    	| /uvereignisse/{eId}             	| Bearbeite UV-Ereignis                               	| DVPid                         	|                                     
+| GET    	| /uvereignisse/{eId}             	| Rufe UV-Ereignis ab                                 	|                               	| UVEreignis { Anlaufstelle, Sprachnachricht, List&lt;DVP> } 	|
+| PATCH/PUT    	| /uvereignisse/{eId}             	| Bearbeite UV-Ereignis                               	| List&lt;DVPid>                         	|                                     
 | PUT    	| /uvereignisse/{eId}/senden             	| Markiere UV-Ereignis zum Senden                              	| DVPid                         	|                                                         	|
 | DELETE 	| /uvereignisse/{eId}                   	| Lösche UV-Ereignis                                  	|                               	|                                                         	|
 | POST    	| /uvereignisse/{eId}/sprachnachricht 	| Erstelle Sprachnachricht für UV-Ereignis  | |                                                                  	| GET    	| /uvereignisse/{eId}/sprachnachricht/{sId} 	| Rufe Sprachnachricht ab                             	|                               	|          Sprachnachricht                                	|
 | POST   	| /uvereignisse/{eId}/danke       	| Erstelle Danke-Nachricht                            	|                               	|                                                         	|
 | GET    	| /uvereignisse/{eId}/danke/{dId} 	| Rufe Danke-Nachricht ab                             	|                               	| Dankenachricht                                          	|
 | GET    	| /uvereignisse/{eId}/danke       	| Rufe alle Danke-Nachrichten eines UV-Ereignisses ab 	|   
-
-
-   
