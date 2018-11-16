@@ -5,7 +5,7 @@ Im zweiten Schritt wurden die Services um Spring Data Rest erweitert. Grundlage 
 
 **Projekt DVP**: Enthällt einen eigenen Controller um die beiden GET Methoden abzudecken. (GetAll und GetFilter) 
 
-**Projekt AS**: Kompiliert in dieser Version nicht. Benötigt Hilfe und Überarbeitung.
+**Projekt AS**: Enthällt die generierte API.
 
 **Projekt Ungewoenliches Verhalte**n: Die meisten in der spezifizierten Methoden können durch die von Spring Data Rest autogenerierten Methoden abgedeckt werden. Eventuell müssen diese im weiteren noch überarbeitet werden.
 
