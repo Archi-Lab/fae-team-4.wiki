@@ -2,7 +2,7 @@
 
 ### 16.11.2018
 - API:
-  - Synchrone Bilder von DVP abrufen (von Team 2 - DVP)
+  - Synchron Bilder von DVP abrufen (von Team 2 - DVP)
   - Asynchrone Messages (DVP mit Position, UVE absenden, DN erhalten)
   - Hypermedia-API sinnvoll? Integration techn. Details in API
 - Eventuell Microservices (wieder) zusammenlegen
