@@ -33,8 +33,6 @@ Die Aufgabe des DVP-Services ist es, die GPS-Positionen der DVPs von der Drausse
 | lat | double | GPS-Koordinate (lat) |
 | lon | double | GPS-Korrdinate (lon) |
 | radius | int | Umkreis |
-| timestamp | long | Zeitstempel |
-| time_diff | int | Zeit in Sekunden von Differenz <> Timestamp |
 
 ## UV-Ereignis
 Die UV-Ereignisse müssen verwaltet werden. Daher muss es möglich sein, ein UV-Ereignis zu erstellen, zu bearbeiten und zu löschen, sowie eine Sprachnachricht hinzuzufügen und das Event zum Senden zu markieren. Alle UV-Ereignisse bzw. ein spezielles UV-Ereignis ist abrufbar.
