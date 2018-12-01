@@ -1,7 +1,23 @@
 # Implementierung des Konzepts
 
 ## Version 3: Erweiterung um Docker Container
--> TBD Florian und Jann 
+-> TBD Jann, Florian Ergänzen
+### Virtual Box & Docker Toolbox installieren
+- Docker & Virtual Box wird genutzt, um Container zu verwalten
+- Hardwarebeschleunigung im BIOS für die VM aktivieren
+
+### Uber jar für Microservice erstellen
+- Uber jar = jar mit allen Dependencies
+- Gradle Build Command: ./gradlew build && java -jar build/libs/gs-spring-boot-docker-0.1.0.jar
+
+### Dockerfile erstellen
+FROM openjdk:8-jdk-alpine
+VOLUME /tmp
+ARG JAR_FILE
+COPY ${JAR_FILE} app.jar
+ENTRYPOINT ["java","-Djava.security.egd=file:/dev/./urandom","-jar","/app.jar"]
+
+### Docker Image / Container erstellen und Container starten
 
 ## Version 2: Erweiterung um Spring Data Rest
 Im zweiten Schritt wurden die Services um Spring Data Rest erweitert. Grundlage dazu waren die im Konzept entwickelten Rest API Definitionen. Zusätzlich wurde das Projekt "DVP" hinzugefügt, um die Historie der GPS-Positionen zu erstellen.
