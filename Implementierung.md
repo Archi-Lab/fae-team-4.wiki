@@ -14,10 +14,13 @@
 FROM openjdk:8-jdk-alpine
 VOLUME /tmp
 ARG JAR_FILE
-COPY ${JAR_FILE} app.jar
-ENTRYPOINT ["java","-Djava.security.egd=file:/dev/./urandom","-jar","/app.jar"]
+COPY ${JAR_FILE} AnlaufstellenService-0.0.1-SNAPSHOT.jar
+ENTRYPOINT ["java","-Djava.security.egd=file:/dev/./urandom","-jar","/AnlaufstellenService-0.0.1-SNAPSHOT.jar"]
 
 ### Docker Image / Container erstellen und Container starten
+- Image erstellen: docker image build -t fae-anlaufstellen-image -f Dockerfile .
+- Container erstellen: docker create --name fae-anlaufstellen fae-anlaufstellen-image
+- Container gestartet: docker start fae-anlaufstellen
 
 ## Version 2: Erweiterung um Spring Data Rest
 Im zweiten Schritt wurden die Services um Spring Data Rest erweitert. Grundlage dazu waren die im Konzept entwickelten Rest API Definitionen. Zusätzlich wurde das Projekt "DVP" hinzugefügt, um die Historie der GPS-Positionen zu erstellen.
