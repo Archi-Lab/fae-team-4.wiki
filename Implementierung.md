@@ -7,6 +7,7 @@
 
 ### 1. Jar erstellen
 `mvn package`
+`gradle build`
 
 ### 2. Dockerfile
 <code>FROM java:8
