@@ -35,15 +35,14 @@ ENTRYPOINT ["java", "-jar", "DVP.jar"]</code>
 - Gradle Build Command: ./gradlew build && java -jar build/libs/gs-spring-boot-docker-0.1.0.jar
 
 ### Dockerfile erstellen
-FROM openjdk:8-jdk-alpine
-VOLUME /tmp
-ARG JAR_FILE
-COPY ${JAR_FILE} AnlaufstellenService-0.0.1-SNAPSHOT.jar
-ENTRYPOINT ["java","-Djava.security.egd=file:/dev/./urandom","-jar","/AnlaufstellenService-0.0.1-SNAPSHOT.jar"]
+FROM java:8 
+EXPOSE 8082
+ADD build/libs/AnlaufstellenService-0.0.1-SNAPSHOT.jar AnlaufstellenService.jar 
+ENTRYPOINT ["java", "-jar", "AnlaufstellenService.jar"]
 
 ### Docker Image / Container erstellen und Container starten
 - Image erstellen: docker image build -t fae-anlaufstellen-image -f Dockerfile .
-- Container erstellen: docker create --name fae-anlaufstellen fae-anlaufstellen-image
+- Container erstellen: docker create -p 8082:8082 --name fae-anlaufstellen fae-anlaufstellen-image
 - Container gestartet: docker start fae-anlaufstellen
 
 ## Version 2: Erweiterung um Spring Data Rest
