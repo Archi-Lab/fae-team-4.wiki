@@ -1,6 +1,27 @@
 # Implementierung des Konzepts
 
 ## Version 3: Erweiterung um Docker Container
+
+### Vorbereitung
+
+
+### Dockerfile
+<code>FROM java:8
+EXPOSE 80
+ADD target/DVP-0.0.1-SNAPSHOT.jar DVP.jar
+ENTRYPOINT ["java", "-jar", "DVP.jar"]</code>
+
+### Docker Image erstellen
+`docker build -t dvp .`
+
+### Docker starten
+`docker run -p 8080:80 dvp`
+
+
+
+
+
+
 -> TBD Jann, Florian Ergänzen
 ### Virtual Box & Docker Toolbox installieren
 - Docker & Virtual Box wird genutzt, um Container zu verwalten
