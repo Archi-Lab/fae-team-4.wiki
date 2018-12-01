@@ -2,19 +2,22 @@
 
 ## Version 3: Erweiterung um Docker Container
 
-### Vorbereitung
+### 0. Vorbereitung
+[Docker for Windows](https://docs.docker.com/docker-for-windows/) installieren
+
+### 1. Jar erstellen
 
 
-### Dockerfile
+### 2. Dockerfile
 <code>FROM java:8
 EXPOSE 80
 ADD target/DVP-0.0.1-SNAPSHOT.jar DVP.jar
 ENTRYPOINT ["java", "-jar", "DVP.jar"]</code>
 
-### Docker Image erstellen
+### 3. Docker Image erstellen
 `docker build -t dvp .`
 
-### Docker starten
+### 4. Docker starten
 `docker run -p 8080:80 dvp`
 
 
