@@ -73,13 +73,11 @@ services:
       context: ./uvereignisservice
       dockerfile: Dockerfile
 ```
-Hier werden die drei Services in einer Datei.
-**ports** = Port Mapping wie auch beim manuellen Starten.
-**context** = Startverzeichnis der einzelnen Services
+Hier werden die drei Services in einer Datei.<br/>
+**ports** = Port Mapping wie auch beim manuellen Starten.<br/>
+**context** = Startverzeichnis der einzelnen Services<br/>
 **dockerfile** = Das Dockerfile liegt immer im Startverzeichnis (context) des Services, deshalb wird nur der Name selbst angegeben.
 
-
--> TBD Jann, Florian Ergänzen
 ### Virtual Box & Docker Toolbox installieren
 - Docker & Virtual Box wird genutzt, um Container zu verwalten
 - Hardwarebeschleunigung im BIOS für die VM aktivieren
