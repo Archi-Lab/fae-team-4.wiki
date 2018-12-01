@@ -6,7 +6,7 @@
 [Docker for Windows](https://docs.docker.com/docker-for-windows/) installieren
 
 ### 1. Jar erstellen
-
+`mvn package`
 
 ### 2. Dockerfile
 <code>FROM java:8
