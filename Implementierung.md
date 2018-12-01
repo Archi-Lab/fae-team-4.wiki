@@ -3,32 +3,80 @@
 ## Version 3: Erweiterung um Docker Container
 
 ### 0. Vorbereitung
-[Docker for Windows](https://docs.docker.com/docker-for-windows/) installieren
+[Docker for Windows](https://docs.docker.com/docker-for-windows/) installieren.
 
 ### 1. Jar erstellen
+Anschließend müssen die einzelnen Projekte als jars kompiliert werden. Dazu die entsprechenden Befehle für Gradle und Marven:
+
 `mvn package`
+
 `gradle build`
 
 ### 2. Dockerfile
-<code>FROM java:8
+Dockerfiles dienen dazu die Anwendung in DockerImages zu integrieren.
+Im folgenden wird das Dockerfile für den DVP-Service dargestellt. Die Dockerfiles für die anderen Services sind identisch aufgebaut.
+```
+FROM java:8
 EXPOSE 80
 ADD target/DVP-0.0.1-SNAPSHOT.jar DVP.jar
-ENTRYPOINT ["java", "-jar", "DVP.jar"]</code>
+ENTRYPOINT ["java", "-jar", "DVP.jar"]
+```
+
+Die verwendeten Befehle kurz erklärt. ([Details](https://docs.docker.com/engine/reference/builder))<br/>
+**FROM** = Basisimage, in unserem Fall mit Java<br/>
+**EXPOSE** = Port, auf dem der Container kommuniziert. (Intern, Mapping auf einen externen Port in Docker-Compose)<br/>
+**ADD** = Die Jar Datei wird in das Image kopiert.<br/>
+**ENTRYPOINT** = Command umd das jar dabei mit java auszuführen.<br/>
 
 ### 3. Docker Image erstellen
-`docker build -t dvp .`
+Mit dem folgenden Befehl wird das Image erstellt, der Befehl wird im Verzeichnis des Dockerfiles ausgefürt.
+```
+docker build -t dvp .
+```
+**-t dvp** = Name des Images
+**.** = aktuelles Verzeichnis
 
 ### 4. Docker starten
-`docker run -p 8080:80 dvp`
+Nachdem das Image erstellt wurde, kann der Container gestartet werden.<br/>
+```
+docker run -p 8080:80 dvp
+```
+**-p 8080:80** = Port Mapping auf den internen Port.<br/>
+**dvp** = Name des Images<br/>
 
 ### Docker Compose
-Um alle Services zu starten, kann Docker-Compose verwendet werden.
+Um alle Services gleichzeitig zu starten, kann Docker-Compose verwendet werden.
 Dazu ist es erforderlich, dass alle Services als .jar kompiliert sind.
-Anschließend kann der Befehlt `docker-compose up` im Startverzeichnis (dort liegt auf die Datei docker-compose.yml) ausgeführt werden.
+Anschließend kann der Befehlt `docker-compose up` im Startverzeichnis (dort liegt auch die Datei docker-compose.yml) ausgeführt werden.<br/>
+Die Datei 'docker-compose.yaml' 
 
+```
+version: '3.4'
 
-
-
+services:
+  ungewoehnlichesverhalten.dvp:
+    ports: 
+      - "8001:80"
+    build:
+      context: ./DVP
+      dockerfile: Dockerfile
+  ungewoehnlichesverhalten.as:
+    ports: 
+      - "8002:80"
+    build:
+      context: ./AnlaufstellenService
+      dockerfile: Dockerfile
+  ungewoehnlichesverhalten.uvereignis:
+    ports: 
+      - "8003:80"
+    build:
+      context: ./uvereignisservice
+      dockerfile: Dockerfile
+```
+Hier werden die drei Services in einer Datei.
+**ports** = Port Mapping wie auch beim manuellen Starten.
+**context** = Startverzeichnis der einzelnen Services
+**dockerfile** = Das Dockerfile liegt immer im Startverzeichnis (context) des Services, deshalb wird nur der Name selbst angegeben.
 
 
 -> TBD Jann, Florian Ergänzen
