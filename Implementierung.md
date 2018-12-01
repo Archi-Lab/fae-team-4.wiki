@@ -21,6 +21,11 @@ ENTRYPOINT ["java", "-jar", "DVP.jar"]</code>
 ### 4. Docker starten
 `docker run -p 8080:80 dvp`
 
+### Docker Compose
+Um alle Services zu starten, kann Docker-Compose verwendet werden.
+Dazu ist es erforderlich, dass alle Services als .jar kompiliert sind.
+Anschließend kann der Befehlt `docker-compose up` im Startverzeichnis (dort liegt auf die Datei docker-compose.yml) ausgeführt werden.
+
 
 
 
