@@ -30,14 +30,12 @@ Infrastruktur in:
 1)	Bare metal
 2)	Virtual Machines: Mehr Flexibilität, aber noch sehr aufwändig
 3)	IaaS, PaaS, SaaS: Cloud Migration immer noch aufwändig
-4)	(Virtual) private/hybrid Cloud: Vollautomatisierung! 1. Sofort verfügbar 
-2. Pay as you go
+4)	(Virtual) private/hybrid Cloud: Vollautomatisierung! 1. Sofort verfügbar 2. Pay as you go
 5)	Container: Virtualisierungstechnik, die sich wie eine Anwendung verhält --> schnelle Start- und Stoppbarkeit + wie VM, weil Abgeschlossenheit
 6)	Orchestrated Clusters: System aus mehreren Containern
 ### Examples
 Folie 9
-(Empfindliche) Daten nicht in der Cloud, sondern redundant lokal gespeichert
-+ Zugriffskontrollen
+(Empfindliche) Daten nicht in der Cloud, sondern redundant lokal gespeichert (Zugriffskontrollen)
 ## Containers & Docker
 ### What is it?
 Container „funktioniert“ (nur) ohne Hypervisor
