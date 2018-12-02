@@ -26,7 +26,8 @@ Infrastruktur in:
 4)	(Patch) Management: Einspielen etc.
 5)	Support (ggf. 24/7)
 ## Geschichte der Infrastruktur
-### Wie die Umgebungen immer schneller verfügbar wurden
+Wie die Umgebungen immer schneller verfügbar wurden
+1-3: on-premise 4-6: on-demand
 1)	Bare metal
 2)	Virtual Machines: Mehr Flexibilität, aber noch sehr aufwändig
 3)	IaaS, PaaS, SaaS: Cloud Migration immer noch aufwändig
@@ -69,8 +70,8 @@ Container „funktioniert“ (nur) ohne Hypervisor
 -	Microservices (Architektur)
 -	Docker als Produkt ist einfach zugänglich im Gegensatz zu allem anderen
 Wrap up: Unterschied in Betrieb und Entwicklung (siehe Vortrag Folie 20)
-DevOps
-What’s the Problem?
+## # DevOps
+### What’s the Problem?
 Betrieb: Sorgt dafür, dass alles läuft --> Stetigkeit
 Entwicklung: An Änderungen und Optimierung interessiert 
 --> Kulturwandel DevOps: Operations Stability vs. Dev Change
