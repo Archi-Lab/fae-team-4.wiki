@@ -70,7 +70,7 @@ Container „funktioniert“ (nur) ohne Hypervisor
 -	Microservices (Architektur)
 -	Docker als Produkt ist einfach zugänglich im Gegensatz zu allem anderen
 Wrap up: Unterschied in Betrieb und Entwicklung (siehe Vortrag Folie 20)
-## # DevOps
+## DevOps
 ### What’s the Problem?
 Betrieb: Sorgt dafür, dass alles läuft --> Stetigkeit
 Entwicklung: An Änderungen und Optimierung interessiert 
