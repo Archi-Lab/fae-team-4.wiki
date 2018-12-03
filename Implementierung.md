@@ -6,7 +6,7 @@
 [Docker for Windows](https://docs.docker.com/docker-for-windows/) installieren.
 
 ### 1. Jar erstellen
-Anschließend müssen die einzelnen Projekte als jars kompiliert werden. Dazu die entsprechenden Befehle für Gradle und Marven:
+Anschließend müssen die einzelnen Projekte als jars kompiliert werden. Dazu die entsprechenden Befehle für Gradle und Maven:
 
 `mvn package`
 
