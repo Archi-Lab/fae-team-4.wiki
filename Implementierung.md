@@ -14,7 +14,7 @@ Anschließend müssen die einzelnen Projekte als jars kompiliert werden. Dazu di
 
 ### 2. Dockerfile
 Dockerfiles dienen dazu die Anwendung in DockerImages zu integrieren.
-Im folgenden wird das Dockerfile für den DVP-Service dargestellt. Die Dockerfiles für die anderen Services sind identisch aufgebaut.
+Im Folgenden wird das Dockerfile für den DVP-Service dargestellt. Die Dockerfiles für die anderen Services sind identisch aufgebaut.
 ```
 FROM java:8
 EXPOSE 80
@@ -26,10 +26,10 @@ Die verwendeten Befehle kurz erklärt. ([Details](https://docs.docker.com/engine
 **FROM** = Basisimage, in unserem Fall mit Java<br/>
 **EXPOSE** = Port, auf dem der Container kommuniziert. (Intern, Mapping auf einen externen Port in Docker-Compose)<br/>
 **ADD** = Die Jar Datei wird in das Image kopiert.<br/>
-**ENTRYPOINT** = Command umd das jar dabei mit java auszuführen.<br/>
+**ENTRYPOINT** = Command um das jar dabei mit java auszuführen.<br/>
 
 ### 3. Docker Image erstellen
-Mit dem folgenden Befehl wird das Image erstellt, der Befehl wird im Verzeichnis des Dockerfiles ausgefürt.
+Mit dem folgenden Befehl wird das Image erstellt, der Befehl wird im Verzeichnis des Dockerfiles ausgeführt.
 ```
 docker build -t dvp .
 ```
@@ -47,7 +47,7 @@ docker run -p 8080:80 dvp
 ### Docker Compose
 Um alle Services gleichzeitig zu starten, kann Docker-Compose verwendet werden.
 Dazu ist es erforderlich, dass alle Services als .jar kompiliert sind.
-Anschließend kann der Befehlt `docker-compose up` im Startverzeichnis (dort liegt auch die Datei docker-compose.yml) ausgeführt werden.<br/>
+Anschließend kann der Befehl `docker-compose up` im Startverzeichnis (dort liegt auch die Datei docker-compose.yml) ausgeführt werden.<br/>
 Die Datei 'docker-compose.yaml' 
 
 ```
