@@ -15,7 +15,7 @@
 | DVP-B                      |  DVP-Bild | Ein Foto der DVP aus der Datenbank des Systems.                                                                                                                                                            |
 | BP                     | Bezugsperson | Stakeholder, der sich explizit mit der DVP auseinandersetzt. Eine nahestehende Person oder PflegerIn der DVP.                                                                                                                                                |
 | HDVP-L | Hilfsbedürftige DVP(s)-Liste | Eine Liste der DVP(s), die nach der Bestätigung der MAS bei einem UV-Event für das beobachtete UV infrage kommen und deren Bezugspersonen kontaktiert werden sollen.                                                          | DO-Event | Draußen-Ortung-Event | Alle x Minuten wird von der Draußen-Ortung der Standort (GPS-Daten) einer DVP abgefragt und dann als Event gesendet.
-| UVE-Event | Ungewöhnliches-Verhalten-Ereignis-Event | Das Event, das ausgelöst wird sobald die MAS ihre Auswahl von einer oder mehrerer UV-DVPs bestätigt hat. UVE wird quasi abgesendet.
+| UV-Event | Ungewöhnliches-Verhalten-Event | Das Event, das ausgelöst wird sobald die MAS ihre Auswahl von einer oder mehrerer UV-DVPs bestätigt hat. UVE wird quasi abgesendet.
 | UV-DVP | Ungewöhnliches Verhalten DVP | Eine dementiell veränderte Person, die ungewöhnliches Verhalten zeigt.
 | NB-Event | Notlage behoben-Event | Das Event, welches anzeigt, dass eine Notlage (nach einem UVE-Event) behoben wurde.
 | 
