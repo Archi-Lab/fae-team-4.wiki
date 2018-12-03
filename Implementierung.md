@@ -112,7 +112,7 @@ Enthält die generierte API.
 -> TBD Sebastian
 
 ### Projekt Ungewoenliches Verhalten
-Die meisten in der spezifizierten Methoden können durch die von Spring Data Rest autogenerierten Methoden abgedeckt werden. Eventuell müssen diese im weiteren Verlauf noch überarbeitet werden.
+Die meisten in der spezifizierten Methoden können durch die von Spring Data Rest autogenerierten Methoden abgedeckt werden. UVE erhält einen Controller. Eventuell müssen diese im weiteren Verlauf noch überarbeitet werden.
 -> TBD Selina
 
 ## Version 1: Implementierung Aggregates
