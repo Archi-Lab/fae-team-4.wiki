@@ -35,8 +35,8 @@ Der Fokus liegt darauf, einem Stadtteil-Netzwerk (z.B. Bäckerei-Verkäuferin) e
 
 ### Fachliche Sicht
 * MAS drückt Button in einer Handy-App, weil sich eine ältere Person merkwürdig verhält. System prüft anhand der von „Draußen-Ortung“ empfangenen Location-Events und der Position der AS, ob das eine DVP sein kann. Wenn sich eine oder mehrere DVPs finden, auf die das zutrifft, dann werden diese Bilder auf der Handy-App darstellt.
-* Die MAS bestätigt durch Klicken eines oder mehrerer Bilder, dass es sich um diese DVP handeln kann. Daraufhin wird vom System ein Ereignis „Ungewöhnliches Verhalten“ mit den/der DVP-ID ausgelöst.
-* Nach Auflösung der Notlage wird auf dem Handy eine generische Dankenachricht an die MAS angezeigt.
+* Die MAS bestätigt durch Auswählen eines oder mehrerer Bilder, dass es sich um diese DVP(s) handeln kann, und kann zusätzlich noch eine Sprachnachricht mit relevanten Informationen aufnehmen. Daraufhin wird vom System ein Ereignis „Ungewöhnliches Verhalten“ mit den/der DVP-ID ausgelöst.
+* Nach Behebung der Notlage wird auf dem Handy eine generische Dankenachricht an die MAS angezeigt.
 
 ### Technische Sicht
 1. Die MAS drückt den Button auf ihrer Handy-App
