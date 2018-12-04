@@ -1,18 +1,40 @@
 ## 30.11.2018
-- Docker-Container pro Service
-- Eigene Datenbank pro Service (multiple Instanzen?)
-  - h2 database / mongodb?
-- [Events](Events)
+### 2. Iteration: Implementierung
+Die Microservices wurden um je einen Docker-Container erweitert. Das Vorgehen dabei (aktuellste Version) kann [hier](Implementierung#docker-container) eingesehen werden.
+### 1. Iteration: Events
+Die Event-Schnittstelle zwischen unserer Subdomäne und der Subdomäne "Behebung einer Notlage" wurde mit Anwesenheit beider Teams definiert. Dabei ist eine Customer-Supplier-Beziehung mit starker fachlicher Trennung entstanden. 
+
+![Events](Events.png)
+
+Wenn ein Ungewöhnliches Verhalten mehreren DVPs zugeordnet wird, wird das Event "UV entdeckt" für alle DVPs einzeln versendet. Das Event enthält **alle** Informationen zum Ungewöhnlichen Verhalten. Bevor die Danke-Nachricht an die Anlaufstelle versendet werden kann, muss die Subdomäne "UV" warten, bis sie von der Subdomäne "Behebung einer Notlage" zu allen versendeten Events das Event "Notlage gelöst" erhalten hat.   
+
+[Hier](Events) kann die genaue Beschreibung (aktuellste Version) der Events eingesehen werden. 
 
 ## 16.11.2018
-- API:
-  - Synchron Bilder von DVP abrufen (von Team 2 - DVP)
-  - Asynchrone Messages (DVP mit Position, UVE absenden, DN erhalten)
-  - Hypermedia-API nicht sinnvoll. Integration techn. Details in API
-- Eventuell Microservices (wieder) zusammenlegen
-- UI relevante API:
-  - Mobile UI API (MAS meldet UV, erhält DN)
-  - Web UI API (AS verwalten)
+### 2. Iteration: Implementierung
+Die Umsetzung der API Konzepte im Code wurde für alle Microservices fertiggestellt. 
+
+[Hier](Implementierung#spring-data-rest) kann die Beschreibung (aktuellste Version) der Implementierung der REST API eingesehen werden. 
+
+### 0. Iteration: Events
+Die folgenden Events wurden für unsere Subdomäne erörtert:
+- Subdomäne "UV" hört auf Positions-Events der Draußen-Ortung. Daraufhin wird die Positionsänderung für den entsprechenden DVP in der Historie gespeichert.
+- Subdomäne "UV" schmeißt UVE-Event
+- Subdomäne "UV" hört auf Event "Notlage behoben". Das bedeutet, dass die Notlage in der Subdomäne "Behebung einer Notlage" behoben wurde. Die Danke-Nachricht wird von der Subdomäne "UV" generiert und an die Anlaufstelle weitergereicht.
+
+Die Events müssen jedoch noch mit der Subdomäne “Behebung einer Notlage” abgesprochen werden.
+
+Die Kommunikation mit der Subdomäne "DVP" erfolgt nicht über Events, sondern über eine REST-Schnittstelle. Über eine solche holt sich die Subdomäne "UV" synchron die Bilder der entsprechenden DVPs. 
+
+### Überlegung: Microservices zusammenlegen
+Während der Implementierung kam der Gedanke auf, die Microservices wieder zusammenzulegen. Da unsere Code Basis sehr klein ist, stellt die Unterteilung in Microservices Overhead dar.
+
+Jedoch hat sich das Team dazu entschieden, zunächst die Unterteilung der Microservices bestehen zu lassen, da so der Lerneffekt größer ist. Im Modul "Fachspezifischer Architekturentwurf" sollen wir den Umgang mit Microservices erlernen. Dies können wir besser, wenn unsere Subdomäne aus mehr als nur einem Microservice besteht.
+
+### Überlegung: UI API
+Nach dem Vortrag von Ansgar Brauner hat sich unser Team über UI relevante API Gedanken gemacht. Dabei wurden die folgenden APIs als nötig herausgestellt:
+- Mobile UI API (MAS meldet UV, erhält DN)
+- Web UI API (AS verwalten)
 
 ## 9.11.2018
 ### Irrtümliche Annahme
@@ -32,13 +54,13 @@ Der Bounded Context wurde überarbeitet ([Version 4](2.1-Bounded-Context#version
 
 Ein neues Projekt für die Positions-Historie der DVPs wurde hinzugefügt. Zudem wurde das Prinzip der expliziten Attribute umgesetzt.
 
-[Hier](Implementierung#implementierung-aggregates) kann die Beschreibung (aktuelleste Version) der Implementierung der Aggregates eingesehen werden. 
+[Hier](Implementierung#implementierung-aggregates) kann die Beschreibung (aktuellste Version) der Implementierung der Aggregates eingesehen werden. 
 
 **Spring Data REST:**
 
 Die Umsetzung der API Konzepte im Code wurde begonnen. Dafür wurde Spring Data Rest in alle Projekte eingebaut. Jeder Service erhielt einen Controller. Zudem wurden die Services in die build.gradle Datei um Bibliotheken erweitert.
 
-[Hier](Implementierung#spring-data-rest) kann die Beschreibung (aktuelleste Version) der Implementierung der REST API eingesehen werden. 
+[Hier](Implementierung#spring-data-rest) kann die Beschreibung (aktuellste Version) der Implementierung der REST API eingesehen werden. 
 
 ### Überlegung: Mono- vs Multirepository
 Unsere Subdomäne musste die Entscheidung treffen, wie es seine Services aufteilt. Die folgenden Möglichkeiten waren denkbar:
@@ -77,7 +99,7 @@ Außerdem enthält das UVE eine Liste (Potentielle DVP Liste) mit den potentiell
 
 Von der Subdomäne "Draußen-Ortung" bekommt unsere Subdomäne alle DVPs mit ihren dazugehörigen GSP-Daten der letzten x-Minuten. Die Filterung dieser Liste nach den DVPs, die sich in den letzten x Minutem im Umkreis der Anlaufstelle befunden haben (Potentielle DVPs), wird durch die REST API abgebildet.
 
-[Hier](Konzept-APIs) kann die aktuelleste Version der REST API eingesehen werden. 
+[Hier](Konzept-APIs) kann die aktuellste Version der REST API eingesehen werden. 
 
 ## 26.10.2018
 ### 1. Iteration: Bounded Context 
@@ -85,7 +107,7 @@ Der Bounded Context wurde überarbeitet ([Version 2](2.1-Bounded-Context#version
 ### 0. Iteration: Implementierung
 Mit der Implementierung der Mircoservices (Anlaufstelle und UV-Event) wurde begonnen. Auf Basis des Bounded Context wurde eine erste Version des Domain-Layers erstellt. Die Microservices werden in Spring Boot implementiert. Eine Persisitierung der Domänenklassen erfolgt mit JPA Notationen. Implementiert wird in englisch. 
 
-[Hier](Implementierung#implementierung-aggregates) kann die Beschreibung (aktuelleste Version) der Implementierung der Aggregates eingesehen werden. 
+[Hier](Implementierung#implementierung-aggregates) kann die Beschreibung (aktuellste Version) der Implementierung der Aggregates eingesehen werden. 
 ### 0. Iteration: Szenario    
 Das Szenario, für welches unser Team "Ungewöhnliches Verhalten" zuständig ist, haben wir in einer Schritt-für-Schritt Anleitung schriftlich festgehalten:
 - Die MAS drückt den Button auf ihrer Handy-App
@@ -97,7 +119,7 @@ Das Szenario, für welches unser Team "Ungewöhnliches Verhalten" zuständig ist
 - Die Liste der hilfsbedürftigen DVPs wird gemeinsam mit der Sprachnachricht (UV-Event) an die Subdomäne “Behebung einer Notlage” versandt.
 - Die generische Danke-Nachricht von der Subdomäne "Behebung einer Notlage" wird an die MAS gesendet.
 
-[Hier](https://github.com/Archi-Lab/fae-team-4/wiki#szenario) kann das aktuelleste Szenario eingesehen werden. 
+[Hier](https://github.com/Archi-Lab/fae-team-4/wiki#szenario) kann das aktuellste Szenario eingesehen werden. 
 
 ## 19.10.2018
 ### 0. Iteration: Bounded Context 
