@@ -94,6 +94,7 @@ Pipeline = Schrittfolge/Stages
 --> Kann mit CI-Server laufen
 * Jenkins File (git)
 * Deklarative Pipeline
+
 --> Microservices laufen ggf. mit unterschiedlichen Frameworks (JDK etc.)
       
 --> Auf CI-Server müssen alle relevanten Programme laufen --> Problem!
