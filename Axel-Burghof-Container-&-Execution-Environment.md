@@ -94,7 +94,7 @@ Pipeline = Schrittfolge/Stages
 --> Kann mit CI-Server laufen
 * Jenkins File (git)
 * Deklarative Pipeline
---> An dieser Stelle: Microservices laufen ggf. mit unterschiedlichen Frameworks (JDK etc.)
+--> Microservices laufen ggf. mit unterschiedlichen Frameworks (JDK etc.)
       
 --> Auf CI-Server müssen alle relevanten Programme laufen --> Problem!
 	   
@@ -106,7 +106,9 @@ Pipeline = Schrittfolge/Stages
 * Viele Services nebeneinander (Microservices)
 * Services in beliebiger Zahl auf verschiedenen Maschinen betreiben können. 
 * Viele Maschinen, viele Container (z.B. bei Ticketverkauf) 
+
 --> Automatisiertes Scaling nötig! 
+
 --> Deshalb Container Orchestrierung
 * Docker Compose: Mehrere Services an einem Stück konfigurieren z.B. Dienste wie Kafka, Apache, Webservice etc. in YAML-Datei
 * Auf mehreren Maschinen: Docker swarm oder Kubernetes, weil unabhängig von Technologien und Anwendungen.
