@@ -1,8 +1,11 @@
 # Container & Execution Environment
 
 Fokus auf Infrastruktur (bei Microservices-Architecture bzw. Verteilte Systeme)
+
 Generell: Microservices müssen gut skalierbar sein. 
+
 --> Man muss sie nach Bedarf einsetzen können. 
+
 --> Benötigt entsprechende Technologien
 Infrastruktur in:
 1)	Development (Entwicklung)
@@ -75,7 +78,9 @@ Wrap up: Unterschied in Betrieb und Entwicklung
 ## DevOps
 ### What’s the Problem?
 Betrieb: Sorgt dafür, dass alles läuft --> Stetigkeit
+
 Entwicklung: An Änderungen und Optimierung interessiert 
+
 --> Kulturwandel DevOps: Operations Stability vs. Dev Change
 
 ### Working Model
@@ -85,14 +90,17 @@ Bei Microservices kritischer, weil es so viele Berührungspunkte gibt
 
 ### CI/CD Pipeline (z.B. mit Jenkins)
 Pipeline = Schrittfolge/Stages
+
 --> Kann mit CI-Server laufen
-F. 27: Jenkins File (git)
-F. 28: Deklarative Pipeline
+* Jenkins File (git)
+* Deklarative Pipeline
 --> An dieser Stelle: Microservices laufen ggf. mit unterschiedlichen Frameworks (JDK etc.)
-      --> Auf CI-Server müssen alle relevanten Programme laufen --> Problem!
-	   -->Deshalb Docker!
-Siehe Votrag F. 29: Schritt 5 können auch mehrere Microservices parallel sein --> Im Zusammenspiel testen
-Es müssen dieselben Tests in der EW-Umgebung/Test/Docker sein!
+      
+--> Auf CI-Server müssen alle relevanten Programme laufen --> Problem!
+	   
+-->Deshalb Docker!
+* Mehrere Microservices parallel im Zusammenspiel testen
+* Es müssen dieselben Tests in der EW-Umgebung/Test/Docker sein!
 
 ## Orchestration
 * Viele Services nebeneinander (Microservices)
