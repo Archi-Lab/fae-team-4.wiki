@@ -15,45 +15,69 @@
   - Web UI API (AS verwalten)
 
 ## 9.11.2018
-- Bounded Context überarbeitet ([Version 4](2.1-Bounded-Context#version-4))
+### Irrtümliche Annahme
+Fälschlicherweise wurde angenommen, dass die Subdomäne "Draußen-Ortung" die Positionen aller DVPs nachhält, sodass diese dort angefragt werden können. Die Subdomäne verschickt jedoch Events, sobald sich die Positionen einer DVP ändert. Das Speichern der Positionsdaten der DVPs muss also von unserer Subdomäne selbst übernommen werden. 
+
+Dieser Erkenntnis ergab Änderungen, die unter anderem in den folgenden Iterationen festgehalten werden.
+### 3. Iteration: Bounded Context 
+Der Bounded Context wurde überarbeitet ([Version 4](2.1-Bounded-Context#version-4)):
   - Aggregate zur Speicherung der letzten Positionen aller DVPs hinzugefügt (DVP-Positions-Historie)
   - Service "Hilfebedürftige DVP herausfinden" aufgrund des neuen Aggregates irrelevant. Daher wurde der Service aus dem Bounded Context entfernt.
-- Konzept REST API überarbeitet ([Konzept API](2.2-Konzept-APIs))
+### 1. Iteration: Konzept REST API
   - Neuen Microservice, der eine Historie der DVP Positionen beinhaltet, in REST Konzept integriert
-  - Service "Hilfebedürftige DVP herausfinden" aus Konzept herausgenommen
+  - Service "Hilfebedürftige DVP herausfinden" aus API Konzept herausgenommen
   - Zustandsdiagramm basierend auf einem Szenario erstellt ([Zustandsdiagramm einsehen](2.3-Zustandsdiagramm))
-- Umsetzung des API Konzepts im Code
-  - Neues Projekt für die Positions Historie der DVPs hinzugefügt
-  - Spring Data Rest in alle Projekte eingebaut
+### 1. Iteration: Implementierung
+**Implementierung Aggregates:**
+
+Ein neues Projekt für die Positions-Historie der DVPs wurde hinzugefügt. Zudem wurde das Prinzip der expliziten Attribute umgesetzt.
+
+[Hier](Implementierung#implementierung-aggregates) kann die Beschreibung (aktuelleste Version) der Implementierung der Aggregates eingesehen werden. 
+
+**Spring Data REST:**
+
+Die Umsetzung der API Konzepte im Code wurde begonnen. Dafür wurde Spring Data Rest in alle Projekte eingebaut. Jeder Service erhielt einen Controller. Zudem wurden die Services in die build.gradle Datei um Bibliotheken erweitert.
+
+[Hier](Implementierung#spring-data-rest) kann die Beschreibung (aktuelleste Version) der Implementierung der REST API eingesehen werden. 
+
+### Überlegung: Mono- vs Multirepository
+Unsere Subdomäne musste die Entscheidung treffen, wie es seine Services aufteilt. Die folgenden Möglichkeiten waren denkbar:
+- **alle** Microservices in **einem** Repository (Monorepository). Dies wird zum Beispiel von Google oder Facebook verwendet.
+- **jeder** Microsercive in einem **eigenen** Repository (Multirepository). Dies wird zum Beispiel von Netflix verwendet.  
+
+Unsere Subdomäne hat sich für ein Monorepository entschieden. Die Code Basis unserer Subdomäne wird nicht so groß werden, dass sich dies als Nachteil rausstellen wird. Einzelne Repositiories für die drei Microservices empfanden wir aufgrund der Größe jedes Einzelnen als zu großen Overhead.
+
+Das gesamte Projekt (Subdomänen-übergreifend) besteht nicht aus einem Monorepository. Jede Subdomäne hat mindestens ein eigenes Repository.
 
 ## 02.11.2018
 ### 2. Iteration: Bounded Context 
 Der Bounded Context wurde überarbeitet ([Version 3](2.1-Bounded-Context#version-3))
 ### 1. Iteration: Implementierung
 
-**Wechsel der Sprache im Code**
+Wechsel der Sprache im Code: 
 
 Um keinen Zwiespalt zwischen Ubiquitous Language und dem Code zu haben, erfolgte ein Wechsel der Sprache vom Englischen ins Deutsche.
 
-**Konzept REST API erstellt**
+### 0. Iteration Konzept REST API
 
 Die bisher angedachten Geschäftsprozesse wurden skizziert. Die Dokumentation der Entwürfe für "Anlaufstelle", "UV-Ereignis" und "Hilfebedürftige DVP herausfinden" geschah in tabellarischer Form.
+
 Im folgenden werden die API Konzepte kurz beschrieben:
-1. Konzept für "Anlaufstelle":
+1. Konzept für Service "Anlaufstelle":
 
 Für die "Anlaufstellen" werden mit der REST API die nötigen CRUD-Operationen zur Verfügung gestellt. Das bedeutet, Anlaufstellen können angelegt, eingesehen, bearbeitet und gelöscht werden. Zudem können neue Mitarbeiter hinzugefügt, sowie bestehende Mitarbeiter eingesehen, bearbeitet und gelöscht werden.  
 
-2. Konzept für "UV-Ereignis":
+2. Konzept für Service "UV-Ereignis":
 
 Für das "UV-Ereignis" werden mit der REST API die nötigen CRUD-Operationen zur Verfügung gestellt. Das bedeutet, UV-Ereignisse können erstellt, eingesehen, bearbeitet und gelöscht werden. Zudem kann eine Sprachnachricht hinzuzufügen und das Event zum Senden markiert werden. Danke-Nachrichten können dem UV-Ereignis hinzugefügt und wieder abgerufen werden.
 
 Außerdem enthält das UVE eine Liste (Potentielle DVP Liste) mit den potentiell hilfsbedürftigen DVPs. Diese Liste wird durch den MAS gefiltert, indem dieser die Bilder auswählt (0 bis n Bilder), die die hilfsbedürftige Person darstellen könnte. Durch die Filterung wird die Hilfsbeduerftige DVP Liste erstellt. Die Filterung wird von der Rest API abgebildet.
 
-3. Konzept für "Hilfbedürftige DVP herausfinden":
+3. Konzept für Service "Hilfbedürftige DVP herausfinden":
 
 Von der Subdomäne "Draußen-Ortung" bekommt unsere Subdomäne alle DVPs mit ihren dazugehörigen GSP-Daten der letzten x-Minuten. Die Filterung dieser Liste nach den DVPs, die sich in den letzten x Minutem im Umkreis der Anlaufstelle befunden haben (Potentielle DVPs), wird durch die REST API abgebildet.
 
-[Hier](Konzept-APIs) kann die aktuelle Version der REST API eingesehen werden. 
+[Hier](Konzept-APIs) kann die aktuelleste Version der REST API eingesehen werden. 
 
 ## 26.10.2018
 ### 1. Iteration: Bounded Context 
@@ -61,7 +85,7 @@ Der Bounded Context wurde überarbeitet ([Version 2](2.1-Bounded-Context#version
 ### 0. Iteration: Implementierung
 Mit der Implementierung der Mircoservices (Anlaufstelle und UV-Event) wurde begonnen. Auf Basis des Bounded Context wurde eine erste Version des Domain-Layers erstellt. Die Microservices werden in Spring Boot implementiert. Eine Persisitierung der Domänenklassen erfolgt mit JPA Notationen. Implementiert wird in englisch. 
 
-[Hier](Implementierung#implementierung-aggregates) kann die Beschreibung (aktuelle Version) der Implementierung der Aggregates eingesehen werden. 
+[Hier](Implementierung#implementierung-aggregates) kann die Beschreibung (aktuelleste Version) der Implementierung der Aggregates eingesehen werden. 
 ### 0. Iteration: Szenario    
 Das Szenario, für welches unser Team "Ungewöhnliches Verhalten" zuständig ist, haben wir in einer Schritt-für-Schritt Anleitung schriftlich festgehalten:
 - Die MAS drückt den Button auf ihrer Handy-App
@@ -73,7 +97,7 @@ Das Szenario, für welches unser Team "Ungewöhnliches Verhalten" zuständig ist
 - Die Liste der hilfsbedürftigen DVPs wird gemeinsam mit der Sprachnachricht (UV-Event) an die Subdomäne “Behebung einer Notlage” versandt.
 - Die generische Danke-Nachricht von der Subdomäne "Behebung einer Notlage" wird an die MAS gesendet.
 
-[Hier](https://github.com/Archi-Lab/fae-team-4/wiki#szenario)    kann das aktuelle Szenario eingesehen werden. 
+[Hier](https://github.com/Archi-Lab/fae-team-4/wiki#szenario) kann das aktuelleste Szenario eingesehen werden. 
 
 ## 19.10.2018
 ### 0. Iteration: Bounded Context 
