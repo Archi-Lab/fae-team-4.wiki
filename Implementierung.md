@@ -1,6 +1,6 @@
 # Implementierung des Konzepts
 
-## Version 3: Erweiterung um Docker Container
+## Docker Container
 
 ### 0. Vorbereitung
 [Docker for Windows](https://docs.docker.com/docker-for-windows/) installieren.
@@ -97,7 +97,7 @@ ENTRYPOINT ["java", "-jar", "AnlaufstellenService.jar"]
 - Container erstellen: docker create -p 8082:8082 --name fae-anlaufstellen fae-anlaufstellen-image
 - Container gestartet: docker start fae-anlaufstellen
 
-## Version 2: Erweiterung um Spring Data Rest
+## Spring Data Rest
 Im zweiten Schritt wurden die Services um Spring Data Rest erweitert. Grundlage dazu waren die im Konzept entwickelten Rest API Definitionen. Zusätzlich wurde das Projekt "DVP" hinzugefügt, um die Historie der GPS-Positionen zu erstellen.
 
 ### Projekt DVP
@@ -115,5 +115,5 @@ Enthält die generierte API.
 Die meisten in der spezifizierten Methoden können durch die von Spring Data Rest autogenerierten Methoden abgedeckt werden. UVE erhält einen Controller. Eventuell müssen diese im weiteren Verlauf noch überarbeitet werden.
 -> TBD Selina
 
-## Version 1: Implementierung Aggregates
+## Implementierung Aggregates
 In der ersten Version haben wir die Aggregates Anlaufstelle und Ungewoehnliches Verhalten mit den zugehörigen Models implementiert. Zusätzlich dazu kamen die entsprechenden Repositories und Tests.
