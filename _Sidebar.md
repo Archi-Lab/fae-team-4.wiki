@@ -3,7 +3,7 @@
     1. [Oliver Drotbohm](Oliver-Drotbohm-REST-Beyond-the-Obvious)
     2. [Ansgar Brauner](Ansgar-Brauner-Microservice-Migration-in-a-Brownfield)
     3. [Axel Burghof](Axel-Burghof-Container-&-Execution-Environment)
-3. [Design Entscheidungen](Design-Entscheidungen)
+3. [Design Entscheidungen](Decision-Log)
     1. [Bounded Context](Bounded-Context)
     2. [Konzept APIs](Konzept-APIs)
     3. [Zustandsdiagramm](Zustandsdiagramm)
