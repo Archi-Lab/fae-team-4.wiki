@@ -1,11 +1,8 @@
 # Container & Execution Environment
 
 Fokus auf Infrastruktur (bei Microservices-Architecture bzw. Verteilte Systeme)
-
 Generell: Microservices müssen gut skalierbar sein. 
-
 --> Man muss sie nach Bedarf einsetzen können. 
-
 --> Benötigt entsprechende Technologien
 Infrastruktur in:
 1)	Development (Entwicklung)
