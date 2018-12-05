@@ -84,6 +84,9 @@ Die bestehenden Microservices wurden um Spring Data Rest erweitert. Das bedeutet
 Implementiert wird nach REST Maturity Model Level 3. 
 --> TBD: Level 3 erklären 
 
+Zusätzlich wurde der HAL Browser eingebunden. 
+--> TBD: HAL Browser erklären 
+
 ### Projekt DVP
 Sammelt die aktuellen Positionen der DVPs, die von "Draußen Ortnung" veröffentlicht werden. Der Service DVP bietet die Möglichkeit über die HTTP-Methode Get mit Filtern (Latitude, Longitude, Radius) alle DVPs zu erhalten, die sich im Angegebenen Umkreis um die Position befinden.
 
@@ -100,7 +103,9 @@ Die meisten in der spezifizierten Methoden können durch die von Spring Data Res
 
 ## Implementierung Aggregates
 Für jedes Aggregate (Anlaufstelle, DVP und UV-Ereignis) wurde mittels [Spring Initializr](https://start.spring.io) ein Gradle Projekt mit Java und Spring Boot angelegt (Abhängigkeiten: H2, JPA, Web). Als Datenbankmanagementsystem wird die H2 Database Engine verwendet. Das Datenmodell wird mit JPA (Java Persistence API) erstellt, indem Klassen und Beziehungen (also nach MVC die Models) auf ein Datenmodell überführt werden.
-Neben den Models beinhalten die Projekte die entsprechenden Repositories sowie Tests. 
+Neben den Models beinhalten die Projekte die entsprechenden Repositories sowie Tests.
+
+Zur Implementierung wurde noch die Java-Bibliothek Lombok eingebunden. Diese ermöglicht es über Annotationen Code einzusparen. Zum Beispiel werden über die Annotation @Setter überhalb der Klassendeklaration für alle nicht statischen Variablen automatisch Setter-Methoden erzeugt. So muss man als Entwickler nicht nur weniger Code schreiben, sondern die Klasse bleibt auch besser lesbar.   
 
 ### Microservice DVP
 Der Microservice DVP speichert die letzten Positionen von den demenziell Veränderten. Die Positionen der DVPs erhält der Service über Events von der Draußen-Ortung. Jede Positionsänderung wird von der Subdomäne Draußen-Ortung per Event verschickt. 
