@@ -78,25 +78,6 @@ Hier werden die drei Services in einer Datei.<br/>
 **context** = Startverzeichnis der einzelnen Services<br/>
 **dockerfile** = Das Dockerfile liegt immer im Startverzeichnis (context) des Services, deshalb wird nur der Name selbst angegeben.
 
-### Virtual Box & Docker Toolbox installieren
-- Docker & Virtual Box wird genutzt, um Container zu verwalten
-- Hardwarebeschleunigung im BIOS für die VM aktivieren
-
-### Uber jar für Microservice erstellen
-- Uber jar = jar mit allen Dependencies
-- Gradle Build Command: ./gradlew build && java -jar build/libs/gs-spring-boot-docker-0.1.0.jar
-
-### Dockerfile erstellen
-FROM java:8 
-EXPOSE 8082
-ADD build/libs/AnlaufstellenService-0.0.1-SNAPSHOT.jar AnlaufstellenService.jar 
-ENTRYPOINT ["java", "-jar", "AnlaufstellenService.jar"]
-
-### Docker Image / Container erstellen und Container starten
-- Image erstellen: docker image build -t fae-anlaufstellen-image -f Dockerfile .
-- Container erstellen: docker create -p 8082:8082 --name fae-anlaufstellen fae-anlaufstellen-image
-- Container gestartet: docker start fae-anlaufstellen
-
 ## Spring Data Rest
 Im zweiten Schritt wurden die Services um Spring Data Rest erweitert. Grundlage dazu waren die im Konzept entwickelten Rest API Definitionen. Zusätzlich wurde das Projekt "DVP" hinzugefügt, um die Historie der GPS-Positionen zu erstellen.
 
