@@ -82,8 +82,7 @@ Hier werden die drei Services in einer Datei.<br/>
 Im zweiten Schritt wurden die Services um Spring Data Rest erweitert. Grundlage dazu waren die im Konzept entwickelten Rest API Definitionen. Zusätzlich wurde das Projekt "DVP" hinzugefügt, um die Historie der GPS-Positionen zu erstellen.
 
 ### Projekt DVP
-Enthält einen eigenen Controller, um die beiden GET Methoden abzudecken. (GetAll und GetFilter) 
--> TBD Florian
+Sammelt die aktuellen Positionen der DVPs, die von "Draußen Ortnung" veröffentlicht werden. Der Service bietet die Möglichkeit über ein Get mit Filtern alle DVPs zu erhalten, die sich im Angegebenen Umkreis um die Position befinden.
 
 **Implementierung Filterung**
 -> TBD Franzi
