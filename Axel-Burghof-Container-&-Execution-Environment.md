@@ -112,4 +112,10 @@ Pipeline = Schrittfolge/Stages
 
 --> Deshalb Container Orchestrierung
 * Docker Compose: Mehrere Services an einem Stück konfigurieren z.B. Dienste wie Kafka, Apache, Webservice etc. in YAML-Datei
-* Auf mehreren Maschinen: Docker swarm oder Kubernetes, weil unabhängig von Technologien und Anwendungen.
+* Auf mehreren Maschinen: Docker swarm oder Kubernetes, weil unabhängig von Technologien und Anwendungen. Kubernetes wird empfohlen. Es entwickelt sich aktuell zum Industriestandard. Die Weiterentwicklung von Docker swarm stockt. Zudem zeigt die Entwicklung von Docker eine Tendenz zur Zusammenarbeit mit Kubernetes. 
+
+--> Container Orchestrierung wird jedoch wahrscheinlich nicht für das Projekt relevant werden.
+
+## Empfehlung für unser Projekt
+* einen Container für einen Microservice 
+* ggf. Ergänzung um VM, falls Software eingesetzt wird, die nicht für die Cloud gebaut wurden (z.B. Oracle-DB)
