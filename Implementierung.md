@@ -79,10 +79,13 @@ Hier werden die drei Services in einer Datei.<br/>
 **dockerfile** = Das Dockerfile liegt immer im Startverzeichnis (context) des Services, deshalb wird nur der Name selbst angegeben.
 
 ## Spring Data Rest
-Im zweiten Schritt wurden die Services um Spring Data Rest erweitert. Grundlage dazu waren die im Konzept entwickelten Rest API Definitionen. Zusätzlich wurde das Projekt "DVP" hinzugefügt, um die Historie der GPS-Positionen zu erstellen.
+Die bestehenden Microservices wurden um Spring Data Rest erweitert. Das bedeutet, dass den Services wurden die entsprechenden Controller hinzugefügt. Grundlage dazu waren die konzeptuell entwickelten Rest API Definitionen. 
+
+Implementiert wird nach REST Maturity Model Level 3. 
+--> TBD: Level 3 erklären 
 
 ### Projekt DVP
-Sammelt die aktuellen Positionen der DVPs, die von "Draußen Ortnung" veröffentlicht werden. Der Service bietet die Möglichkeit über ein Get mit Filtern alle DVPs zu erhalten, die sich im Angegebenen Umkreis um die Position befinden.
+Sammelt die aktuellen Positionen der DVPs, die von "Draußen Ortnung" veröffentlicht werden. Der Service DVP bietet die Möglichkeit über die HTTP-Methode Get mit Filtern (Latitude, Longitude, Radius) alle DVPs zu erhalten, die sich im Angegebenen Umkreis um die Position befinden.
 
 **Implementierung Filterung**
 -> TBD Franzi
@@ -96,4 +99,46 @@ Die meisten in der spezifizierten Methoden können durch die von Spring Data Res
 -> TBD Selina
 
 ## Implementierung Aggregates
-In der ersten Version haben wir die Aggregates Anlaufstelle und Ungewoehnliches Verhalten mit den zugehörigen Models implementiert. Zusätzlich dazu kamen die entsprechenden Repositories und Tests.
+Für jedes Aggregate (Anlaufstelle, DVP und UV-Ereignis) wurde mittels [Spring Initializr](https://start.spring.io) ein Gradle Projekt mit Java und Spring Boot angelegt (Abhängigkeiten: H2, JPA, Web). Als Datenbankmanagementsystem wird die H2 Database Engine verwendet. Das Datenmodell wird mit JPA (Java Persistence API) erstellt, indem Klassen und Beziehungen (also nach MVC die Models) auf ein Datenmodell überführt werden.
+Neben den Models beinhalten die Projekte die entsprechenden Repositories sowie Tests. 
+
+### Microservice DVP
+Der Microservice DVP speichert die letzten Positionen von den demenziell Veränderten. Die Positionen der DVPs erhält der Service über Events von der Draußen-Ortung. Jede Positionsänderung wird von der Subdomäne Draußen-Ortung per Event verschickt. 
+DVPs in einem Radius (in km) um eine bestimmte Position (Latitude, Longitude) können abgefragt werden.
+
+**Models:**
+* Aufenthaltsort (@Entity)
+* DVP (@Entity)
+* Position (@Embeddable)
+
+**Repositories:**
+* AufenthaltsorteRepository (@Repository): erbt von CrudRepository<Aufenthaltsort, Long>
+* DvpRepository (@Repository): erbt von CrudRepository<DVP, Long>
+* CustomDvpRepository (Interface): wird implementiert von CustomDvpRepositoryImpl (@Repository)
+
+### Microservice Anlaufstellen
+Der Micorserice Anlaufstellen bietet die Möglichkeit Anlaufstellen mit ihren Mitarbeitern zu pflegen.
+
+**Models:**
+* Adresse (@Embeddable)
+* Anlaufstelle (@Entity)
+* Mitarbeiter (@Entity)
+* Position (@Embeddable)
+* Postleitzahl (@Embeddable)
+
+**Repositories:**
+* AnlaufstelleRepository (@Repository): erbt von CrudRepository<Anlaufstelle, Long>
+* MitarbeiterRepository (@Repository): erbt von CrudRepository<Mitarbeiter, Long>
+
+### Microservice UvEreignis
+Der Micorserice erlaubt es Mitarbeitern von Anlaufstellen ungewöhnliches Verhalten von demenziell Veränderten zu melden. Per Event wird die Subdomäne "Behebung einer Notlage" über das ungewöhnliche Verhalten informiert. Diese sind dann dafür zuständig die Notlage zu beheben, indem die Bezugsperson der DVP mit dem ungewöhnlichen Verhalten benachrichtigt wird. 
+
+**Models:**
+* Dankenachricht (@Embeddable)
+* DVPerson (@Embeddable)
+* Position (@Embeddable)
+* Sprachnachricht (@Embeddable)
+* UVEreignis (@Entity)
+
+**Repositories:**
+* UVEreignisRepository (@Repository): erbt von CrudRepository<UVEreignis, Long>
