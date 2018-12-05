@@ -91,7 +91,7 @@ Zusätzlich wurde der HAL Browser eingebunden.
 Der Service DVP bietet die Möglichkeit über die HTTP-Methode Get mit Filtern (Latitude, Longitude, Radius) alle DVPs zu erhalten, die sich im Angegebenen Umkreis um die Position befinden.
 
 **Implementierung Filterung**
--> TBD Franzi
+-> TBD David
 
 ### Projekt AS
 -> TBD Sebastian
