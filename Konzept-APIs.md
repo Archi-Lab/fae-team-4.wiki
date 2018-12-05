@@ -24,9 +24,7 @@ Die Aufgabe des DVP-Services ist es, die GPS-Positionen der DVPs von der Drausse
 
 | Method | URI                                    | Action                                      | Response           |
 |--------|----------------------------------------|---------------------------------------------|--------------------|
-| GET    | /dvps                                  | Rufe alle DVPs ab                           | List&lt;DVP>          |
 | GET    | /dvps/filter                                  | Rufe alle DVPs ab (Filter)                          | List&lt;DVP>          |
-| GET    | /dvps/{id}                             | Rufe eine DVPs ab                           | DVP                |
 
 #### Filter
 | Parameter | Typ | Beschreibung |
