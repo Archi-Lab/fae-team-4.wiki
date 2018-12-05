@@ -19,7 +19,7 @@ Aus diesem Grund musste ein neues Aggregat "DVP" hinzugefügt werden. Aus diesem
 
 **Aggregates:** (_root_)
 * _Anlaufstelle (AS)_ mit MAS, AS-Position
-* _UV-Event_ mit Sprachnachricht, Danke-Nachricht, DVP-Liste, DVP-Position, DVP-Bild
+* _UV-Ereignis_ mit Sprachnachricht, Danke-Nachricht, DVP-Liste, DVP-Position, DVP-Bild
 * _DVP_ mit Positionsliste
 
 ![Context Map](images/ContextMap_091118.png)
