@@ -88,13 +88,12 @@ Zusätzlich wurde der HAL Browser eingebunden.
 --> TBD: HAL Browser erklären 
 
 ### Projekt DVP
-Sammelt die aktuellen Positionen der DVPs, die von "Draußen Ortnung" veröffentlicht werden. Der Service DVP bietet die Möglichkeit über die HTTP-Methode Get mit Filtern (Latitude, Longitude, Radius) alle DVPs zu erhalten, die sich im Angegebenen Umkreis um die Position befinden.
+Der Service DVP bietet die Möglichkeit über die HTTP-Methode Get mit Filtern (Latitude, Longitude, Radius) alle DVPs zu erhalten, die sich im Angegebenen Umkreis um die Position befinden.
 
 **Implementierung Filterung**
 -> TBD Franzi
 
 ### Projekt AS
-Enthält die generierte API.
 -> TBD Sebastian
 
 ### Projekt Ungewoenliches Verhalten
