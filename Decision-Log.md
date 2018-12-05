@@ -4,7 +4,7 @@ Die Microservices wurden um je einen Docker-Container erweitert. Das Vorgehen da
 
 Zusätzlich wurde die Umsetzung der API Konzepte fortgesetzt. [Hier](Implementierung#spring-data-rest) kann die Beschreibung (aktuellste Version) der Implementierung der REST API eingesehen werden. 
 ### 2. Iteration: Konzept REST API
-Microservice "DVP" benötigt nur die Get-Methode getDVPs (URI: /dvps) mit der Filterung um Latitude, Longitude und Radius, die GET-Methode getDVP mit Angabe der Id konnte entfernt werden
+Der Microservice "DVP" benötigt nur die Get-Methode getDVPs (URI: /dvps) mit der Filterung um Latitude, Longitude und Radius. Die GET-Methode getDVP mit Angabe der Id konnte entfernt werden
 ### 1. Iteration: Events
 Die Event-Schnittstelle zwischen unserer Subdomäne und der Subdomäne "Behebung einer Notlage" wurde mit Anwesenheit beider Teams definiert. Dabei ist eine Customer-Supplier-Beziehung mit starker fachlicher Trennung entstanden. 
 
