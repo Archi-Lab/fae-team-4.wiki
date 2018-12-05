@@ -118,4 +118,4 @@ Pipeline = Schrittfolge/Stages
 
 ## Empfehlung für unser Projekt
 * einen Container für einen Microservice 
-* ggf. Ergänzung um VM, falls Software eingesetzt wird, die nicht für die Cloud gebaut wurden (z.B. Oracle-DB)
+* ggf. Ergänzung um VM, falls Software eingesetzt wird, die nicht für die Cloud entwickelt wurde (z.B. Oracle-DB)
