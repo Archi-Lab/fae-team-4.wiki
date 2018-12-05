@@ -1,6 +1,10 @@
 ## 30.11.2018
-### 2. Iteration: Implementierung
+### 3. Iteration: Implementierung
 Die Microservices wurden um je einen Docker-Container erweitert. Das Vorgehen dabei (aktuellste Version) kann [hier](Implementierung#docker-container) eingesehen werden.
+
+Zusätzlich wurde die Umsetzung der API Konzepte fortgesetzt. [Hier](Implementierung#spring-data-rest) kann die Beschreibung (aktuellste Version) der Implementierung der REST API eingesehen werden. 
+### 2. Iteration: Konzept REST API
+Microservice "DVP" benötigt nur die Get-Methode getDVPs (URI: /dvps) mit der Filterung um Latitude, Longitude und Radius, die GET-Methode getDVP mit Angabe der Id konnte entfernt werden
 ### 1. Iteration: Events
 Die Event-Schnittstelle zwischen unserer Subdomäne und der Subdomäne "Behebung einer Notlage" wurde mit Anwesenheit beider Teams definiert. Dabei ist eine Customer-Supplier-Beziehung mit starker fachlicher Trennung entstanden. 
 
@@ -17,7 +21,7 @@ Die Änderungen im Eventing wurden im Szenario eingebaut.
 
 ## 16.11.2018
 ### 2. Iteration: Implementierung
-Die Umsetzung der API Konzepte im Code wurde für alle Microservices fertiggestellt. 
+Die Umsetzung der API Konzepte im Code wurde für alle Microservices fortgesetzt. 
 
 [Hier](Implementierung#spring-data-rest) kann die Beschreibung (aktuellste Version) der Implementierung der REST API eingesehen werden. 
 
