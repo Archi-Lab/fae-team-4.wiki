@@ -93,8 +93,43 @@ Der Service DVP bietet die Möglichkeit über die HTTP-Methode GET mit Filtern (
 #### Implementierung Filterung  
 Für die Filterung werden die gespeicherten Koordinaten einer einzelnen DVP mit den übergebene Koordinaten verglichen. Hierfür wird die [Haversine-Formel](https://en.wikipedia.org/wiki/Haversine_formula) angewandt, mit welcher es Möglich ist den Abstand zwischen zwei Punkten einer Kugel im Hinblick auf ihre Längen- und Breitengrade zu bestimmen. Die Formel wird direkt in der Datenbankabfrage verwendet. Mittels Joins werden alle notwendigen Tabellen verknüpft, um über die gespeicherten Koordinaten der letzten X Minuten die DVP zu ermitteln. 
 
-### Projekt AS
--> TBD Sebastian
+### Projekt Anlaufstellenservice
+
+Der Anlaufstellenservice bietet REST Methoden an, um die bestehenden Anlaufstellen inklusive ihrer Mitarbeiter zu verwalten.
+
+#### Implementierung
+
+Zur Verwaltung sind die HTTP Methoden GET, POST, PUT und DELETE sowohl für die Anlaufstellen als auch die Mitarbeiter notwendig.
+Nach aktuellem Stand findet hier keine weitere Geschäftslogik statt, es werden ausschließlich Daten verwaltet.
+Spring Data REST erstellt für die erstellten Repositories auf Basis der zugrunde liegenden `model` Klassen 
+
+Da eine Anlaufstelle viele Mitarbeiter haben kann, ein Mitarbeiter aber nur zu einer Anlaufstelle gehört, wurden die beiden Klassen mittels einer `OneToMany` Beziehung verknüpft.
+```java
+@Entity
+public class Anlaufstelle {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    private long id;
+
+    @OneToMany
+    @JoinColumn(name = "anlaufstelle_id")
+    private List<Mitarbeiter> mitarbeiter = new ArrayList<>();
+}
+
+public class Mitarbeiter {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    public long id;
+
+    @ManyToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name="anlaufstelle_id")
+    private Anlaufstelle anlaufstelle;
+}
+```
+Durch die Verknüpfung der models können für jede Anlaufstelle unter `/anlaufstellen/1/mitarbeiter` die Mitarbeiter abgerufen werden.
+`/mitarbeiter/{mid}/anlaufstelle` liefert die Anlaufstelle zu der ein Mitarbeiter gehört.
 
 ### Projekt Ungewoehnliches Verhalten
 Die meisten in der spezifizierten Methoden können durch die von Spring Data Rest autogenerierten Methoden abgedeckt werden. UVE erhält einen Controller. Eventuell müssen diese im weiteren Verlauf noch überarbeitet werden.
