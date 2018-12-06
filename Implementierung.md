@@ -50,7 +50,7 @@ Dazu ist es erforderlich, dass alle Services als .jar kompiliert sind.
 Anschließend kann der Befehl `docker-compose up` im Startverzeichnis (dort liegt auch die Datei docker-compose.yml) ausgeführt werden.<br/>
 Die Datei 'docker-compose.yaml' 
 
-```
+```yaml
 version: '3.4'
 
 services:
