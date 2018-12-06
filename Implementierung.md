@@ -107,22 +107,18 @@ Da eine Anlaufstelle viele Mitarbeiter haben kann, ein Mitarbeiter aber nur zu e
 ```java
 @Entity
 public class Anlaufstelle {
-
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
     private long id;
-
     @OneToMany
     @JoinColumn(name = "anlaufstelle_id")
     private List<Mitarbeiter> mitarbeiter = new ArrayList<>();
 }
-
+@Entity
 public class Mitarbeiter {
-
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
     public long id;
-
     @ManyToOne(cascade = CascadeType.ALL)
     @JoinColumn(name="anlaufstelle_id")
     private Anlaufstelle anlaufstelle;
