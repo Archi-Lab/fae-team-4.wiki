@@ -88,15 +88,15 @@ Zusätzlich wurde der HAL Browser eingebunden.
 --> TBD: HAL Browser erklären 
 
 ### Projekt DVP
-Der Service DVP bietet die Möglichkeit über die HTTP-Methode Get mit Filtern (Latitude, Longitude, Radius) alle DVPs zu erhalten, die sich im Angegebenen Umkreis um die Position befinden.
+Der Service DVP bietet die Möglichkeit über die HTTP-Methode GET mit Filtern (Latitude, Longitude, Radius) alle DVPs zu erhalten, die sich im angegebenen Umkreis um die übergeben Position (GPS-Koordinaten) befinden.
 
 **Implementierung Filterung**
--> TBD David
+Für die Filterung werden die gespeicherten Koordinaten einer einzelnen DVP mit den übergebene Koordinaten verglichen. Hierfür wird die [Haversine-Formel](https://en.wikipedia.org/wiki/Haversine_formula) angewandt, mit welcher es Möglich ist den Abstand zwischen zwei Punkten einer Kugel im Hinblick auf ihre Längen- und Breitengrade zu bestimmen. Die Formel wird direkt in der Datenbankabfrage verwendet. Mittels Joins werden alle notwendigen Tabellen verknüpft, um über die gespeicherten Koordinaten der letzten X Minuten die DVP zu ermitteln. 
 
 ### Projekt AS
 -> TBD Sebastian
 
-### Projekt Ungewoenliches Verhalten
+### Projekt Ungewoehnliches Verhalten
 Die meisten in der spezifizierten Methoden können durch die von Spring Data Rest autogenerierten Methoden abgedeckt werden. UVE erhält einen Controller. Eventuell müssen diese im weiteren Verlauf noch überarbeitet werden.
 -> TBD Selina
 
