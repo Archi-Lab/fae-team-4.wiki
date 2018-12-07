@@ -26,14 +26,14 @@ Die verwendeten Befehle kurz erklärt. ([Details](https://docs.docker.com/engine
 **FROM** = Basisimage, in unserem Fall mit Java<br/>
 **EXPOSE** = Port, auf dem der Container kommuniziert. (Intern, Mapping auf einen externen Port in Docker-Compose)<br/>
 **ADD** = Die Jar Datei wird in das Image kopiert.<br/>
-**ENTRYPOINT** = Command um das jar dabei mit java auszuführen.<br/>
+**ENTRYPOINT** = Command um das jar mit java auszuführen.<br/>
 
 ### 3. Docker Image erstellen
 Mit dem folgenden Befehl wird das Image erstellt, der Befehl wird im Verzeichnis des Dockerfiles ausgeführt.
 ```
 docker build -t dvp .
 ```
-**-t dvp** = Name des Images
+**-t dvp** = Name des Images<br/>
 **.** = aktuelles Verzeichnis
 
 ### 4. Docker starten
