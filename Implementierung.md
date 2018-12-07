@@ -127,9 +127,45 @@ public class Mitarbeiter {
 Durch die Verknüpfung der models können für jede Anlaufstelle unter `/anlaufstellen/1/mitarbeiter` die Mitarbeiter abgerufen werden.
 `/mitarbeiter/{mid}/anlaufstelle` liefert die Anlaufstelle zu der ein Mitarbeiter gehört.
 
-### Projekt Ungewoehnliches Verhalten
-Die meisten in der spezifizierten Methoden können durch die von Spring Data Rest autogenerierten Methoden abgedeckt werden. UVE erhält einen Controller. Eventuell müssen diese im weiteren Verlauf noch überarbeitet werden.
--> TBD Selina
+### Projekt UVEreignis
+Die meisten der spezifizierten Methoden können durch die von Spring Data Rest autogenerierten Methoden abgedeckt werden. UVE erhält einen Controller. Eventuell müssen diese im weiteren Verlauf noch überarbeitet werden.
+**Implementierung UVEreignis**
+UVEreignis mit Sprachnachricht und Dankenachricht verknüpft.
+CODE
+**Implementierung des REST-Controllers*_*
+Im UVEreignisController müssen unter anderem Methoden für das hinzufügen einer Sprach- oder Dankenachricht abgedeckt werden. Hierfür wird eine Sprachnachricht- und eine DankenachrichtRepository nötig. 
+Die GET-Methode auf ein bestimmtes UVEreignis sieht dann wie folgt aus.
+```java
+/**
+ * GET auf bestimmtes UVEreignis (by ID)
+ * @param eid ID des UVEreignis
+ * @return
+ */
+@GetMapping(path = "/uvereignisse/{eId}")
+public ResponseEntity<?> getUVEreignis (@PathVariable("eId") long eid) {
+    final Optional<UVEreignis> uvEreignis = this.uvEreignisRepository.findById(eid);
+    Resource<Optional<UVEreignis>> uvEreignisRessource = new Resource<>(uvEreignis);
+    uvEreignisRessource.add(linkTo(methodOn(UVEreignisController.class).getUVEreignis(eid)).withSelfRel());
+    return ResponseEntity.ok(uvEreignisRessource);
+}
+```
+
+Um dem UVEreignis eine Sprachnachricht hinzuzufügen, muss der UVEController die Möglichkeit haben ein neues Objekt zu erstellen und dieses dem UVE per setter hinzuzufügen.
+```java
+@PostMapping(path = "/uvereignisse/{eid}/sprachnachricht")
+public ResponseEntity<?> postDankenachricht(@PathVariable("eid") long eid, @RequestBody Dankenachricht dankenachricht) {
+    LOGGER.info("POST Dankenachricht zum UVEreignis {}", eid);
+    Optional<UVEreignis> optionalUVEreignis = this.uvEreignisRepository.findById(eid);
+    if (optionalUVEreignis.isPresent()) {
+        UVEreignis uvEreignis = optionalUVEreignis.get(); //nicht final?
+        uvEreignis.setDankenachricht(dankenachricht);
+        return new ResponseEntity<>(uvEreignisRepository.save(uvEreignis), HttpStatus.CREATED);
+    } else {
+        LOGGER.info("UVEreignis {} not found", eid);
+        return ResponseEntity.notFound().build();
+    }
+}
+```
 
 ## Implementierung Aggregates
 Für jedes Aggregate (Anlaufstelle, DVP und UV-Ereignis) wurde mittels [Spring Initializr](https://start.spring.io) ein Gradle Projekt mit Java und Spring Boot angelegt (Abhängigkeiten: H2, JPA, Web). Als Datenbankmanagementsystem wird die H2 Database Engine verwendet. Das Datenmodell wird mit JPA (Java Persistence API) erstellt, indem Klassen und Beziehungen (also nach MVC die Models) auf ein Datenmodell überführt werden.
