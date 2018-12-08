@@ -1,20 +1,28 @@
 ## Wechsel der Datenbank: von H2 zu postgres
 -> TBD Florian
 
-## Events
+## Implementierung Eventing
 
 ### Apache Kafka
+--> TBD 
 
-### Event-Consumer DVP Änderung
+### Implementierung Event-Consumer und -Producer 
+Im Folgenden werden die implementierten Event-Consumer und -Producer näher erläutert:
+
+**Event-Consumer: Änderung einer DVP (Subdomäne "DVP")**
+
 --> TBD Sebastian
 
-### Event-Consumer Draußen Ortung 
+**Event-Consumer: Änderung Position einer DVP (Subdomäne "Draußen Ortung")**
+
 --> TBD Franzi
 
-### Event-Consumer Notlage behoben 
+**Event-Consumer: Notlage behoben (Subdomäne "Behebung einer Notlage")**
+
 --> TBD David
 
-### Event-Producer DVP_UVE 
+**Event-Producer: Ungewöhnliche Verhalten wurde festgestellt**
+
 --> TBD Jann
 
 ## Docker Container
