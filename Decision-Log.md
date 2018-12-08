@@ -108,7 +108,7 @@ Außerdem enthält das UVE eine Liste (Potentielle DVP Liste) mit den potentiell
 
 Von der Subdomäne "Draußen-Ortung" bekommt unsere Subdomäne alle DVPs mit ihren dazugehörigen GSP-Daten der letzten x-Minuten. Die Filterung dieser Liste nach den DVPs, die sich in den letzten x Minutem im Umkreis der Anlaufstelle befunden haben (Potentielle DVPs), wird durch die REST API abgebildet.
 
-[Hier](Konzept-APIs) kann die aktuellste Version der REST API eingesehen werden. 
+[Hier](Konzept-REST-APIs) kann die aktuellste Version der REST API eingesehen werden. 
 
 ## 26.10.2018
 ### 1. Iteration: Bounded Context 
