@@ -6,3 +6,4 @@ Jedes Subteam hat die Aufgabe die aus ihrer Sicht zentralen Erkenntnisse zusamme
 Unsere Zusammenfassungen:
 1. [Oliver Gierke: REST Beyond the Obvious (02.10.2018)](Oliver-Drotbohm-REST-Beyond-the-Obvious)
 2. [Ansgar Brauner: Microservice Migration in a Brownfield Project (16.11.2018)](Ansgar-Brauner-Microservice-Migration-in-a-Brownfield)
+3. [Axel Burghof: Container & Execution Environment](Axel-Burghof-Container-&-Execution-Environment)
