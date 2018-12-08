@@ -12,7 +12,7 @@ Die Event-Schnittstelle zwischen unserer Subdomäne und der Subdomäne "Behebung
 
 Wenn ein Ungewöhnliches Verhalten mehreren DVPs zugeordnet wird, wird das Event "UV entdeckt" für alle DVPs einzeln versendet. Das Event enthält **alle** Informationen zum Ungewöhnlichen Verhalten. Bevor die Danke-Nachricht an die Anlaufstelle versendet werden kann, muss die Subdomäne "UV" warten, bis sie von der Subdomäne "Behebung einer Notlage" zu allen versendeten Events das Event "Notlage gelöst" erhalten hat.   
 
-[Hier](Events) kann die genaue Beschreibung (aktuellste Version) der Events eingesehen werden. 
+[Hier](Konzept-Events) kann die genaue Beschreibung (aktuellste Version) der Events eingesehen werden. 
 
 ### 1. Iteration: Szenario  
 Die Änderungen im Eventing wurden im Szenario eingebaut.
