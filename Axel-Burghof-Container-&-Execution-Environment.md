@@ -79,14 +79,25 @@ Wrap up: Unterschied in Betrieb und Entwicklung
 ### What’s the Problem?
 Betrieb: Sorgt dafür, dass alles läuft --> Stetigkeit
 
+in Konflikt mit
+
 Entwicklung: An Änderungen und Optimierung interessiert 
 
---> Kulturwandel DevOps: Operations Stability vs. Dev Change
+--> Kulturwandel DevOps: Entwicklung und Betrieb arbeiten zusammen
 
 ### Working Model
+- Plan 
+- Build
+- Continuos Integration
+- Deploy
+- Operate
+- Continuos Feedback
+
+-> beginnt dann wieder bei 1) Plan
+
 * Am echten Betrieb orientiert
 * Ständige Verbesserung
-Bei Microservices kritischer, weil es so viele Berührungspunkte gibt
+* Bei Microservices kritischer, weil es so viele Berührungspunkte gibt
 
 ### CI/CD Pipeline (z.B. mit Jenkins)
 Pipeline = Schrittfolge/Stages
