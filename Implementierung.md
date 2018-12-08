@@ -1,4 +1,21 @@
-# Implementierung des Konzepts
+## Wechsel der Datenbank: von H2 zu postgres
+-> TBD Florian
+
+## Events
+
+### Apache Kafka
+
+### Event-Consumer DVP Änderung
+--> TBD Sebastian
+
+### Event-Consumer Draußen Ortung 
+--> TBD Franzi
+
+### Event-Consumer Notlage behoben 
+--> TBD David
+
+### Event-Producer DVP_UVE 
+--> TBD Jann
 
 ## Docker Container
 
