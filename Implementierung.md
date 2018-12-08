@@ -2,6 +2,7 @@
 -> TBD Florian
 
 ## Implementierung Eventing
+Die bestehenden Microservices wurden um Eventing erweitert. Dafür kommt Apache Kafka zum Einsatz. Grundlage dazu waren die konzeptuell entwickelten Event Definitionen, die zuvor auch mit den dazugehörigen Subdomänen abgesprochen wurden. 
 
 ### Apache Kafka
 --> TBD 
