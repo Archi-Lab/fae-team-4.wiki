@@ -1,3 +1,5 @@
+## Version 5
+--> TBD Jann
 ## Version 4
 Bei den vorherigen Versionen wurde angenommen, dass die Subdomäne "Draußen-Ortung" die Positionen aller DVPs nachhält und diese dort angefragt werden können. Jedoch verteilt die Subdomäne die Positionen der DVPs in Form von Events. Das bedeutet, dass die "Draußen-Ortung" bei jeder Positionsänderung eines DVPs ein Event feuert.
 Aus diesem Grund musste ein neues Aggregat "DVP" hinzugefügt werden. Aus diesem Aggregat wird ein Service resultieren, welcher die einkommenden Events verarbeitet und für jede DVP eine Positionsliste pflegt. Eine Positionsliste enthält dabei historisierte Positionsangaben einer DVP über einen Zeitraum, welcher einige Minuten umfasst. Historisierte Positionsangaben werden aus dem Grund benötigt, dass sich auffällig verhaltende DVPs wieder von einer Anlaufstelle wegbewegen könnten, bis eine MAS ein UV-Ereignis auslöst. Diese könnten ohne Historisieren nicht korrekt identifiziert werden. Auch die Funktionalität der Filterung anhand von Positionen wurde in diesen neuen Service integriert, sodass der bisher existierende Service "Hilfebedürftige DVP herausfinden" irrelevant geworden ist.
