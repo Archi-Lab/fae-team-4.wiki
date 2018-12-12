@@ -113,7 +113,7 @@ Die zweite Stufe nutzt URIs und HTTP aus URI, HTTP-Methoden und HATEOAS. Die Die
 #### Level 3 - Hypermedia controls
 Die dritte Stufe nutzt alle drei, d.h. URIs und HTTP und HATEOAS. Dies ist die ausgereifteste Stufe des Richardson-Modells, die eine leichte Auffindbarkeit fördert und es den Antworten mit HATEOAS leicht macht, selbsterklärend zu sein. Der Dienst führt die Verbraucher durch eine Reihe von Ressourcen und verursacht dadurch Übergänge des Anwendungszustands.
 
-Zusätzlich wurde der HAL Browser eingebunden. HAL steht für (JSON) Hypertext Application Language. HAL ist ein einfaches Format, das einen konsistenten und einfachen Weg zur Hyperlink-Funktion zwischen den Ressourcen in unserer API bietet. Die Einbindung von HAL in unsere REST-API macht es für den Benutzer viel besser zugänglich und ist im Wesentlichen selbstdokumentierend. 
+Zusätzlich wurde der **HAL Browser** eingebunden. HAL steht für (JSON) Hypertext Application Language. HAL ist ein einfaches Format, das einen konsistenten und einfachen Weg zur Hyperlink-Funktion zwischen den Ressourcen in unserer API bietet. Die Einbindung von HAL in unsere REST-API macht es für den Benutzer viel besser zugänglich und ist im Wesentlichen selbstdokumentierend. 
 Das HAL-Modell beruht auf zwei einfachen Konzepten.
 1. Ressourcen, die 
 * Links zu relevanten URIs
@@ -126,6 +126,7 @@ enthalten.
 * eine Beziehung oder Relation zum Link
 * und ein paar weitere optionale Eigenschaften, die bei der Abschreibung, Inhaltsverhandlung usw. helfen,
 enthalten.
+
 Der HAL-Browser bietet eine In-Browser-GUI, um Ihre REST-API zu durchlaufen.
 
 ### Projekt DVP
