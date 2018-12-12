@@ -113,8 +113,8 @@ Die zweite Stufe nutzt URIs und HTTP aus URI, HTTP-Methoden und HATEOAS. Die Die
 #### Level 3 - Hypermedia controls
 Die dritte Stufe nutzt alle drei, d.h. URIs und HTTP und HATEOAS. Dies ist die ausgereifteste Stufe des Richardson-Modells, die eine leichte Auffindbarkeit fördert und es den Antworten mit HATEOAS leicht macht, selbsterklärend zu sein. Der Dienst führt die Verbraucher durch eine Reihe von Ressourcen und verursacht dadurch Übergänge des Anwendungszustands.
 
-Zusätzlich wurde der **HAL Browser** eingebunden. HAL steht für (JSON) Hypertext Application Language. HAL ist ein einfaches Format, das einen konsistenten und einfachen Weg zur Hyperlink-Funktion zwischen den Ressourcen in unserer API bietet. Die Einbindung von HAL in unsere REST-API macht es für den Benutzer viel besser zugänglich und ist im Wesentlichen selbstdokumentierend. 
-Das HAL-Modell beruht auf zwei einfachen Konzepten.
+Zusätzlich wurde der **HAL Browser** eingebunden. HAL steht für (JSON) Hypertext Application Language. Es ist ein einfaches Format, das einen konsistenten und einfachen Weg zur Hyperlink-Funktion zwischen den Ressourcen in unserer API bietet. Die Einbindung von HAL in unsere REST-API macht es für den Benutzer viel besser zugänglich und ist im Wesentlichen selbstdokumentierend. 
+Das HAL-Modell beruht auf zwei einfachen Konzepten:
 1. Ressourcen, die 
 * Links zu relevanten URIs
 * eingebettete Ressourcen
@@ -124,10 +124,10 @@ enthalten.
 2. Links, die
 * eine Ziel-URI
 * eine Beziehung oder Relation zum Link
-* und ein paar weitere optionale Eigenschaften, die bei der Abschreibung, Inhaltsverhandlung usw. helfen,
+* und ein paar weitere optionale Eigenschaften, die bei depreciation, content negotiation usw. helfen,
 enthalten.
 
-Der HAL-Browser bietet eine In-Browser-GUI, um Ihre REST-API zu durchlaufen.
+Der HAL-Browser bietet eine In-Browser-GUI, um Ihre REST-API zu durchlaufen. Die Implemetierung des HAL Browsers gestaltet sich sehr einfach, da er mit `implementation('org.springframework.data:spring-data-rest-hal-browser')` in die gradle Dependencies eingebunden werden kann. Sobald wir die Dependency haben, konfiguriert Spring den Browser automatisch und stellt ihn über den Standard-Endpoint zur Verfügung. Der HAL-Browser gliedert sich in zwei Teile - den Explorer und den Inspektor. Der HAL Explorer ist dazu da neue Teile unserer API in Bezug auf den aktuellen Endpunkt zu erkunden. Er enthält eine Suchleiste sowie Textfelder, um benutzerdefinierte Auftragsköpfe und Eigenschaften des aktuellen Endpunkts anzuzeigen.
 
 ### Projekt DVP
 Der Service DVP bietet die Möglichkeit über die HTTP-Methode GET mit Filtern (Latitude, Longitude, Radius) alle DVPs zu erhalten, die sich im angegebenen Umkreis um die übergeben Position (GPS-Koordinaten) befinden.
