@@ -107,8 +107,11 @@ Hier werden die drei Services in einer Datei.<br/>
 ## Spring Data Rest
 Die bestehenden Microservices wurden um Spring Data Rest erweitert. Das bedeutet, dass den Services wurden die entsprechenden Controller hinzugefügt. Grundlage dazu waren die konzeptuell entwickelten Rest API Definitionen. 
 
-Implementiert wird nach REST Maturity Model Level 3. 
---> TBD: Level 3 erklären 
+Implementiert wird nach **REST Maturity Model** Level 3. Leonard Richardson analysierte hundert verschiedene Webservice-Designs und unterteilte sie in vier Kategorien, je nachdem, wie sehr sie REST-konform sind. Dieses Modell der Aufteilung von REST-Diensten zur Identifizierung ihres Reifegrads - wird **Richardson Maturity Model** genannt.
+#### Level 2 - HTTP-Verben
+Die zweite Stufe nutzt URIs und HTTP aus URI, HTTP-Methoden und HATEOAS. Die Dienste der Stufe zwei enthalten zahlreiche URI-adressierbare Ressourcen. Solche Dienste unterstützen mehrere der HTTP-Verben auf jeder exponierten Ressource - CRUD-Dienste. Hier kann der Zustand der Ressourcen, die typischerweise Geschäftseinheiten darstellen, über das Netzwerk manipuliert werden.
+#### Level 3 - Hypermedia-Kontrollen
+Die dritte Stufe nutzt alle drei, d.h. URIs und HTTP und HATEOAS. Dies ist die ausgereifteste Stufe des Richardson-Modells, die eine leichte Auffindbarkeit fördert und es den Antworten mit HATEOAS leicht macht, selbsterklärend zu sein. Der Dienst führt die Verbraucher durch eine Reihe von Ressourcen und verursacht dadurch Übergänge des Anwendungszustands.
 
 Zusätzlich wurde der HAL Browser eingebunden. 
 --> TBD: HAL Browser erklären 
