@@ -105,7 +105,7 @@ Hier werden die drei Services in einer Datei.<br/>
 **dockerfile** = Das Dockerfile liegt immer im Startverzeichnis (context) des Services, deshalb wird nur der Name selbst angegeben.
 
 ## Spring Data Rest
-Die bestehenden Microservices wurden um Spring Data Rest erweitert. Das bedeutet, dass den Services wurden die entsprechenden Controller hinzugefügt. Grundlage dazu waren die konzeptuell entwickelten Rest API Definitionen. 
+Die bestehenden Microservices wurden um Spring Data Rest erweitert, weshalb den Services die entsprechenden Controller hinzugefügt wurden. Grundlage dazu waren die konzeptuell entwickelten Rest API Definitionen. 
 
 Implementiert wird nach **REST Maturity Model** Level 3. Leonard Richardson analysierte hundert verschiedene Webservice-Designs und unterteilte sie in vier Kategorien, je nachdem, wie sehr sie REST-konform sind. Dieses Modell der Aufteilung von REST-Diensten zur Identifizierung ihres Reifegrads - wird **Richardson Maturity Model** genannt.
 #### Level 2 - HTTP verbs
