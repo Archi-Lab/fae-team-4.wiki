@@ -108,13 +108,25 @@ Hier werden die drei Services in einer Datei.<br/>
 Die bestehenden Microservices wurden um Spring Data Rest erweitert. Das bedeutet, dass den Services wurden die entsprechenden Controller hinzugefügt. Grundlage dazu waren die konzeptuell entwickelten Rest API Definitionen. 
 
 Implementiert wird nach **REST Maturity Model** Level 3. Leonard Richardson analysierte hundert verschiedene Webservice-Designs und unterteilte sie in vier Kategorien, je nachdem, wie sehr sie REST-konform sind. Dieses Modell der Aufteilung von REST-Diensten zur Identifizierung ihres Reifegrads - wird **Richardson Maturity Model** genannt.
-#### Level 2 - HTTP-Verben
+#### Level 2 - HTTP verbs
 Die zweite Stufe nutzt URIs und HTTP aus URI, HTTP-Methoden und HATEOAS. Die Dienste der Stufe zwei enthalten zahlreiche URI-adressierbare Ressourcen. Solche Dienste unterstützen mehrere der HTTP-Verben auf jeder exponierten Ressource - CRUD-Dienste. Hier kann der Zustand der Ressourcen, die typischerweise Geschäftseinheiten darstellen, über das Netzwerk manipuliert werden.
-#### Level 3 - Hypermedia-Kontrollen
+#### Level 3 - Hypermedia controls
 Die dritte Stufe nutzt alle drei, d.h. URIs und HTTP und HATEOAS. Dies ist die ausgereifteste Stufe des Richardson-Modells, die eine leichte Auffindbarkeit fördert und es den Antworten mit HATEOAS leicht macht, selbsterklärend zu sein. Der Dienst führt die Verbraucher durch eine Reihe von Ressourcen und verursacht dadurch Übergänge des Anwendungszustands.
 
-Zusätzlich wurde der HAL Browser eingebunden. 
---> TBD: HAL Browser erklären 
+Zusätzlich wurde der HAL Browser eingebunden. HAL steht für (JSON) Hypertext Application Language. HAL ist ein einfaches Format, das einen konsistenten und einfachen Weg zur Hyperlink-Funktion zwischen den Ressourcen in unserer API bietet. Die Einbindung von HAL in unsere REST-API macht es für den Benutzer viel besser zugänglich und ist im Wesentlichen selbstdokumentierend. 
+Das HAL-Modell beruht auf zwei einfachen Konzepten.
+1. Ressourcen, die 
+* Links zu relevanten URIs
+* eingebettete Ressourcen
+* und Zustände
+enthalten.
+
+2. Links, die
+* eine Ziel-URI
+* eine Beziehung oder Relation zum Link
+* und ein paar weitere optionale Eigenschaften, die bei der Abschreibung, Inhaltsverhandlung usw. helfen,
+enthalten.
+Der HAL-Browser bietet eine In-Browser-GUI, um Ihre REST-API zu durchlaufen.
 
 ### Projekt DVP
 Der Service DVP bietet die Möglichkeit über die HTTP-Methode GET mit Filtern (Latitude, Longitude, Radius) alle DVPs zu erhalten, die sich im angegebenen Umkreis um die übergeben Position (GPS-Koordinaten) befinden.
