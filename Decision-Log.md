@@ -1,14 +1,85 @@
+## 07.12.2018
+### 0. Iteration: Fachliche Änderungen
+Der Workshop mit den Studierenden des Bachelorstudiengang "Soziale Arbeit" ergab folgende fachliche Änderungen für die Subdomäne "Ungewöhnliches Verhalten":
+*
+
+Zusätzlich wurden die folgenden Anpassungen ermittelt. Diese müssen jedoch noch mit der dazugehörigen Subdomäne abgestimmt werden.
+*
+
+Die vollständigen Erkenntnisse auf dem Workshop können hier eingesehen werden.
+
+## 07.12.2018
+### Entscheidung
+Events enthalten bestenfalls in ihrer Payload die komplette Instanz. Dabei unterscheidet sich die versendete Instanz nicht von der in der Datenbank gespeicherten Instanz.
+
+Das UVEreignis enthält eine Liste mit allen möglicherweise hilfsbedürftigen DVPS. Das dazugehörige UVE-Event soll jedoch für jeden enthaltenen DVP einzeln versendet werden. Das UVEreignis müsste also, um in der Payload mitgeschickt werden zu können, in seiner Struktur angepasst werden. Die versendete Instanz und die in der Datenbank gespeicherte Instanz wären in diesem Fall nicht identisch. 
+
+Außerdem erweist sich diese Struktur für das Reagieren auf das "Notlage behoben"-Event von der Subdomäne "Behebung einer Notlage" als problematisch. Wenn ein UVEreignis mehrere DVPs beinhaltet, kann der Status des Ereignisses nicht auf "behoben" gesetzt werden, wenn nicht bereits für alle versendeten UVE-Events ein "Notlage behoben"-Event gefangen wurde. Dem DVP kann jedoch kein Status zugewiesen werden, da ein DVP fachlich nicht "behoben" sein kann. 
+
+Aus diesen Gründen wurde die Änderung der Struktur des UVEreignisses beschlossen. Neben dem UVEreignis wird es ein DVP_UVEreignis geben. 
+
+Mit dem Drücken des Button durch einen Mitarbeiter einer Anlaufstelle wird ein UVEreignis erstellt. Aus den berechneten potentiellen DVPs werden für jeden DVP DVP_UVEreignisse erstellt. Nachdem der MAS die Bildauswahl getätigt hat, werden die DVP_UVEreignisse gelöscht, deren DVP nicht unter den hilfsbedürftigen DVPs ist. Mit Bestätigung des Absende-Buttons wird für jedes DVP_UVEreignis ein Event versendet. 
+
+Das DVP_UVEreignis besitzt einen Status, der auf behoben gesetzt wird, wenn das dazugehörige "Notlage behoben"-Event gefangen wird. Der Status UV-Ereignis wird erst auf "behoben" gesetzt, wenn alle DVP_UVEreignisse den Status "behoben" angenommen haben. 
+
+Dieser Entscheidung ergab Änderungen, die unter anderem in den folgenden Iterationen festgehalten werden.
+
+### Irrtümliche Annahme
+Fälschlicherweise wurde angenommen, dass die Events der Draußen-Ortung neben der neuen Position der DVP auch die DVP-Id beinhalten. Jedoch beinhalten die Events nur die Tracker-Id, nicht die DVP-Id. Anhand der Tracker-Id muss daher der passende DVP ausgewählt werden.
+
+Dieser Erkenntnis ergab Änderungen, die unter anderem in den folgenden Iterationen festgehalten werden.
+
+### 2. Iteration: Events
+**Event: DVP**
+
+Neben den bereits herausgearbeiteten Events, muss die Subdomäne "Ungewöhnliches Verhalten" auch auf das Event "DVP" hören, welches immer dann von der Subdomäne "dementiell veränderte Person" geworfen wird, wenn sich Daten einer DVP geändert haben. Dabei interessiert sich unsere Subdomäne für Änderungen der Attribute TrackerId und BildUrl.
+
+**Event: UVEreignis**
+
+Die Payload des UVEreignis-Events beinhaltet eine Instanz von DVP_UVEreignis und nicht mehr von UVEreignis. 
+
+[Hier](Konzept-Events) kann die aktuellste Version der Events eingesehen werden. 
+
+### 4. Iteration: Bounded Context
+Der Bounded Context wurde überarbeitet ([Version 5](Bounded-Context#version-5)):
+* Änderung der Struktur des Aggregates UV-Ereignis: DVP-UVE Liste mit DVP und Sprachnachricht, nicht mehr DVP Liste
+* Schnittstelle zur Subdomäne "Behebung einer Notlage": nun über DVP-UVE und nicht mehr über UVE
+### 4. Iteration: Implementierung
+**Änderung an Model "UVEreignis" und Erweiterung um Model "DVP_ UVEreignis":**
+
+Das Model "UVEreignis" muss angepasst werden. Zusätzlich wird das Model "DVP_ UVEreignis" erstellt. Im folgenden werden die beiden Modelle mit ihren Attributen aufgelistet:
+1. Model "UVEreignis"
+     * Id
+     * Liste DVP_UVEreignis
+     * Sprachnachricht 
+     * Status (erstellt, abgeschickt, behoben)
+2. Model "DVP_UVEreignis"
+     * UVEreignisId
+     * DVP
+     * Status (existiert, behoben)
+     * Sprachnachricht
+
+**Änderung an Model "DVP":**
+
+Das DVP-Model erhält zusätzlich die folgenden zwei Attribute:
+* TrackerId
+* BildUrl
+
 ## 30.11.2018
-### 2. Iteration: Implementierung
+### 3. Iteration: Implementierung
 Die Microservices wurden um je einen Docker-Container erweitert. Das Vorgehen dabei (aktuellste Version) kann [hier](Implementierung#docker-container) eingesehen werden.
+
+Zusätzlich wurde die Umsetzung der API Konzepte fortgesetzt. [Hier](Implementierung#spring-data-rest) kann die Beschreibung (aktuellste Version) der Implementierung der REST API eingesehen werden. 
+### 2. Iteration: Konzept REST API
+Der Microservice "DVP" benötigt nur die Get-Methode getDVPs (URI: /dvps) mit der Filterung um Latitude, Longitude und Radius. Die GET-Methode getDVP mit Angabe der Id konnte entfernt werden
 ### 1. Iteration: Events
 Die Event-Schnittstelle zwischen unserer Subdomäne und der Subdomäne "Behebung einer Notlage" wurde mit Anwesenheit beider Teams definiert. Dabei ist eine Customer-Supplier-Beziehung mit starker fachlicher Trennung entstanden. 
 
-![Events](Events.png)
+![Events](images/Events.png)
 
 Wenn ein Ungewöhnliches Verhalten mehreren DVPs zugeordnet wird, wird das Event "UV entdeckt" für alle DVPs einzeln versendet. Das Event enthält **alle** Informationen zum Ungewöhnlichen Verhalten. Bevor die Danke-Nachricht an die Anlaufstelle versendet werden kann, muss die Subdomäne "UV" warten, bis sie von der Subdomäne "Behebung einer Notlage" zu allen versendeten Events das Event "Notlage gelöst" erhalten hat.   
 
-[Hier](Events) kann die genaue Beschreibung (aktuellste Version) der Events eingesehen werden. 
+[Hier](Konzept-Events) kann die genaue Beschreibung (aktuellste Version) der Events eingesehen werden. 
 
 ### 1. Iteration: Szenario  
 Die Änderungen im Eventing wurden im Szenario eingebaut.
@@ -17,7 +88,7 @@ Die Änderungen im Eventing wurden im Szenario eingebaut.
 
 ## 16.11.2018
 ### 2. Iteration: Implementierung
-Die Umsetzung der API Konzepte im Code wurde für alle Microservices fertiggestellt. 
+Die Umsetzung der API Konzepte im Code wurde für alle Microservices fortgesetzt. 
 
 [Hier](Implementierung#spring-data-rest) kann die Beschreibung (aktuellste Version) der Implementierung der REST API eingesehen werden. 
 
@@ -104,7 +175,7 @@ Außerdem enthält das UVE eine Liste (Potentielle DVP Liste) mit den potentiell
 
 Von der Subdomäne "Draußen-Ortung" bekommt unsere Subdomäne alle DVPs mit ihren dazugehörigen GSP-Daten der letzten x-Minuten. Die Filterung dieser Liste nach den DVPs, die sich in den letzten x Minutem im Umkreis der Anlaufstelle befunden haben (Potentielle DVPs), wird durch die REST API abgebildet.
 
-[Hier](Konzept-APIs) kann die aktuellste Version der REST API eingesehen werden. 
+[Hier](Konzept-REST-APIs) kann die aktuellste Version der REST API eingesehen werden. 
 
 ## 26.10.2018
 ### 1. Iteration: Bounded Context 

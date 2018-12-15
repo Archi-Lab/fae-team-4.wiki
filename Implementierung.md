@@ -1,4 +1,42 @@
-# Implementierung des Konzepts
+## Wechsel der Datenbank: von H2 zu postgres
+-> TBD Florian
+
+## Implementierung Eventing
+Die bestehenden Microservices wurden um Eventing erweitert. Dafür kommt Apache Kafka zum Einsatz. Grundlage dazu waren die konzeptuell entwickelten Event Definitionen, die zuvor mit den dazugehörigen Subdomänen abgesprochen wurden. 
+
+### Apache Kafka
+--> TBD 
+
+### Implementierung Event-Consumer und -Producer 
+Im Folgenden werden die implementierten Event-Consumer und -Producer näher erläutert:
+
+#### Projekt DVP
+
+*1. Event-Consumer: Änderung einer DVP*
+
+Der Event-Consumer hört auf das Event -hier Name Event eintragen- der Subdomäne "DVP".
+
+--> TBD Sebastian
+
+*2. Event-Consumer: Änderung Position einer DVP*
+
+Der Event-Consumer hört auf das Event -hier Name Event eintragen- der Subdomäne "Draußen Ortung".
+
+--> TBD Franzi
+
+#### Projekt UVEreignis
+*1. Event-Producer: Ungewöhnliche Verhalten wurde festgestellt*
+
+--> TBD Jann
+
+*2. Event-Consumer: Notlage behoben*
+
+Der Event-Consumer hört auf das Event -hier Name Event eintragen- der Subdomäne "Behebung einer Notlage".
+
+--> TBD David
+
+#### Projekt Anlaufstellenservice
+Das Projekt Anlaufstellenservice besitzt weder Event-Producer noch -Consumer.
 
 ## Docker Container
 
@@ -6,14 +44,15 @@
 [Docker for Windows](https://docs.docker.com/docker-for-windows/) installieren.
 
 ### 1. Jar erstellen
-Anschließend müssen die einzelnen Projekte als jars kompiliert werden. Dazu die entsprechenden Befehle für Gradle und Maven:
+Die einzelnen Projekte müssen als jars kompiliert werden. Dazu werden die entsprechenden Befehle für Gradle und Maven ausgeführt.
 
-`mvn package`
+Maven: `mvn package`
 
-`gradle build`
+Gradle: `gradle build`
 
 ### 2. Dockerfile
-Dockerfiles dienen dazu die Anwendung in DockerImages zu integrieren.
+Dockerfiles dienen dazu, die Anwendung in DockerImages zu integrieren.
+
 Im Folgenden wird das Dockerfile für den DVP-Service dargestellt. Die Dockerfiles für die anderen Services sind identisch aufgebaut.
 ```
 FROM java:8
@@ -21,19 +60,21 @@ EXPOSE 80
 ADD target/DVP-0.0.1-SNAPSHOT.jar DVP.jar
 ENTRYPOINT ["java", "-jar", "DVP.jar"]
 ```
-
-Die verwendeten Befehle kurz erklärt. ([Details](https://docs.docker.com/engine/reference/builder))<br/>
+Im Folgenden werden die verwendeten Befehle kurz erklärt: <br/>
 **FROM** = Basisimage, in unserem Fall mit Java<br/>
 **EXPOSE** = Port, auf dem der Container kommuniziert. (Intern, Mapping auf einen externen Port in Docker-Compose)<br/>
 **ADD** = Die Jar Datei wird in das Image kopiert.<br/>
-**ENTRYPOINT** = Command um das jar dabei mit java auszuführen.<br/>
+**ENTRYPOINT** = Command um das jar mit java auszuführen.
+
+Im Detail können die Befehler [hier](https://docs.docker.com/engine/reference/builder) eingesehen werden.
 
 ### 3. Docker Image erstellen
-Mit dem folgenden Befehl wird das Image erstellt, der Befehl wird im Verzeichnis des Dockerfiles ausgeführt.
+Mit dem folgenden Befehl wird das Image erstellt. Der Befehl muss im Verzeichnis des Dockerfiles ausgeführt werden.
 ```
 docker build -t dvp .
 ```
-**-t dvp** = Name des Images
+Im Folgenden werden die Bestandteile des Befehle kurz erklärt: <br/>
+**-t dvp** = Name des Images<br/>
 **.** = aktuelles Verzeichnis
 
 ### 4. Docker starten
@@ -41,16 +82,17 @@ Nachdem das Image erstellt wurde, kann der Container gestartet werden.<br/>
 ```
 docker run -p 8080:80 dvp
 ```
-**-p 8080:80** = Port Mapping auf den internen Port.<br/>
+
+Im Folgenden werden die Bestandteile des Befehle kurz erklärt: <br/>
+**-p 8080:80** = Port Mapping auf den internen Port<br/>
 **dvp** = Name des Images<br/>
 
 ### Docker Compose
-Um alle Services gleichzeitig zu starten, kann Docker-Compose verwendet werden.
-Dazu ist es erforderlich, dass alle Services als .jar kompiliert sind.
-Anschließend kann der Befehl `docker-compose up` im Startverzeichnis (dort liegt auch die Datei docker-compose.yml) ausgeführt werden.<br/>
-Die Datei 'docker-compose.yaml' 
+Um alle Services gleichzeitig zu starten, kann Docker-Compose verwendet werden. Dazu ist es erforderlich, dass alle Services als .jar kompiliert sind. Anschließend kann der Befehl `docker-compose up` im Startverzeichnis (hier liegt die Datei docker-compose.yml) ausgeführt werden.
 
-```
+Die Datei 'docker-compose.yaml': 
+
+```yaml
 version: '3.4'
 
 services:
@@ -73,27 +115,176 @@ services:
       context: ./uvereignisservice
       dockerfile: Dockerfile
 ```
-Hier werden die drei Services in einer Datei.<br/>
-**ports** = Port Mapping wie auch beim manuellen Starten.<br/>
+
+Die Datei beinhaltet alle drei Services.Im Folgenden werden die verwendeten Befehle kurz erklärt: <br/>
+**ports** = Port Mapping, wie auch beim manuellen Starten<br/>
 **context** = Startverzeichnis der einzelnen Services<br/>
 **dockerfile** = Das Dockerfile liegt immer im Startverzeichnis (context) des Services, deshalb wird nur der Name selbst angegeben.
 
 ## Spring Data Rest
-Im zweiten Schritt wurden die Services um Spring Data Rest erweitert. Grundlage dazu waren die im Konzept entwickelten Rest API Definitionen. Zusätzlich wurde das Projekt "DVP" hinzugefügt, um die Historie der GPS-Positionen zu erstellen.
+Die bestehenden Microservices wurden um Spring Data Rest erweitert, weshalb den Services die entsprechenden Controller hinzugefügt wurden. Grundlage dazu waren die konzeptuell entwickelten Rest API Definitionen. 
 
-### Projekt DVP
-Sammelt die aktuellen Positionen der DVPs, die von "Draußen Ortnung" veröffentlicht werden. Der Service bietet die Möglichkeit über ein Get mit Filtern alle DVPs zu erhalten, die sich im Angegebenen Umkreis um die Position befinden.
+Im folgenden wird zunächst das REST Maturity Model und der HAL Browser erläutert, danach wird die Umsetzung von Spring Data Rest in den verschiedenen Projekten erklärt.
 
-**Implementierung Filterung**
--> TBD Franzi
+### REST Maturity Model
+Leonard Richardson analysierte hundert verschiedene Webservice-Designs und unterteilte sie in vier Kategorien. Die Kategorien entschieden, wie sehr die Webservice-Designs REST-konform sind. Dieses Modell der Aufteilung von REST-Diensten zur Identifizierung ihres Reifegrads wird **Richardson Maturity Model** genannt. 
 
-### Projekt AS
-Enthält die generierte API.
--> TBD Sebastian
+Implementiert wird die Subdomäne "Ungewöhnliches Verhalten" nun nach REST Maturity Model Level 3. Um zu verstehen, welche Levels für uns relevant sind und warum, sind hier die Eigenschaften der Level 2 und 3 dargestellt.
 
-### Projekt Ungewoenliches Verhalten
-Die meisten in der spezifizierten Methoden können durch die von Spring Data Rest autogenerierten Methoden abgedeckt werden. UVE erhält einen Controller. Eventuell müssen diese im weiteren Verlauf noch überarbeitet werden.
--> TBD Selina
+#### Level 2 - HTTP verbs
+Die Dienste der Stufe 2 enthalten zahlreiche URI-adressierbare Ressourcen und nutzen nur URIs und HTTP (nicht HATEOAS). Solche Dienste unterstützen mehrere der HTTP-Verben auf jeder exponierten Ressource - CRUD-Dienste. Hier kann der Zustand der Ressourcen, die typischerweise Geschäftseinheiten darstellen, über das Netzwerk manipuliert werden.
+
+#### Level 3 - Hypermedia controls
+Die dritte Stufe nutzt alle drei, d.h. URIs und HTTP und HATEOAS. Dies ist die ausgereifteste Stufe des Richardson-Modells, die eine leichte Auffindbarkeit fördert und es den Antworten mit HATEOAS leicht macht, selbsterklärend zu sein. Der Dienst führt die Verbraucher durch eine Reihe von Ressourcen und verursacht dadurch Übergänge des Anwendungszustands.
+
+### HAL Browser
+Zusätzlich wurde der HAL Browser eingebunden. HAL steht für (JSON) Hypertext Application Language. Es ist ein einfaches Format, das einen konsistenten und einfachen Weg zur Hyperlink-Funktion zwischen den Ressourcen in unserer API bietet. Die Einbindung von HAL in die REST-API macht es für den Benutzer viel besser zugänglich und ist im Wesentlichen selbstdokumentierend. 
+Das HAL-Modell beruht auf zwei einfachen Konzepten:
+1. Ressourcen, die 
+* Links zu relevanten URIs
+* eingebettete Ressourcen
+* und Zustände
+enthalten.
+
+2. Links, die
+* eine Ziel-URI
+* eine Beziehung oder Relation zum Link
+* und ein paar weitere optionale Eigenschaften, die bei depreciation, content negotiation usw. helfen,
+enthalten.
+
+Der HAL-Browser bietet eine In-Browser-GUI, um die REST-API zu durchlaufen. Eingebunden wird der HAL Browsers in den gradle Dependencies über: `implementation('org.springframework.data:spring-data-rest-hal-browser')`. Sobald die Dependency eingefügt wurde, konfiguriert Spring den Browser automatisch und stellt ihn über den Standard-Endpoint zur Verfügung. 
+
+Der HAL-Browser gliedert sich in zwei Teile - den Explorer und den Inspektor. Über ihn können neue Teile der API in Bezug auf den aktuellen Endpunkt erkunden werden. Er enthält eine Suchleiste sowie Textfelder, um benutzerdefinierte Auftragsköpfe und Eigenschaften des aktuellen Endpunkts anzuzeigen. </br> Der Inspektor auf der rechten Seite des Browsers enthält die Response Header und Response Body. Diese HAL-Daten stellen die Links und eingebetteten Ressourcen dar. Somit können einfache Anfragen über den HAL-Explorer an die REST-API gesendet werden. Man bekommt den Payload direkt als JSON-Objekt im Inspektor angezeigt und kann daraufhin die Werte überprüfen.
+
+### Implementierung Spring Data Rest
+--> TBD "Automagie erklären" Sebastian
+
+#### Projekt DVP
+Der Service DVP bietet die Möglichkeit über die HTTP-Methode GET mit Filtern (Latitude, Longitude, Radius) alle DVPs zu erhalten, die sich im angegebenen Umkreis um die übergeben Position (GPS-Koordinaten) befinden.
+
+##### Implementierung Filterung  
+Für die Filterung werden die gespeicherten Koordinaten einer einzelnen DVP mit den übergebene Koordinaten verglichen. Hierfür wird die [Haversine-Formel](https://en.wikipedia.org/wiki/Haversine_formula) angewandt, mit welcher es möglich ist, den Abstand zwischen zwei Punkten einer Kugel im Hinblick auf ihre Längen- und Breitengrade zu bestimmen. Die Formel wird direkt in der Datenbankabfrage verwendet. Mittels Joins werden alle notwendigen Tabellen verknüpft, um über die gespeicherten Koordinaten der letzten X Minuten die DVP zu ermitteln. 
+
+#### Projekt Anlaufstellenservice
+
+Der Anlaufstellenservice bietet REST Methoden an, um die bestehenden Anlaufstellen inklusive ihrer Mitarbeiter zu verwalten.
+
+Zur Verwaltung sind die HTTP Methoden GET, POST, PUT und DELETE sowohl für die Anlaufstellen als auch die Mitarbeiter notwendig.
+Nach aktuellem Stand findet hier keine weitere Geschäftslogik statt, es werden ausschließlich Daten verwaltet.
+Spring Data REST erstellt für die erstellten Repositories auf Basis der zugrunde liegenden `model` Klassen 
+
+Da eine Anlaufstelle viele Mitarbeiter haben kann, ein Mitarbeiter aber nur zu einer Anlaufstelle gehört, wurden die beiden Klassen mittels einer `OneToMany` Beziehung verknüpft.
+```java
+@Entity
+public class Anlaufstelle {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    private long id;
+    @OneToMany
+    @JoinColumn(name = "anlaufstelle_id")
+    private List<Mitarbeiter> mitarbeiter = new ArrayList<>();
+}
+@Entity
+public class Mitarbeiter {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    public long id;
+    @ManyToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name="anlaufstelle_id")
+    private Anlaufstelle anlaufstelle;
+}
+```
+Durch die Verknüpfung der models können für jede Anlaufstelle unter `/anlaufstellen/1/mitarbeiter` die Mitarbeiter abgerufen werden.
+`/mitarbeiter/{mid}/anlaufstelle` liefert die Anlaufstelle zu der ein Mitarbeiter gehört.
+
+#### Projekt UVEreignis
+Die meisten der spezifizierten Methoden können durch die von Spring Data Rest autogenerierten Methoden abgedeckt werden. UVE erhält einen Controller.
+
+##### Implementierung UVEreignis
+
+UVEreignis mit Sprachnachricht und Dankenachricht verknüpft.
+CODE
+
+##### Implementierung des REST-Controllers
+
+Im UVEreignisController müssen unter anderem Methoden für das hinzufügen einer Sprach- oder Dankenachricht abgedeckt werden. Hierfür wird eine Sprachnachricht- und eine DankenachrichtRepository nötig. 
+Die GET-Methode auf ein bestimmtes UVEreignis sieht dann wie folgt aus.
+```java
+/**
+ * GET auf bestimmtes UVEreignis (by ID)
+ * @param eid ID des UVEreignis
+ * @return
+ */
+@GetMapping(path = "/uvereignisse/{eId}")
+public ResponseEntity<?> getUVEreignis (@PathVariable("eId") long eid) {
+    final Optional<UVEreignis> uvEreignis = this.uvEreignisRepository.findById(eid);
+    Resource<Optional<UVEreignis>> uvEreignisRessource = new Resource<>(uvEreignis);
+    uvEreignisRessource.add(linkTo(methodOn(UVEreignisController.class).getUVEreignis(eid)).withSelfRel());
+    return ResponseEntity.ok(uvEreignisRessource);
+}
+```
+
+Um dem UVEreignis eine Sprachnachricht hinzuzufügen, muss der UVEController die Möglichkeit haben ein neues Objekt zu erstellen und dieses dem UVE per setter hinzuzufügen.
+```java
+@PostMapping(path = "/uvereignisse/{eid}/sprachnachricht")
+public ResponseEntity<?> postDankenachricht(@PathVariable("eid") long eid, @RequestBody Dankenachricht dankenachricht) {
+    LOGGER.info("POST Dankenachricht zum UVEreignis {}", eid);
+    Optional<UVEreignis> optionalUVEreignis = this.uvEreignisRepository.findById(eid);
+    if (optionalUVEreignis.isPresent()) {
+        UVEreignis uvEreignis = optionalUVEreignis.get(); //nicht final?
+        uvEreignis.setDankenachricht(dankenachricht);
+        return new ResponseEntity<>(uvEreignisRepository.save(uvEreignis), HttpStatus.CREATED);
+    } else {
+        LOGGER.info("UVEreignis {} not found", eid);
+        return ResponseEntity.notFound().build();
+    }
+}
+```
 
 ## Implementierung Aggregates
-In der ersten Version haben wir die Aggregates Anlaufstelle und Ungewoehnliches Verhalten mit den zugehörigen Models implementiert. Zusätzlich dazu kamen die entsprechenden Repositories und Tests.
+Für jedes Aggregate (Anlaufstelle, DVP und UV-Ereignis) wurde mittels [Spring Initializr](https://start.spring.io) ein Gradle Projekt mit Java und Spring Boot angelegt (Abhängigkeiten: H2, JPA, Web). Als Datenbankmanagementsystem wird die H2 Database Engine verwendet. Das Datenmodell wird mit JPA (Java Persistence API) erstellt, indem Klassen und Beziehungen (also nach MVC die Models) auf ein Datenmodell überführt werden.
+Neben den Models beinhalten die Projekte die entsprechenden Repositories sowie Tests.
+
+Zur Implementierung wurde noch die Java-Bibliothek Lombok eingebunden. Diese ermöglicht es über Annotationen Code einzusparen. Zum Beispiel werden über die Annotation @Setter überhalb der Klassendeklaration für alle nicht statischen Variablen automatisch Setter-Methoden erzeugt. So muss man als Entwickler nicht nur weniger Code schreiben, sondern die Klasse bleibt auch besser lesbar.   
+
+### Microservice DVP
+Der Microservice DVP speichert die letzten Positionen sowie TrackerId und BildUrl von den demenziell Veränderten. Die Positionen der DVPs erhält der Service über Events von der Subdomäne "Draußen-Ortung". Jede Positionsänderung wird von der Subdomäne Draußen-Ortung per Event verschickt. 
+Die restlichen Informationen über die DVP erhält der Service über Events von der Subdomäne "DVP". Für jede Änderung an den Stammdaten des DVPs verschickt die Subdomäne DVP ein entsprechendes Event mit den notwendigen Informationen. 
+DVPs in einem Radius (in km) um eine bestimmte Position (Latitude, Longitude) können abgefragt werden.
+
+#### Models:
+* Aufenthaltsort (@Entity)
+* DVP (@Entity)
+* Position (@Embeddable)
+
+#### Repositories:
+* AufenthaltsorteRepository (@Repository): erbt von CrudRepository<Aufenthaltsort, Long>
+* DvpRepository (@Repository): erbt von CrudRepository<DVP, Long>
+* CustomDvpRepository (Interface): wird implementiert von CustomDvpRepositoryImpl (@Repository)
+
+### Microservice Anlaufstellen
+Der Micorserice Anlaufstellen bietet die Möglichkeit Anlaufstellen mit ihren Mitarbeitern zu pflegen.
+
+#### Models:
+* Adresse (@Embeddable)
+* Anlaufstelle (@Entity)
+* Mitarbeiter (@Entity)
+* Position (@Embeddable)
+* Postleitzahl (@Embeddable)
+
+#### Repositories:
+* AnlaufstelleRepository (@Repository): erbt von CrudRepository<Anlaufstelle, Long>
+* MitarbeiterRepository (@Repository): erbt von CrudRepository<Mitarbeiter, Long>
+
+### Microservice UvEreignis
+Der Micorserice erlaubt es Mitarbeitern von Anlaufstellen ungewöhnliches Verhalten von demenziell Veränderten zu melden. Per Event wird die Subdomäne "Behebung einer Notlage" über das ungewöhnliche Verhalten informiert. Diese sind dann dafür zuständig die Notlage zu beheben, indem die Bezugsperson der DVP mit dem ungewöhnlichen Verhalten benachrichtigt wird. 
+
+#### Models:
+* Dankenachricht (@Embeddable)
+* DVPerson (@Embeddable)
+* Position (@Embeddable)
+* Sprachnachricht (@Embeddable)
+* UVEreignis (@Entity)
+
+#### Repositories:
+* UVEreignisRepository (@Repository): erbt von CrudRepository<UVEreignis, Long>
