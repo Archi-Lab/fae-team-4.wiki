@@ -40,7 +40,7 @@ _Daten:_ <br/> TBD David
 ### Event "DVP geändert"
 <br/>
 
-![Event_DVP_geändert](images/DVP_Event1.png)
+![Event_DVP_geändert](images/Event_DVP1.png)
 
 _Subdomäne:_ <br/> Dementiell veränderte Person 
 
