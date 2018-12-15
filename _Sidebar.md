@@ -3,6 +3,7 @@
     1. [Oliver Drotbohm](Oliver-Drotbohm-REST-Beyond-the-Obvious)
     2. [Ansgar Brauner](Ansgar-Brauner-Microservice-Migration-in-a-Brownfield)
     3. [Axel Burghof](Axel-Burghof-Container-&-Execution-Environment)
+    4. [Sebastian Gauder](Sebastian-Gauder-Transactions-Between-Microservices)
 3. [Design Entscheidungen](Decision-Log)
     1. [Bounded Context](Bounded-Context)
     2. [Konzept REST APIs](Konzept-REST-APIs)
