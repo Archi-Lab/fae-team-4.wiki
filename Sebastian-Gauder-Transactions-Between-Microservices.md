@@ -1,6 +1,6 @@
 # Sebastian Gauder - Eventing mit Apache Kafka/Transactions Between Microservices
 
-[git.io/vA2MY](Git Repo mit Referenzimplementierung von REWE digital)
+[Git Repo mit Referenzimplementierung von REWE digital](git.io/vA2MY)
 
 * Eventing ist eine Lösung um asynchron zwischen Services zu kommunizieren
 * Nötig, weil synchrone Kommunikation nicht resilient bei Teilausfällen ist und
@@ -30,12 +30,14 @@ Kettenbildung
 ## Regeln für das Eventing
 
 1) Events müssen self-contained sein:
-  * jedes Event stellt einen konsistenten Zustand dar
+  * jedes Event stellt allein einen konsistenten Zustand dar
   * Transaktionale Vollständigkeit
   * teilweise umdenken beim Event-Design erforderlich, um transaktionale Vollständigkeit zu gewährleisten (Zip-Code Beispiel?)
 2) only publish facts
   * Reihenfolge einhalten: Es passiert etwas, speichern, publishen
 3) Events sind immer mit einer root entity assoziiert.
+  * Events enthalten die vollständige Aggregate 
+  * Hilft bei Log Compaction
 
 ## Gründe gegen Eventing
 
