@@ -1,10 +1,20 @@
 ## 07.12.2018
+### 0. Iteration: Fachliche Änderungen
+Der Workshop mit den Studierenden des Bachelorstudiengang "Soziale Arbeit" ergab folgende fachliche Änderungen für die Subdomäne "Ungewöhnliches Verhalten":
+*
+
+Zusätzlich wurden die folgenden Anpassungen ermittelt. Diese müssen jedoch noch mit der dazugehörigen Subdomäne abgestimmt werden.
+*
+
+Die vollständigen Erkenntnisse auf dem Workshop können hier eingesehen werden.
+
+## 07.12.2018
 ### Entscheidung
 Events enthalten bestenfalls in ihrer Payload die komplette Instanz. Dabei unterscheidet sich die versendete Instanz nicht von der in der Datenbank gespeicherten Instanz.
 
 Das UVEreignis enthält eine Liste mit allen möglicherweise hilfsbedürftigen DVPS. Das dazugehörige UVE-Event soll jedoch für jeden enthaltenen DVP einzeln versendet werden. Das UVEreignis müsste also, um in der Payload mitgeschickt werden zu können, in seiner Struktur angepasst werden. Die versendete Instanz und die in der Datenbank gespeicherte Instanz wären in diesem Fall nicht identisch. 
 
-Außerdem erweist sich diese Struktur für das Reagieren auf das "Notlage behoben"-Event als problematisch. Wenn ein UVEreignis mehrere DVPs beinhaltet, kann der Status des Ereignisses nicht auf "behoben" gesetzt werden, wenn nicht bereits für alle versendeten UVE-Events ein "Notlage behoben"-Event gefangen wurde. Dem DVP kann jedoch kein Status zugewiesen werden, da ein DVP fachlich nicht "behoben" sein kann. 
+Außerdem erweist sich diese Struktur für das Reagieren auf das "Notlage behoben"-Event von der Subdomäne "Behebung einer Notlage" als problematisch. Wenn ein UVEreignis mehrere DVPs beinhaltet, kann der Status des Ereignisses nicht auf "behoben" gesetzt werden, wenn nicht bereits für alle versendeten UVE-Events ein "Notlage behoben"-Event gefangen wurde. Dem DVP kann jedoch kein Status zugewiesen werden, da ein DVP fachlich nicht "behoben" sein kann. 
 
 Aus diesen Gründen wurde die Änderung der Struktur des UVEreignisses beschlossen. Neben dem UVEreignis wird es ein DVP_UVEreignis geben. 
 
@@ -13,10 +23,12 @@ Mit dem Drücken des Button durch einen Mitarbeiter einer Anlaufstelle wird ein 
 Das DVP_UVEreignis besitzt einen Status, der auf behoben gesetzt wird, wenn das dazugehörige "Notlage behoben"-Event gefangen wird. Der Status UV-Ereignis wird erst auf "behoben" gesetzt, wenn alle DVP_UVEreignisse den Status "behoben" angenommen haben. 
 
 Dieser Entscheidung ergab Änderungen, die unter anderem in den folgenden Iterationen festgehalten werden.
+
 ### Irrtümliche Annahme
 Fälschlicherweise wurde angenommen, dass die Events der Draußen-Ortung neben der neuen Position der DVP auch die DVP-Id beinhalten. Jedoch beinhalten die Events nur die Tracker-Id, nicht die DVP-Id. Anhand der Tracker-Id muss daher der passende DVP ausgewählt werden.
 
 Dieser Erkenntnis ergab Änderungen, die unter anderem in den folgenden Iterationen festgehalten werden.
+
 ### 2. Iteration: Events
 **Event: DVP**
 
@@ -25,10 +37,13 @@ Neben den bereits herausgearbeiteten Events, muss die Subdomäne "Ungewöhnliche
 **Event: UVEreignis**
 
 Die Payload des UVEreignis-Events beinhaltet eine Instanz von DVP_UVEreignis und nicht mehr von UVEreignis. 
+
+[Hier](Konzept-Events) kann die aktuellste Version der Events eingesehen werden. 
+
 ### 4. Iteration: Bounded Context
-Der Bounded Context wurde überarbeitet ([Version 5](2.1-Bounded-Context#version-5)):
-* Erweiterung des Bounded Contexts um ein neues Value Object namens DVP_UVE 
-* --> TBD Franzi
+Der Bounded Context wurde überarbeitet ([Version 5](Bounded-Context#version-5)):
+* Änderung der Struktur des Aggregates UV-Ereignis: DVP-UVE Liste mit DVP und Sprachnachricht, nicht mehr DVP Liste
+* Schnittstelle zur Subdomäne "Behebung einer Notlage": nun über DVP-UVE und nicht mehr über UVE
 ### 4. Iteration: Implementierung
 **Änderung an Model "UVEreignis" und Erweiterung um Model "DVP_ UVEreignis":**
 
@@ -50,7 +65,6 @@ Das DVP-Model erhält zusätzlich die folgenden zwei Attribute:
 * TrackerId
 * BildUrl
 
---> TBD Franzi
 ## 30.11.2018
 ### 3. Iteration: Implementierung
 Die Microservices wurden um je einen Docker-Container erweitert. Das Vorgehen dabei (aktuellste Version) kann [hier](Implementierung#docker-container) eingesehen werden.
