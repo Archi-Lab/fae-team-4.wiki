@@ -1,5 +1,12 @@
 ## 07.12.2018
 ### 0. Iteration: Fachliche Änderungen
+Der Workshop mit den Studierenden des Bachelorstudiengang "Soziale Arbeit" ergab folgende fachliche Änderungen für die Subdomäne "Ungewöhnliches Verhalten":
+*
+
+Zusätzlich wurden die folgenden Anpassungen ermittelt. Diese müssen jedoch noch mit der dazugehörigen Subdomäne abgestimmt werden.
+*
+
+Die vollständigen Erkenntnisse auf dem Workshop können hier eingesehen werden.
 
 ## 07.12.2018
 ### Entscheidung
@@ -30,10 +37,13 @@ Neben den bereits herausgearbeiteten Events, muss die Subdomäne "Ungewöhnliche
 **Event: UVEreignis**
 
 Die Payload des UVEreignis-Events beinhaltet eine Instanz von DVP_UVEreignis und nicht mehr von UVEreignis. 
+
+[Hier](Konzept-Events) kann die aktuellste Version der Events eingesehen werden. 
+
 ### 4. Iteration: Bounded Context
 Der Bounded Context wurde überarbeitet ([Version 5](Bounded-Context#version-5)):
-* Erweiterung des Bounded Contexts um ein neues Value Object namens DVP_UVE 
-* --> TBD Franzi
+* Änderung der Struktur des Aggregates UV-Ereignis: DVP-UVE Liste mit DVP und Sprachnachricht, nicht mehr DVP Liste
+* Schnittstelle zur Subdomäne "Behebung einer Notlage": nun über DVP-UVE und nicht mehr über UVE
 ### 4. Iteration: Implementierung
 **Änderung an Model "UVEreignis" und Erweiterung um Model "DVP_ UVEreignis":**
 
@@ -55,7 +65,6 @@ Das DVP-Model erhält zusätzlich die folgenden zwei Attribute:
 * TrackerId
 * BildUrl
 
---> TBD Franzi
 ## 30.11.2018
 ### 3. Iteration: Implementierung
 Die Microservices wurden um je einen Docker-Container erweitert. Das Vorgehen dabei (aktuellste Version) kann [hier](Implementierung#docker-container) eingesehen werden.
