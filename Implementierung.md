@@ -124,16 +124,20 @@ Die Datei beinhaltet alle drei Services.Im Folgenden werden die verwendeten Befe
 ## Spring Data Rest
 Die bestehenden Microservices wurden um Spring Data Rest erweitert, weshalb den Services die entsprechenden Controller hinzugefügt wurden. Grundlage dazu waren die konzeptuell entwickelten Rest API Definitionen. 
 
-#### REST Maturity Model
+Im folgenden wird zunächst das REST Maturity Model und der HAL Browser erläutert, danach wird die Umsetzung von Spring Data Rest in den verschiedenen Projekten erklärt.
+
+### REST Maturity Model
 Leonard Richardson analysierte hundert verschiedene Webservice-Designs und unterteilte sie in vier Kategorien. Die Kategorien entschieden, wie sehr die Webservice-Designs REST-konform sind. Dieses Modell der Aufteilung von REST-Diensten zur Identifizierung ihres Reifegrads wird **Richardson Maturity Model** genannt. 
 
 Implementiert wird die Subdomäne "Ungewöhnliches Verhalten" nun nach REST Maturity Model Level 3. Um zu verstehen, welche Levels für uns relevant sind und warum, sind hier die Eigenschaften der Level 2 und 3 dargestellt.
-##### Level 2 - HTTP verbs
+
+#### Level 2 - HTTP verbs
 Die Dienste der Stufe 2 enthalten zahlreiche URI-adressierbare Ressourcen und nutzen nur URIs und HTTP (nicht HATEOAS). Solche Dienste unterstützen mehrere der HTTP-Verben auf jeder exponierten Ressource - CRUD-Dienste. Hier kann der Zustand der Ressourcen, die typischerweise Geschäftseinheiten darstellen, über das Netzwerk manipuliert werden.
-##### Level 3 - Hypermedia controls
+
+#### Level 3 - Hypermedia controls
 Die dritte Stufe nutzt alle drei, d.h. URIs und HTTP und HATEOAS. Dies ist die ausgereifteste Stufe des Richardson-Modells, die eine leichte Auffindbarkeit fördert und es den Antworten mit HATEOAS leicht macht, selbsterklärend zu sein. Der Dienst führt die Verbraucher durch eine Reihe von Ressourcen und verursacht dadurch Übergänge des Anwendungszustands.
 
-#### HAL Browser
+### HAL Browser
 Zusätzlich wurde der HAL Browser eingebunden. HAL steht für (JSON) Hypertext Application Language. Es ist ein einfaches Format, das einen konsistenten und einfachen Weg zur Hyperlink-Funktion zwischen den Ressourcen in unserer API bietet. Die Einbindung von HAL in die REST-API macht es für den Benutzer viel besser zugänglich und ist im Wesentlichen selbstdokumentierend. 
 Das HAL-Modell beruht auf zwei einfachen Konzepten:
 1. Ressourcen, die 
@@ -152,17 +156,18 @@ Der HAL-Browser bietet eine In-Browser-GUI, um die REST-API zu durchlaufen. Eing
 
 Der HAL-Browser gliedert sich in zwei Teile - den Explorer und den Inspektor. Über ihn können neue Teile der API in Bezug auf den aktuellen Endpunkt erkunden werden. Er enthält eine Suchleiste sowie Textfelder, um benutzerdefinierte Auftragsköpfe und Eigenschaften des aktuellen Endpunkts anzuzeigen. </br> Der Inspektor auf der rechten Seite des Browsers enthält die Response Header und Response Body. Diese HAL-Daten stellen die Links und eingebetteten Ressourcen dar. Somit können einfache Anfragen über den HAL-Explorer an die REST-API gesendet werden. Man bekommt den Payload direkt als JSON-Objekt im Inspektor angezeigt und kann daraufhin die Werte überprüfen.
 
-### Projekt DVP
+### Implementierung Spring Data Rest
+--> TBD "Automagie erklären" Sebastian
+
+#### Projekt DVP
 Der Service DVP bietet die Möglichkeit über die HTTP-Methode GET mit Filtern (Latitude, Longitude, Radius) alle DVPs zu erhalten, die sich im angegebenen Umkreis um die übergeben Position (GPS-Koordinaten) befinden.
 
-#### Implementierung Filterung  
+##### Implementierung Filterung  
 Für die Filterung werden die gespeicherten Koordinaten einer einzelnen DVP mit den übergebene Koordinaten verglichen. Hierfür wird die [Haversine-Formel](https://en.wikipedia.org/wiki/Haversine_formula) angewandt, mit welcher es möglich ist, den Abstand zwischen zwei Punkten einer Kugel im Hinblick auf ihre Längen- und Breitengrade zu bestimmen. Die Formel wird direkt in der Datenbankabfrage verwendet. Mittels Joins werden alle notwendigen Tabellen verknüpft, um über die gespeicherten Koordinaten der letzten X Minuten die DVP zu ermitteln. 
 
-### Projekt Anlaufstellenservice
+#### Projekt Anlaufstellenservice
 
 Der Anlaufstellenservice bietet REST Methoden an, um die bestehenden Anlaufstellen inklusive ihrer Mitarbeiter zu verwalten.
-
-#### Implementierung
 
 Zur Verwaltung sind die HTTP Methoden GET, POST, PUT und DELETE sowohl für die Anlaufstellen als auch die Mitarbeiter notwendig.
 Nach aktuellem Stand findet hier keine weitere Geschäftslogik statt, es werden ausschließlich Daten verwaltet.
@@ -192,15 +197,15 @@ public class Mitarbeiter {
 Durch die Verknüpfung der models können für jede Anlaufstelle unter `/anlaufstellen/1/mitarbeiter` die Mitarbeiter abgerufen werden.
 `/mitarbeiter/{mid}/anlaufstelle` liefert die Anlaufstelle zu der ein Mitarbeiter gehört.
 
-### Projekt UVEreignis
+#### Projekt UVEreignis
 Die meisten der spezifizierten Methoden können durch die von Spring Data Rest autogenerierten Methoden abgedeckt werden. UVE erhält einen Controller.
 
-#### Implementierung UVEreignis
+##### Implementierung UVEreignis
 
 UVEreignis mit Sprachnachricht und Dankenachricht verknüpft.
 CODE
 
-#### Implementierung des REST-Controllers
+##### Implementierung des REST-Controllers
 
 Im UVEreignisController müssen unter anderem Methoden für das hinzufügen einer Sprach- oder Dankenachricht abgedeckt werden. Hierfür wird eine Sprachnachricht- und eine DankenachrichtRepository nötig. 
 Die GET-Methode auf ein bestimmtes UVEreignis sieht dann wie folgt aus.
@@ -247,12 +252,12 @@ Der Microservice DVP speichert die letzten Positionen sowie TrackerId und BildUr
 Die restlichen Informationen über die DVP erhält der Service über Events von der Subdomäne "DVP". Für jede Änderung an den Stammdaten des DVPs verschickt die Subdomäne DVP ein entsprechendes Event mit den notwendigen Informationen. 
 DVPs in einem Radius (in km) um eine bestimmte Position (Latitude, Longitude) können abgefragt werden.
 
-**Models:**
+#### Models:
 * Aufenthaltsort (@Entity)
 * DVP (@Entity)
 * Position (@Embeddable)
 
-**Repositories:**
+#### Repositories:
 * AufenthaltsorteRepository (@Repository): erbt von CrudRepository<Aufenthaltsort, Long>
 * DvpRepository (@Repository): erbt von CrudRepository<DVP, Long>
 * CustomDvpRepository (Interface): wird implementiert von CustomDvpRepositoryImpl (@Repository)
@@ -260,26 +265,26 @@ DVPs in einem Radius (in km) um eine bestimmte Position (Latitude, Longitude) k�
 ### Microservice Anlaufstellen
 Der Micorserice Anlaufstellen bietet die Möglichkeit Anlaufstellen mit ihren Mitarbeitern zu pflegen.
 
-**Models:**
+#### Models:
 * Adresse (@Embeddable)
 * Anlaufstelle (@Entity)
 * Mitarbeiter (@Entity)
 * Position (@Embeddable)
 * Postleitzahl (@Embeddable)
 
-**Repositories:**
+#### Repositories:
 * AnlaufstelleRepository (@Repository): erbt von CrudRepository<Anlaufstelle, Long>
 * MitarbeiterRepository (@Repository): erbt von CrudRepository<Mitarbeiter, Long>
 
 ### Microservice UvEreignis
 Der Micorserice erlaubt es Mitarbeitern von Anlaufstellen ungewöhnliches Verhalten von demenziell Veränderten zu melden. Per Event wird die Subdomäne "Behebung einer Notlage" über das ungewöhnliche Verhalten informiert. Diese sind dann dafür zuständig die Notlage zu beheben, indem die Bezugsperson der DVP mit dem ungewöhnlichen Verhalten benachrichtigt wird. 
 
-**Models:**
+#### Models:
 * Dankenachricht (@Embeddable)
 * DVPerson (@Embeddable)
 * Position (@Embeddable)
 * Sprachnachricht (@Embeddable)
 * UVEreignis (@Entity)
 
-**Repositories:**
+#### Repositories:
 * UVEreignisRepository (@Repository): erbt von CrudRepository<UVEreignis, Long>
