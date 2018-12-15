@@ -2,8 +2,8 @@ Die Subdomäne "Ungewöhnliches Verhalten" verarbeitet verschiedene Events. Im f
 
 ## Events der Subdomäne "Umgewöhnliches Verhalten"
 
-### UVE-Event
-_subscribende Subdomäne:_ <br/> Behebung einer Notlage
+### Event "Ungewöhnliches Verhalten"
+_abonierende Subdomäne:_ <br/> Behebung einer Notlage
 
 _Zeitpunkt des Auftretens:_ <br/> TBD David
 
@@ -14,7 +14,7 @@ _Daten:_ <br/> TBD David
 (Das Event, welches ausgelöst wird, sobald eine MAS ein UV-Ereignis absendet. D.h. sie hat aus den Bildern der potentiellen DVPs ausgewählt, ggf. eine Sprachnachricht aufgenommen und das UV-Ereignis bestätigt.
 Pro potentieller DVP wird ein UV-Ereignis als Event gesendet. Die Subdomäne "Behebung einer Notlage" hört auf dieses Event.)
 
-## Events anderer Subdomänen, die die Subdomäne UV subscribed
+## Events anderer Subdomänen, die die Subdomäne UV aboniert
 
 ### Event "Notlage behoben"
 _Subdomäne:_ <br/> Behebung einer Notlage
