@@ -1,18 +1,20 @@
 # Sebastian Gauder - Eventing mit Apache Kafka/Transactions Between Microservices
 
-[Git Repo mit Referenzimplementierung von REWE digital](git.io/vA2MY)
 
 * Eventing ist eine Lösung um asynchron zwischen Services zu kommunizieren
 * Nötig, weil synchrone Kommunikation nicht resilient bei Teilausfällen ist und
   durch Kettenbildung unperformant werden kann
+* "Having data is better than fetching data"
+  * Zuverlässigkeit und Geschwindigkeit erhöhen indem benötigte Daten lokal
+    gehalten werden
 
-Mögliche Mitigations für fehlende Ausfallsicherheit:
+*Mögliche Mitigations für fehlende Ausfallsicherheit*
 * Retries
 * sinnvoll gewählte Timeouts (sehr kurze Intervalle)
 * Fallbacks, wenn der Timeout eintritt
 * Circuit Breaker der durch Monitoring o.Ä. Ausfälle frühzeitig mitbekommt und diese temporär als inaktiv markiert
 
-Kettenbildung
+*Kettenbildung*
 * Parallelisierung der Dienste, horizontale Struktur
 * Caches
 
@@ -47,6 +49,69 @@ Kettenbildung
 
 ## Events als Teil der API
 
-* Apache Kafka
-* ...
-* TODO* 
+### Apache Kafka
+* Opensource Stream-Processor
+* sehr performant, kurze Latenzen
+* 4 APIs:
+  * Producer 
+  * Consumer
+  * Stream
+  * Connect (Speziell zur DB Replikation)
+* REWE nutzt Producer & Consumer, da Connect noch nicht fertig entwickelt war
+
+### Topics
+
+* Domänen-Events werden bei Kafka über Topics bereitgestellt
+* Topics bestehen aus Partitionen
+* Gleiche Keys auf gleicher Partition
+* Innerhalb der Partition ist die Reihenfolge garantiert, aber nicht innerhalb
+  des Topics
+
+### Consumer Groups
+* Consumer bilden Consumer Groups
+* ZooKeeper teilt jeder Group gleich viele Partitionen zu.
+* ZooKeeper verteilt bei Ausfällen um.
+* Consumer Groups können on the fly und automatisch neu organisiert werden.
+* Replication factors, mehrere Broker und Partitionen erhöhen die
+  Ausfallsicherheit
+* Log Compaction: Nur der aktuellste Eintrag einer Entity wird behalten. =>
+  weniger Speicherbedarf und schnelles Neulesen
+
+
+### Producer
+* Jeder Service mit einer Resource veröffentlicht dessen Entities auf einem
+  Topic
+* Nur eon Kontext erzeugt Topics
+* Producer müssen alle Entities Republishen können
+* Producer sorgt für eine korrekte Behandlung von Transaktionen
+
+Drei Datenbanken, zwei Transaktionen:
+* Entity Repo: Datenhaltung des Producers
+* Event Repo: Speichert Entity solange bis es erfolgreich veröffentlicht wurde,
+  danach Löschung
+* Published Version Repo: Speichert die veröffentlichte Version
+
+* Transaktion 1: Upsert in in Entity und Event Repo
+* Transaktion 2: Veröffentlichen, Löschen aus Event Repo, Speichern in
+  Published Version Repo
+
+### Consumer
+* Können jedes Topic lesen und sollten konsumieren, was für sie relevant ist
+* Wichtig: Idempotenz, Events können mehr als einmal konusmiert werden und
+  sollen zum gleichen Zustand führen
+* Consumer sollen zur Wiederherstellung das gesamte Topic neu einlesen können
+* Datenbanken für Entities, Processed Events und ein Errorstore
+  * Error Store hält unbekannte/nicht verarbeitbare Events
+  * Wird der Fehler behoben oder das neue Event implementiert, kann der
+    Errorstore nachträglich eingelesen werden. Nichts geht verloren.
+
+
+
+
+## Sonstiges
+
+* In einer Microservicelandschaft ist es ok und sinnvoll Code zu kopieren statt
+  gemeinsam genutzte Libraries zu entwickeln, um die Unabhänigkeit zu erhöhen.
+* [Git Repo mit Referenzimplementierung von REWE digital](git.io/vA2MY)
+* [Kafka Tool](http://www.kafkatool.com/)
+
