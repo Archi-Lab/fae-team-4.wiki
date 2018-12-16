@@ -112,6 +112,6 @@ Drei Datenbanken, zwei Transaktionen:
 
 * In einer Microservicelandschaft ist es ok und sinnvoll Code zu kopieren statt
   gemeinsam genutzte Libraries zu entwickeln, um die Unabhänigkeit zu erhöhen.
-* [Git Repo mit Referenzimplementierung von REWE digital](git.io/vA2MY)
+* [Git Repo mit Referenzimplementierung von REWE digital](http://git.io/vA2MY)
 * [Kafka Tool](http://www.kafkatool.com/)
 
