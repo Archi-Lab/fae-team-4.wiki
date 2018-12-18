@@ -1,6 +1,6 @@
 1. [Home](Home)
 2. [Gastvorträge](Gastvorträge)
-    1. [Oliver Drotbohm](Oliver-Drotbohm-REST-Beyond-the-Obvious)
+    1. [Oliver Drotbohm](Oliver-Drotbohm:-REST-Beyond-the-Obvious)
     2. [Ansgar Brauner](Ansgar-Brauner-Microservice-Migration-in-a-Brownfield)
     3. [Axel Burghof](Axel-Burghof-Container-&-Execution-Environment)
     4. [Sebastian Gauder](Sebastian-Gauder-Transactions-Between-Microservices)
