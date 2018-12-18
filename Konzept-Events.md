@@ -6,14 +6,14 @@
 
 _abonnierende Subdomäne:_ <br/> Behebung einer Notlage
 
-_Zeitpunkt des Auftretens:_ <br/> Sobald ein MAS ein Ereignis meldet (optional Bilder ausgewählt und eine Sprachnachricht aufgenommen hat), wird das Event versendet
+_Zeitpunkt des Auftretens:_ <br/> Sobald ein MAS ein Ereignis meldet (optional Bilder ausgewählt und eine Sprachnachricht aufgenommen hat), wird das Event versendet. Es wird dabei ein Event pro potentieller DVP erstellt.
 
 _Daten:_ <br/>
 
 | Name | Typ  | Beschreibung |
 |---|---|---|
 | UVEventId | int | ID des UV-Ereignisses |
-| DVPs | List<DVP>  | Liste aller DVP die potentiell betroffen sein können (1 ... n) |
+| DVP | DVP  | potentielle DVP, die sich ungewöhnlich verhält |
 | GPS | GPS | GPS-Koordinaten unter welchen das Ereignis gemeldet wurde (AS GPS) |
 
 (Das Event, welches ausgelöst wird, sobald eine MAS ein UV-Ereignis absendet. D.h. sie hat aus den Bildern der potentiellen DVPs ausgewählt, ggf. eine Sprachnachricht aufgenommen und das UV-Ereignis bestätigt.
