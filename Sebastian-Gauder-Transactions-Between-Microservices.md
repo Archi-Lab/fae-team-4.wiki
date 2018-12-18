@@ -1,30 +1,30 @@
-# Sebastian Gauder - Eventing mit Apache Kafka/Transactions Between Microservices
+# Eventing mit Apache Kafka/Transactions Between Microservices - Sebastian Gauder
 
 
 * Eventing ist eine Lösung um asynchron zwischen Services zu kommunizieren
 * Nötig, weil synchrone Kommunikation nicht resilient bei Teilausfällen ist und
   durch Kettenbildung unperformant werden kann
 * "Having data is better than fetching data"
-  * Zuverlässigkeit und Geschwindigkeit erhöhen indem benötigte Daten lokal
+  * Zuverlässigkeit und Geschwindigkeit erhöhen, indem benötigte Daten lokal
     gehalten werden
 
-*Mögliche Mitigations für fehlende Ausfallsicherheit*
+**Mögliche Mitigations für fehlende Ausfallsicherheit**
 * Retries
 * sinnvoll gewählte Timeouts (sehr kurze Intervalle)
 * Fallbacks, wenn der Timeout eintritt
-* Circuit Breaker der durch Monitoring o.Ä. Ausfälle frühzeitig mitbekommt und diese temporär als inaktiv markiert
+* Circuit Breaker, der durch Monitoring o.Ä. Ausfälle frühzeitig mitbekommt und diese temporär als inaktiv markiert
 
-*Kettenbildung*
+**Kettenbildung**
 * Parallelisierung der Dienste, horizontale Struktur
 * Caches
 
 ## Eventing bei REWE digital
 
-* Eventing wird genutzt um die Datenhaltung von Services in anderen Services zu replizieren.
-  * Im Bereich der Microservices sind Datenredundanzen okay oder sogar erwünscht.
-  * Bei der Replikation können die Ziele die Daten herauspicken, die für sie relevant sind und müssen nicht das gesamte Objekt replizieren.
+* Eventing wird genutzt, um die Datenhaltung von Services in anderen Services zu replizieren.
+  * Im Bereich der Microservices sind Datenredundanzen in Ordnung oder sogar erwünscht.
+  * Bei der Replikation können die Ziele die Daten auswählen, die für sie relevant sind. Es muss nicht das gesamte Objekt repliziert werden.
 * Ein Event stellt immer ein Fakt aus der Vergangenheit dar.
-* Darstellungsform frei wählbar, REWE nutzt JSON
+* Darstellungsform frei wählbar: REWE nutzt JSON
 * Payload eines Events ist eine komplette Entity
 
 * Eventstorming (analog zum Brainstorming) als Stategie bei der Entwicklung 
@@ -81,8 +81,8 @@
 ### Producer
 * Jeder Service mit einer Resource veröffentlicht dessen Entities auf einem
   Topic
-* Nur eon Kontext erzeugt Topics
-* Producer müssen alle Entities Republishen können
+* Nur ein Kontext erzeugt Topics
+* Producer müssen alle Entities republishen können
 * Producer sorgt für eine korrekte Behandlung von Transaktionen
 
 Drei Datenbanken, zwei Transaktionen:
@@ -91,13 +91,13 @@ Drei Datenbanken, zwei Transaktionen:
   danach Löschung
 * Published Version Repo: Speichert die veröffentlichte Version
 
-* Transaktion 1: Upsert in in Entity und Event Repo
+* Transaktion 1: Upsert in Entity und Event Repo
 * Transaktion 2: Veröffentlichen, Löschen aus Event Repo, Speichern in
   Published Version Repo
 
 ### Consumer
 * Können jedes Topic lesen und sollten konsumieren, was für sie relevant ist
-* Wichtig: Idempotenz, Events können mehr als einmal konusmiert werden und
+* Wichtig: Idempotenz, Events können mehr als einmal konsumiert werden und
   sollen zum gleichen Zustand führen
 * Consumer sollen zur Wiederherstellung das gesamte Topic neu einlesen können
 * Datenbanken für Entities, Processed Events und ein Errorstore
@@ -110,7 +110,7 @@ Drei Datenbanken, zwei Transaktionen:
 
 ## Sonstiges
 
-* In einer Microservicelandschaft ist es ok und sinnvoll Code zu kopieren statt
+* In einer Microservicelandschaft ist es in Ordnung und sinnvoll Code zu kopieren statt
   gemeinsam genutzte Libraries zu entwickeln, um die Unabhänigkeit zu erhöhen.
 * [Git Repo mit Referenzimplementierung von REWE digital](http://git.io/vA2MY)
 * [Kafka Tool](http://www.kafkatool.com/)
