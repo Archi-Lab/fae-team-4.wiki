@@ -73,7 +73,6 @@ Mit dem folgenden Befehl wird das Image erstellt. Der Befehl muss im Verzeichnis
 ```
 docker build -t dvp .
 ```
-Im Folgenden werden die Bestandteile des Befehle kurz erklärt: <br/>
 **-t dvp** = Name des Images<br/>
 **.** = aktuelles Verzeichnis
 
@@ -83,7 +82,6 @@ Nachdem das Image erstellt wurde, kann der Container gestartet werden.<br/>
 docker run -p 8080:80 dvp
 ```
 
-Im Folgenden werden die Bestandteile des Befehle kurz erklärt: <br/>
 **-p 8080:80** = Port Mapping auf den internen Port<br/>
 **dvp** = Name des Images<br/>
 
