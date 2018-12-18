@@ -1,5 +1,3 @@
-Die Subdomäne "Ungewöhnliches Verhalten" verarbeitet verschiedene Events. Im folgenden werden alle Events erläutert.
-
 ## Events der Subdomäne "Umgewöhnliches Verhalten"
 
 ### Event "Ungewöhnliches Verhalten"
