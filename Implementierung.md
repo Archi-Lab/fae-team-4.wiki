@@ -156,10 +156,7 @@ Der HAL-Browser gliedert sich in zwei Teile - den Explorer und den Inspektor. Ü
 
 ### Implementierung Spring Data Rest
 
-Springt Data REST generiert Methoden zur Benutzung von HTTP Methoden automatisch auf Basis der vom Repository genutzten `models`.
-Wird also keine zusätzliche Logik wie Zustandsübergänge via REST-API benötigt, können die automatisch generierten Methoden verwendet werden.
-Dabei ist es auch möglich direkt Beziehungen zwischen verschiedenen Repositories anzugeben.
-Dazu müssen die `model` Klassen wie im unteren Beispiel miteinander verknüpft werden, z.B. via "one to many"-Beziehung.
+Springt Data REST generiert automatisch alle HTTP-Methoden zur Umsetzung der CRUD Funktionalität auf Basis der vom Repository genutzten `models`.Wird also keine zusätzliche Logik wie zum Beispiel Zustandsübergänge via REST-API benötigt, können die automatisch generierten Methoden verwendet werden.Dabei ist es auch möglich direkt Beziehungen zwischen verschiedenen Repositories anzugeben. Dazu müssen die `model` Klassen wie im unteren Beispiel miteinander verknüpft werden, z.B. via "one to many"-Beziehung.
 
 ```java
 @Entity
@@ -181,7 +178,7 @@ public class Mitarbeiter {
     private Anlaufstelle anlaufstelle;
 }
 ```
-Durch die Verknüpfung der models können für jede Anlaufstelle unter `/anlaufstellen/1/mitarbeiter` die Mitarbeiter abgerufen werden.
+Durch die Verknüpfung der Models können für jede Anlaufstelle unter `/anlaufstellen/1/mitarbeiter` die Mitarbeiter abgerufen werden.
 `/mitarbeiter/{mid}/anlaufstelle` liefert die Anlaufstelle zu der ein Mitarbeiter gehört.
 
 #### Projekt DVP
@@ -193,10 +190,10 @@ Für die Filterung werden die gespeicherten Koordinaten einer einzelnen DVP mit 
 #### Projekt Anlaufstellenservice
 
 Der Anlaufstellenservice bietet REST Methoden an, um die bestehenden Anlaufstellen inklusive ihrer Mitarbeiter zu verwalten.
-Da abseits dieser Operationen keine weiteren REST Methoden benötigt werden, reichen hier die automatisch bereitgestellten aus.
+Da abseits der CRUD-Operationen keine weiteren REST-Methoden benötigt werden, reichen die automatisch Bereitgestellten aus.
 
 #### Projekt UVEreignis
-Die meisten der spezifizierten Methoden können durch die von Spring Data Rest autogenerierten Methoden abgedeckt werden. UVE erhält einen Controller.
+Die spezifizierten Methoden können durch die von Spring Data Rest autogenerierten Methoden abgedeckt werden.
 
 ##### Implementierung UVEreignis
 
@@ -280,8 +277,10 @@ Der Micorserice erlaubt es Mitarbeitern von Anlaufstellen ungewöhnliches Verhal
 #### Models:
 * Dankenachricht (@Embeddable)
 * DVPerson (@Embeddable)
+* DvpUve (@Embeddable)
 * Position (@Embeddable)
 * Sprachnachricht (@Embeddable)
+* Status (Enum)
 * UVEreignis (@Entity)
 
 #### Repositories:
