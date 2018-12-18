@@ -52,9 +52,9 @@ Das Model "UVEreignis" muss angepasst werden. Zusätzlich wird das Model "DVP_ U
      * Id
      * Liste DVP_UVEreignis
      * Sprachnachricht 
+     * Zeitstempel
      * Status (erstellt, abgeschickt, behoben)
 2. Model "DVP_UVEreignis"
-     * UVEreignisId
      * DVP
      * Status (existiert, behoben)
      * Sprachnachricht
