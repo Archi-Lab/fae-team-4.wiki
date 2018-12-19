@@ -1,4 +1,4 @@
-## 07.12.2018
+## 14.12.2018
 ### 0. Iteration: Fachliche Änderungen
 Der Workshop mit den Studierenden des Bachelorstudiengang "Soziale Arbeit" ergab viele neue Erkenntnisse in der Fachlichkeit. 
 
