@@ -193,12 +193,7 @@ Der Anlaufstellenservice bietet REST Methoden an, um die bestehenden Anlaufstell
 Da abseits der CRUD-Operationen keine weiteren REST-Methoden benötigt werden, reichen die automatisch Bereitgestellten aus.
 
 #### Projekt UVEreignis
-Die spezifizierten Methoden können durch die von Spring Data Rest autogenerierten Methoden abgedeckt werden.
-
-##### Implementierung UVEreignis
-
-Der UVEreignisService bietet REST Methoden an, um die bestehenden UVEreignisse inklusive der Sprachnachrichten und Dankenachrichten zu verwalten.
-Da abseits der CRUD-Operationen keine weiteren REST-Methoden benötigt werden, reichen die von Spring Data Rest automatisch bereitgestellten Methoden aus und es muss keine weitere Methode im UVEController definiert werden.
+Die spezifizierten Methoden können durch die von Spring Data Rest autogenerierten Methoden abgedeckt werden. Der UVEreignisService bietet REST Methoden an, um die bestehenden UVEreignisse inklusive der Sprachnachrichten und Dankenachrichten zu verwalten. Da abseits der CRUD-Operationen keine weiteren REST-Methoden benötigt werden, reichen die von Spring Data Rest automatisch bereitgestellten Methoden aus und es muss keine weitere Methode im UVEController definiert werden.
 
 ## Implementierung Aggregates
 Für jedes Aggregate (Anlaufstelle, DVP und UV-Ereignis) wurde mittels [Spring Initializr](https://start.spring.io) ein Gradle Projekt mit Java und Spring Boot angelegt (Abhängigkeiten: H2, JPA, Web). Als Datenbankmanagementsystem wird die H2 Database Engine verwendet. Das Datenmodell wird mit JPA (Java Persistence API) erstellt, indem Klassen und Beziehungen (also nach MVC die Models) auf ein Datenmodell überführt werden.
