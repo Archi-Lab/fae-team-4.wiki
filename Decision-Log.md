@@ -1,12 +1,28 @@
 ## 07.12.2018
 ### 0. Iteration: Fachliche Änderungen
-Der Workshop mit den Studierenden des Bachelorstudiengang "Soziale Arbeit" ergab folgende fachliche Änderungen für die Subdomäne "Ungewöhnliches Verhalten":
-*
+Der Workshop mit den Studierenden des Bachelorstudiengang "Soziale Arbeit" ergab viele neue Erkenntnisse in der Fachlichkeit. 
 
-Zusätzlich wurden die folgenden Anpassungen ermittelt. Diese müssen jedoch noch mit der dazugehörigen Subdomäne abgestimmt werden.
-*
+Zu den folgenden Themen der Subdomäne "Ungewöhnliches Verhalten" wurden Anmerkungen geäußert:
+* Bilder in App von Anlaufstellen
+<br/> Das Anzeigen der Bilder der sich in der Nähe befindenden DVPs ist ethisch und datenschutzrechtlich nicht akzeptabel. Durch das Anzeigen der Bilder wird die Demenzerkrankung der dargestellten Personen offenbart. 
+<br/> **Lösung:** Angabe der Bilder für DVP nicht verpflichtend
+* Feedback-Schleife
+<br/> Das Feedback an die MAS ist nicht genau genug. Es kann sein, dass die MAS bereits die Danke-Nachricht erhalten hat, sich aber an der Situation vor Ort noch nichts geändert hat.
+<br/> **Lösung:** Ausbau der Feedback-Schleife
+* Feedback bei einem UV-Ereignis mit mehreren ausgewählten DVPs
+<br/> Es gibt verschiedene Möglichkeiten der MAS Feedback zu geben, wenn einem UV-Ereignis mehrere DVPs zugeordnet sind. 
+<br/> **Lösung:** Fachliche Klärung mit AOK
+* Falsche Eingabe durch MAS
+<br/> Im Stress kann es passieren, dass die MAS falsche Eingaben macht. Es gibt verschiedene Möglichkeiten mit diesem bestehenden UV-Ereignis umzugehen. 
+<br/> **Lösung:** Fachliche Klärung mit AOK
+* Doppelte Meldung desselben UV-Ereignisses
+<br/> Wenn eine DVP verwirrt eine Straße hoch und wieder runter läuft, kann es passieren, dass Mitarbeiter verschiedener Anlaufstellen dieses UV-Ereignis melden.
+<br/> **Lösung:** Fachliche Klärung mit AOK
+* Entscheidung, ob UV vorliegt
+<br/> Für die MAS kann es schwierig sein, festzustellen, ob es sich gerade um UV handelt oder nicht
+<br/> **Lösung:** Fachliche Klärung mit AOK
 
-Die vollständigen Erkenntnisse auf dem Workshop können hier eingesehen werden.
+Die detaillierten Erkenntnisse auf dem Workshop können [hier](Workshop) eingesehen werden.
 
 ## 07.12.2018
 ### Entscheidung
