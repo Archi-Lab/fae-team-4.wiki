@@ -10,11 +10,15 @@ Das Anzeigen der Bilder der sich in der Nähe befindenden DVPs ist ethisch und d
 **Lösung:**
 
 Die Hinterlegung eines Bildes ist nicht verpflichtend. Jede DVP kann selbst entscheiden, ob sie ein Bild von sich angeben möchte, um dieses in der Anlauftsellen-App anzeigen zu lassen. <br/>
-Wenn kein Bild für eine DVP hinterlegt wurde, wird ein Standard-Userbild der MAS zum Auswählen angezeigt. Anhand dieses Standard-Userbildes ist nur das Geschlecht zu erkennen (unterschiedliche Bilder für Männer und Frauen).  
+Wenn kein Bild für eine DVP hinterlegt wurde, wird ein Standard-Userbild der MAS zum Auswählen angezeigt. Anhand dieses Standard-Nutzerbild ist nur das Geschlecht zu erkennen (unterschiedliche Bilder für Männer und Frauen).  
 
 **Alternative Möglichkeiten:**
 * nur nach Mann/Frau selektieren
 * UV-Event für alle DVPs in der Nähe verschicken
+_* Zuerst m/w wählen, dann aus den DVPs mit Bild auswählen_
+_* pro männlich/weiblicher DVP nur ein Standard-Nutzerbild anzeigen, da MAS sonst alle DVPs des gefragten Geschlechts ohne Bild auswählen muss und sie stattdessen auch einfach nur sagen könnte, dass die Person männlich war._
+_* Nur die DVPs mit Bild anzeigen und wenn eine männliche Person ausgewählt wurde abfragen, ob sich die MAS sicher ist, wenn nicht, auch alle männlichen DVPs ohne Bild auswählen_
+_→ Wie lösen wir das fachlich? Was ist wenn MAS sich sicher ist, dass es die eine DVP mit Bild ist? Schicken wir dann trotzdem Events für alle anderen DVPs desselben Geschlechts raus?_
 
 →   Die alternativen Möglichkeiten wurden nicht als Lösung ausgewählt, da sich so die Fehlbenachrichtigungen extrem vervielfältigen.
 
