@@ -38,9 +38,8 @@ Der Event-Consumer hört auf das Event -hier Name Event eintragen- der Subdomän
 --> TBD Franzi
 
 #### Projekt UVEreignis
-*1. Event-Producer: Ungewöhnliche Verhalten wurde festgestellt*
-
---> TBD Jann
+*1. Event-Producer: Ungewöhnliches Verhalten wurde festgestellt*
+Nachdem ungewöhnliches Verhalten festgestellt und die Menge an hilfebedürftigen DVPs ermittelt wurde, werden die individuellen DvpUves (Ungewöhnliches Verhalten bezogen auf eine DVP) in Events umgewandelt. Sowohl für die ID, als auch für den Key des Events wird dabei eine zufällige UUID erzeugt. Dies reicht aus, da ein DvpUve nur einmal erstellt wird und danach nicht mehr geupdated werden soll. Somit müssen also auch keine Events verschickt werden, nachdem CRUD Operationen auf einem DvpUve ausgeführt wurden. Schlussendlich werden diese DvpUveEvents unter dem Topic "dvpuve" über die Kafka Queue verteilt.
 
 *2. Event-Consumer: Notlage behoben*
 
