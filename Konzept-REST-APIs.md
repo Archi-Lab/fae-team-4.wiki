@@ -27,11 +27,13 @@ Die Aufgabe des DVP-Services ist es, die GPS-Positionen der DVPs von der Drausse
 | GET    | /dvps                                  | Rufe alle DVPs ab (opt. Filter)                          | List&lt;DVP>          |
 
 #### Filter
+Optional kann ein Filter verwendet werden, durch welchen nur DVPs an der übergebene Koordinate angezeigt werden. Zusätzlich wird durch den Parameter _radius_ angegeben, in welchem Umkreis die Suche durchgeführt wird. Der Filter wird nur angewandt wenn alle drei Parameter übergeben werden.
+
 | Parameter | Typ | Beschreibung |
 |---|---|---|
 | lat | double | GPS-Koordinate (lat) |
 | lon | double | GPS-Korrdinate (lon) |
-| radius | int | Umkreis |
+| radius | long | Umkreis |
 
 ## UV-Ereignis
 Die UV-Ereignisse müssen verwaltet werden. Daher muss es möglich sein, ein UV-Ereignis zu erstellen, zu bearbeiten und zu löschen, sowie eine Sprachnachricht hinzuzufügen und das Event zum Senden zu markieren. Alle UV-Ereignisse bzw. ein spezielles UV-Ereignis ist abrufbar.
