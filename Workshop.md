@@ -22,6 +22,7 @@ Wenn kein Bild für eine DVP hinterlegt wurde, wird ein Standard-Userbild der MA
 **Fachliche Klärung AOK:**
 * Ist die Filterung durch Bilder in der Anlaufstellen-App gewünscht?
 * Soll vorher eine Filterung nach Geschlecht passieren?
+* Oder lieber andere Filterung gewünscht?
 
 ### 2. Feedback-Schleife 
 Das Feedback an die MAS ist nicht genau genug. Eine Benachrichtigung, nachdem die Bezugspersonen informiert wurden, reicht nicht aus. Die generische Danke-Nachricht suggeriert, dass das UV behoben wurde. Jedoch kann es sein, dass die MAS zu diesem Zeitpunkt noch keine Verbesserung der Situation feststellt (DVP läuft immer noch verwirrt vor dem Laden umher).
