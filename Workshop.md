@@ -10,7 +10,8 @@ Das Anzeigen der Bilder der sich in der Nähe befindenden DVPs ist ethisch und d
 **Lösung:**
 
 Die Hinterlegung eines Bildes ist nicht verpflichtend. Jede DVP kann selbst entscheiden, ob sie ein Bild von sich angeben möchte, um dieses in der Anlauftsellen-App anzeigen zu lassen. <br/>
-Wenn kein Bild für eine DVP hinterlegt wurde, wird ein Standard-Userbild der MAS zum Auswählen angezeigt. Anhand dieses Standard-Nutzerbild ist nur das Geschlecht zu erkennen (unterschiedliche Bilder für Männer und Frauen).  
+Wenn kein Bild für eine DVP hinterlegt wurde, wird ein Standard-Userbild der MAS zum Auswählen angezeigt. Anhand dieses Standard-Nutzerbild ist nur das Geschlecht zu erkennen (unterschiedliche Bilder für Männer und Frauen).<br/>
+
 
 **Alternative Möglichkeiten:**
 * nur nach Mann/Frau selektieren
@@ -20,6 +21,7 @@ Wenn kein Bild für eine DVP hinterlegt wurde, wird ein Standard-Userbild der MA
 
 **Fachliche Klärung AOK:**
 * Ist die Filterung durch Bilder in der Anlaufstellen-App gewünscht?
+* Soll vorher eine Filterung nach Geschlecht passieren?
 
 ### 2. Feedback-Schleife 
 Das Feedback an die MAS ist nicht genau genug. Eine Benachrichtigung, nachdem die Bezugspersonen informiert wurden, reicht nicht aus. Die generische Danke-Nachricht suggeriert, dass das UV behoben wurde. Jedoch kann es sein, dass die MAS zu diesem Zeitpunkt noch keine Verbesserung der Situation feststellt (DVP läuft immer noch verwirrt vor dem Laden umher).
