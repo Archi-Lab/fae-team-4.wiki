@@ -1,5 +1,13 @@
 ## Wechsel der Datenbank: von H2 zu postgres
--> TBD Florian
+Jeder Microservice wurde um einen Postgres Container erweitert, um von H2 (In-Memory) auf eine persistente Datenbank zu wechseln. Dafür hat jeder Service ein eigenes Docker-Compose File erhalten, um den Service und die Datenbank zu starten.
+
+### DNS:	
+Dadurch, dass beide Container über ein docker-compose gestartet werden, erstellt Docker automatisch ein Netzwerk und ermöglicht die Kommunikation der Container untereinander. Da die IP Adressen der einzelnen Container zufällig vergeben werden, bietet Docker einen DNS Service. Der in docker-compose vergebene Name (z.B. 'db') kann im Verbindungsstring (postgresql://db:5432) aufgelöst werden. 	
+ 
+### Ports:	
+Wichtig ist hierbei auch die Unterscheidung der einzelnen Ports. In docker-compose wird z.B. das Mapping 9080:5432 vorgenommen. Damit kann über den Port 9080 von extern auf die Datanbank (5432) zugegriffen werden. Wenn die Container aber über ein docker-compose gestartet werden, befinden sie sich im selben Netzwerk und kommunizieren direkt über den Port 5432.	
+ 
+Zur einfacheren Entwicklung bleibt H2 im Projekt enthalten (in application.properties wird die zu verwendende Datenbank festgelegt).
 
 ## Implementierung Eventing
 Die bestehenden Microservices wurden um Eventing erweitert. Dafür kommt Apache Kafka zum Einsatz. Grundlage dazu waren die konzeptuell entwickelten Event Definitionen, die zuvor mit den dazugehörigen Subdomänen abgesprochen wurden. 
@@ -25,9 +33,9 @@ Der Event-Consumer hört auf das Event -hier Name Event eintragen- der Subdomän
 --> TBD Franzi
 
 #### Projekt UVEreignis
-*1. Event-Producer: Ungewöhnliche Verhalten wurde festgestellt*
+*1. Event-Producer: Ungewöhnliches Verhalten wurde festgestellt*
 
---> TBD Jann
+Nachdem ungewöhnliches Verhalten festgestellt und die Menge an hilfebedürftigen DVPs ermittelt wurde, werden die individuellen DvpUves (Ungewöhnliches Verhalten bezogen auf eine DVP) in Events umgewandelt. Sowohl für die ID, als auch für den Key des Events wird dabei eine zufällige UUID erzeugt. Dies reicht aus, da ein DvpUve nur einmal erstellt wird und danach nicht mehr geupdated werden soll. Somit müssen also auch keine Events verschickt werden, nachdem CRUD Operationen auf einem DvpUve ausgeführt wurden. Schlussendlich werden diese DvpUveEvents unter dem Topic "dvpuve" über die Kafka Queue verteilt.
 
 *2. Event-Consumer: Notlage behoben*
 
@@ -193,7 +201,51 @@ Der Anlaufstellenservice bietet REST Methoden an, um die bestehenden Anlaufstell
 Da abseits der CRUD-Operationen keine weiteren REST-Methoden benötigt werden, reichen die automatisch Bereitgestellten aus.
 
 #### Projekt UVEreignis
-Die in unserer REST API spezifizierten Methoden können durch die von Spring Data Rest autogenerierten Methoden abgedeckt werden. Der UVEreignisService bietet REST Methoden an, um die bestehenden UVEreignisse inklusive der Sprachnachrichten und Dankenachrichten zu verwalten. Da abseits der CRUD-Operationen keine weiteren REST-Methoden benötigt werden, reichen die von Spring Data Rest automatisch bereitgestellten Methoden aus und es muss keine weitere Methode im UVEController definiert werden.
+Die spezifizierten Methoden können durch die von Spring Data Rest autogenerierten Methoden abgedeckt werden.
+
+##### Implementierung UVEreignis
+
+UVEreignis mit Sprachnachricht und Dankenachricht verknüpft.	
+
+CODE	
+ 
+##### Implementierung des REST-Controllers	
+ 
+Im UVEreignisController müssen unter anderem Methoden für das hinzufügen einer Sprach- oder Dankenachricht abgedeckt werden. Hierfür wird eine Sprachnachricht- und eine DankenachrichtRepository nötig. 	
+Die GET-Methode auf ein bestimmtes UVEreignis sieht dann wie folgt aus.	
+
+```java	
+ /**	
+  * GET auf bestimmtes UVEreignis (by ID)	
+  * @param eid ID des UVEreignis	
+  * @return	
+  */	
+ @GetMapping(path = "/uvereignisse/{eId}")	
+ public ResponseEntity<?> getUVEreignis (@PathVariable("eId") long eid) {	
+     final Optional<UVEreignis> uvEreignis = this.uvEreignisRepository.findById(eid);	
+     Resource<Optional<UVEreignis>> uvEreignisRessource = new Resource<>(uvEreignis);	
+     uvEreignisRessource.add(linkTo(methodOn(UVEreignisController.class).getUVEreignis(eid)).withSelfRel());	
+     return ResponseEntity.ok(uvEreignisRessource);	
+ }	
+```	
+ 
+Um dem UVEreignis eine Sprachnachricht hinzuzufügen, muss der UVEController die Möglichkeit haben ein neues Objekt zu erstellen und dieses dem UVE per setter hinzuzufügen.	
+
+```java	
+ @PostMapping(path = "/uvereignisse/{eid}/sprachnachricht")	
+ public ResponseEntity<?> postDankenachricht(@PathVariable("eid") long eid, @RequestBody Dankenachricht dankenachricht) {	
+     LOGGER.info("POST Dankenachricht zum UVEreignis {}", eid);	
+     Optional<UVEreignis> optionalUVEreignis = this.uvEreignisRepository.findById(eid);	
+     if (optionalUVEreignis.isPresent()) {	
+         UVEreignis uvEreignis = optionalUVEreignis.get(); //nicht final?	
+         uvEreignis.setDankenachricht(dankenachricht);	
+         return new ResponseEntity<>(uvEreignisRepository.save(uvEreignis), HttpStatus.CREATED);	
+     } else {	
+         LOGGER.info("UVEreignis {} not found", eid);	
+         return ResponseEntity.notFound().build();	
+     }	
+ }	
+```
 
 ## Implementierung Aggregates
 Für jedes Aggregate (Anlaufstelle, DVP und UV-Ereignis) wurde mittels [Spring Initializr](https://start.spring.io) ein Gradle Projekt mit Java und Spring Boot angelegt (Abhängigkeiten: H2, JPA, Web). Als Datenbankmanagementsystem wird die H2 Database Engine verwendet. Das Datenmodell wird mit JPA (Java Persistence API) erstellt, indem Klassen und Beziehungen (also nach MVC die Models) auf ein Datenmodell überführt werden.
