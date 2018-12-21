@@ -43,7 +43,7 @@
 
 ## Gründe gegen Eventing
 
-* Events können nur GET Operationen ersetzen
+* Events können nur GET Operationen ersetzen -> Events sind keine Commands
 * Client Kommunikation kann nicht mit Events stattfinden (haben keinen Zugriff auf die Kanäle)
 * Zeitkritische Operationen können Konsistenzprobleme verursachen, z.B. UIs für Kaufabwicklung
 
