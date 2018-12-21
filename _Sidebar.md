@@ -4,7 +4,7 @@
     2. [Ansgar Brauner](Ansgar-Brauner-Microservice-Migration-in-a-Brownfield)
     3. [Axel Burghof](Axel-Burghof-Container-&-Execution-Environment)
     4. [Sebastian Gauder](Sebastian-Gauder-Transactions-Between-Microservices)
-    5. [Schlegel & Hellwig](Schlegel-Hellwig-Micro-frontends-over-UI-monoliths.md)
+    5. [Schlegel & Hellwig](Schlegel-Hellwig-Micro-frontends-over-UI-monoliths)
 3. [Workshop](Workshop)
 4. [Design Entscheidungen](Decision-Log)
     1. [Bounded Context](Bounded-Context)
