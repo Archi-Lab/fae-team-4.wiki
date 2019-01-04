@@ -54,13 +54,17 @@ Fälschlicherweise wurde angenommen, dass die Events der Draußen-Ortung neben d
 Dieser Erkenntnis ergab Änderungen, die unter anderem in den folgenden Iterationen festgehalten werden.
 
 ### 2. Iteration: Events
-**Event: DVP**
+**Event: DVP geändert**
 
-Neben den bereits herausgearbeiteten Events, muss die Subdomäne "Ungewöhnliches Verhalten" auch auf das Event "DVP" hören, welches immer dann von der Subdomäne "dementiell veränderte Person" geworfen wird, wenn sich Daten einer DVP geändert haben. Dabei interessiert sich unsere Subdomäne für Änderungen der Attribute TrackerId und BildUrl.
+Neben den bereits herausgearbeiteten Events, muss die Subdomäne "Ungewöhnliches Verhalten" auch auf das Event "DVP geändert" hören, welches immer dann von der Subdomäne "dementiell veränderte Person" geworfen wird, wenn sich Daten einer DVP geändert haben. Dabei interessiert sich unsere Subdomäne für Änderungen der Attribute TrackerId und BildUrl.
 
-**Event: UVEreignis**
+**Event: Ungewöhnliches Verhalten**
 
-Die Payload des UVEreignis-Events beinhaltet eine Instanz von DVP_UVEreignis und nicht mehr von UVEreignis.
+Das Event "UV entdeckt" wurde in "Ungewöhnliches Verhalten" umbenannt. Die Payload des UVEreignis-Events beinhaltet eine Instanz von DVP_UVEreignis und nicht mehr von UVEreignis.
+
+
+**Event: Notlage geändert**
+Die Events "Notlage angelegt" und "Notlage behoben" werden nun mit im "Notlage geändert" Event behandelt. Dieses Event wird immer dann geworfen, sobald sich der Status der Notlage verändert.
 
 [Hier](Konzept-Events) kann die aktuellste Version der Events eingesehen werden.
 
