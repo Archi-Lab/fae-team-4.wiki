@@ -16,9 +16,6 @@ _Daten:_ <br/>
 | DVP | DVP  | potentielle DVP, die sich ungewöhnlich verhält |
 | GPS | GPS | GPS-Koordinaten unter welchen das Ereignis gemeldet wurde (AS GPS) |
 
-(Das Event, welches ausgelöst wird, sobald eine MAS ein UV-Ereignis absendet. D.h. sie hat aus den Bildern der potentiellen DVPs ausgewählt, ggf. eine Sprachnachricht aufgenommen und das UV-Ereignis bestätigt.
-Pro potentieller DVP wird ein UV-Ereignis als Event gesendet. Die Subdomäne "Behebung einer Notlage" hört auf dieses Event.)
-
 ## Events anderer Subdomänen, die die Subdomäne UV abonniert
 
 ### Event "Notlage geändert"
@@ -28,9 +25,9 @@ Pro potentieller DVP wird ein UV-Ereignis als Event gesendet. Die Subdomäne "Be
 
 _Subdomäne:_ <br/> Behebung einer Notlage
 
-_Zeitpunkt des Auftretens:_ <br/> Sobald sich der Status der Notlage verändert (Notlage wird bearbeitet, Notlage wurde behoben etc.)
+_Zeitpunkt des Auftretens:_ <br/> Sobald sich der Status der Notlage verändert (Notlage wird bearbeitet, Notlage wurde behoben etc.), wird dieses Event versendet.
 
-_Auswirkung auf Subdomäne UV:_ <br/> Wurde die Notlage behoben, wir dem MAS der AS mittels einer generischen Danke-Nachricht mitgeteilt, dass die Notlage behoben wurde.
+_Auswirkung auf Subdomäne UV:_ <br/> Wurde die Notlage behoben, wir dem MAS der AS mittels einer generischen Danke-Nachricht mitgeteilt, dass die Notlage behoben ist. Zudem wird der Zustand des UV-Ereignisses auf "geschlossen" gesetzt.
 
 _Daten:_ <br/>
 
@@ -38,8 +35,6 @@ _Daten:_ <br/>
 |---|---|---|
 | UVEventId | int | ID des UV-Ereignisses |
 | status | TBD  | Status der Notlage (open, pending, closed, rejected, ...) |
-
-(Sobald die Notlage behoben ist, wird ein NB-Event von der BN-Subdomäne geworfen. Unser Service hört auf dieses Event und erstellt nach Entgegennahme eine generische Danke-Nachricht, die an die entsprechende AS zugestellt wird. Zudem wird der Zustand des UV-Ereignisses auf "geschlossen" gesetzt.)
 
 ### Event "Tracker tracked"
 
@@ -84,11 +79,3 @@ _Daten:_ <br/> TBD Franzi
 | --- | --- | --- |
 | latitude | double | Längengrad der GPS-Koordinaten |
 | longitude | double | Breitengrad der GPS-Koordinaten |
-
-
-## TL;DR
-
-Notlage &lt;> UVE
---> Überarbeiten: TBD David
-- UVE schickt Event an Notlage (1 Event pro DVP!)
-- Notlage schickt Event wenn erzeugt und erledigt
