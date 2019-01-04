@@ -64,6 +64,7 @@ Das Event "UV entdeckt" wurde in "Ungewöhnliches Verhalten" umbenannt. Die Payl
 
 
 **Event: Notlage geändert**
+
 Die Events "Notlage angelegt" und "Notlage behoben" werden nun mit im "Notlage geändert" Event behandelt. Dieses Event wird immer dann geworfen, sobald sich der Status der Notlage verändert.
 
 [Hier](Konzept-Events) kann die aktuellste Version der Events eingesehen werden.
@@ -76,6 +77,8 @@ Der Bounded Context wurde überarbeitet ([Version 5](Bounded-Context#version-5))
 ### 3. Iteration: Konzept REST API
 Aufgrund der Anpassungen am UVEreignis musste das Konzept der REST API angepasst werden.
 --> TBD
+
+[Hier](Konzept-REST-APIs) kann die aktuellste Version des REST API Konzepts eingesehen werden.
 
 ### 4. Iteration: Implementierung
 **Änderung an Model "UVEreignis" und Erweiterung um Model "DVP_ UVEreignis":**
@@ -114,6 +117,8 @@ Die Microservices wurden um je einen Docker-Container erweitert. Das Vorgehen da
 Zusätzlich wurde die Umsetzung der API Konzepte vollendet. [Hier](Implementierung#spring-data-rest) kann die Beschreibung (aktuellste Version) der Implementierung der REST API eingesehen werden.
 ### 2. Iteration: Konzept REST API
 Der Microservice "DVP" benötigt nur die Get-Methode getDVPs (URI: /dvps) mit der Filterung um Latitude, Longitude und Radius. Die GET-Methode getDVP mit Angabe der Id konnte entfernt werden
+
+[Hier](Konzept-REST-APIs) kann die aktuellste Version des REST API Konzepts eingesehen werden.
 ### 1. Iteration: Events
 Die Event-Schnittstelle zwischen unserer Subdomäne und der Subdomäne "Behebung einer Notlage" wurde mit Anwesenheit beider Teams definiert. Dabei ist eine Customer-Supplier-Beziehung mit starker fachlicher Trennung entstanden.
 
