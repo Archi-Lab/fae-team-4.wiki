@@ -1,8 +1,8 @@
 ## 21.12.2018
-### O. Iteration UI
+### 0. Iteration UI
 TBD
 
-### 5. Iteration implementierung
+### 5. Iteration Implementierung
 **Kafka Implementierung**
 TBD
 
