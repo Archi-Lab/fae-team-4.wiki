@@ -69,6 +69,10 @@ Der Bounded Context wurde überarbeitet ([Version 5](Bounded-Context#version-5))
 * Änderung der Struktur des Aggregates UV-Ereignis: DVP-UVE Liste mit DVP und Sprachnachricht, nicht mehr DVP Liste
 * Schnittstelle zur Subdomäne "Behebung einer Notlage": nun über DVP-UVE und nicht mehr über UVE
 
+### 3. Iteration: Konzept REST API
+Aufgrund der Anpassungen am UVEreignis musste das Konzept der REST API angepasst werden.
+--> TBD
+
 ### 4. Iteration: Implementierung
 **Änderung an Model "UVEreignis" und Erweiterung um Model "DVP_ UVEreignis":**
 
