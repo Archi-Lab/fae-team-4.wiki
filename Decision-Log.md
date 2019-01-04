@@ -1,19 +1,27 @@
+## 21.12.2018
+### O. Iteration UI
+TBD
+
+### 5. Iteration implementierung
+**Kafka Implementierung**
+TBD
+
 ## 14.12.2018
 ### 0. Iteration: Fachliche Änderungen
-Der Workshop mit den Studierenden des Bachelorstudiengang "Soziale Arbeit" ergab viele neue Erkenntnisse in der Fachlichkeit. 
+Der Workshop mit den Studierenden des Bachelorstudiengang "Soziale Arbeit" ergab viele neue Erkenntnisse in der Fachlichkeit.
 
 Zu den folgenden Themen der Subdomäne "Ungewöhnliches Verhalten" wurden Anmerkungen geäußert:
 * Bilder in App von Anlaufstellen
-<br/> Das Anzeigen der Bilder der sich in der Nähe befindenden DVPs ist ethisch und datenschutzrechtlich nicht akzeptabel. Durch das Anzeigen der Bilder wird die Demenzerkrankung der dargestellten Personen offenbart. 
+<br/> Das Anzeigen der Bilder der sich in der Nähe befindenden DVPs ist ethisch und datenschutzrechtlich nicht akzeptabel. Durch das Anzeigen der Bilder wird die Demenzerkrankung der dargestellten Personen offenbart.
 <br/> **Lösung:** Angabe der Bilder für DVP nicht verpflichtend
 * Feedback-Schleife
 <br/> Das Feedback an die MAS ist nicht genau genug. Es kann sein, dass die MAS bereits die Danke-Nachricht erhalten hat, sich aber an der Situation vor Ort noch nichts geändert hat.
 <br/> **Lösung:** Ausbau der Feedback-Schleife
 * Feedback bei einem UV-Ereignis mit mehreren ausgewählten DVPs
-<br/> Es gibt verschiedene Möglichkeiten der MAS Feedback zu geben, wenn einem UV-Ereignis mehrere DVPs zugeordnet sind. 
+<br/> Es gibt verschiedene Möglichkeiten der MAS Feedback zu geben, wenn einem UV-Ereignis mehrere DVPs zugeordnet sind.
 <br/> **Lösung:** Fachliche Klärung mit AOK
 * Falsche Eingabe durch MAS
-<br/> Im Stress kann es passieren, dass die MAS falsche Eingaben macht. Es gibt verschiedene Möglichkeiten mit diesem bestehenden UV-Ereignis umzugehen. 
+<br/> Im Stress kann es passieren, dass die MAS falsche Eingaben macht. Es gibt verschiedene Möglichkeiten mit diesem bestehenden UV-Ereignis umzugehen.
 <br/> **Lösung:** Fachliche Klärung mit AOK
 * Doppelte Meldung desselben UV-Ereignisses
 <br/> Wenn eine DVP verwirrt eine Straße hoch und wieder runter läuft, kann es passieren, dass Mitarbeiter verschiedener Anlaufstellen dieses UV-Ereignis melden.
@@ -28,15 +36,15 @@ Die detaillierten Erkenntnisse auf dem Workshop können [hier](Workshop) eingese
 ### Entscheidung
 Events enthalten bestenfalls in ihrer Payload die komplette Instanz. Dabei unterscheidet sich die versendete Instanz nicht von der in der Datenbank gespeicherten Instanz.
 
-Das UVEreignis enthält eine Liste mit allen möglicherweise hilfsbedürftigen DVPS. Das dazugehörige UVE-Event soll jedoch für jeden enthaltenen DVP einzeln versendet werden. Das UVEreignis müsste also, um in der Payload mitgeschickt werden zu können, in seiner Struktur angepasst werden. Die versendete Instanz und die in der Datenbank gespeicherte Instanz wären in diesem Fall nicht identisch. 
+Das UVEreignis enthält eine Liste mit allen möglicherweise hilfsbedürftigen DVPS. Das dazugehörige UVE-Event soll jedoch für jeden enthaltenen DVP einzeln versendet werden. Das UVEreignis müsste also, um in der Payload mitgeschickt werden zu können, in seiner Struktur angepasst werden. Die versendete Instanz und die in der Datenbank gespeicherte Instanz wären in diesem Fall nicht identisch.
 
-Außerdem erweist sich diese Struktur für das Reagieren auf das "Notlage behoben"-Event von der Subdomäne "Behebung einer Notlage" als problematisch. Wenn ein UVEreignis mehrere DVPs beinhaltet, kann der Status des Ereignisses nicht auf "behoben" gesetzt werden, wenn nicht bereits für alle versendeten UVE-Events ein "Notlage behoben"-Event gefangen wurde. Dem DVP kann jedoch kein Status zugewiesen werden, da ein DVP fachlich nicht "behoben" sein kann. 
+Außerdem erweist sich diese Struktur für das Reagieren auf das "Notlage behoben"-Event von der Subdomäne "Behebung einer Notlage" als problematisch. Wenn ein UVEreignis mehrere DVPs beinhaltet, kann der Status des Ereignisses nicht auf "behoben" gesetzt werden, wenn nicht bereits für alle versendeten UVE-Events ein "Notlage behoben"-Event gefangen wurde. Dem DVP kann jedoch kein Status zugewiesen werden, da ein DVP fachlich nicht "behoben" sein kann.
 
-Aus diesen Gründen wurde die Änderung der Struktur des UVEreignisses beschlossen. Neben dem UVEreignis wird es ein DVP_UVEreignis geben. 
+Aus diesen Gründen wurde die Änderung der Struktur des UVEreignisses beschlossen. Neben dem UVEreignis wird es ein DVP_UVEreignis geben.
 
-Mit dem Drücken des Button durch einen Mitarbeiter einer Anlaufstelle wird ein UVEreignis erstellt. Aus den berechneten potentiellen DVPs werden für jeden DVP DVP_UVEreignisse erstellt. Nachdem der MAS die Bildauswahl getätigt hat, werden die DVP_UVEreignisse gelöscht, deren DVP nicht unter den hilfsbedürftigen DVPs ist. Mit Bestätigung des Absende-Buttons wird für jedes DVP_UVEreignis ein Event versendet. 
+Mit dem Drücken des Button durch einen Mitarbeiter einer Anlaufstelle wird ein UVEreignis erstellt. Aus den berechneten potentiellen DVPs werden für jeden DVP DVP_UVEreignisse erstellt. Nachdem der MAS die Bildauswahl getätigt hat, werden die DVP_UVEreignisse gelöscht, deren DVP nicht unter den hilfsbedürftigen DVPs ist. Mit Bestätigung des Absende-Buttons wird für jedes DVP_UVEreignis ein Event versendet.
 
-Das DVP_UVEreignis besitzt einen Status, der auf behoben gesetzt wird, wenn das dazugehörige "Notlage behoben"-Event gefangen wird. Der Status UV-Ereignis wird erst auf "behoben" gesetzt, wenn alle DVP_UVEreignisse den Status "behoben" angenommen haben. 
+Das DVP_UVEreignis besitzt einen Status, der auf behoben gesetzt wird, wenn das dazugehörige "Notlage behoben"-Event gefangen wird. Der Status UV-Ereignis wird erst auf "behoben" gesetzt, wenn alle DVP_UVEreignisse den Status "behoben" angenommen haben.
 
 Dieser Entscheidung ergab Änderungen, die unter anderem in den folgenden Iterationen festgehalten werden.
 
@@ -52,14 +60,15 @@ Neben den bereits herausgearbeiteten Events, muss die Subdomäne "Ungewöhnliche
 
 **Event: UVEreignis**
 
-Die Payload des UVEreignis-Events beinhaltet eine Instanz von DVP_UVEreignis und nicht mehr von UVEreignis. 
+Die Payload des UVEreignis-Events beinhaltet eine Instanz von DVP_UVEreignis und nicht mehr von UVEreignis.
 
-[Hier](Konzept-Events) kann die aktuellste Version der Events eingesehen werden. 
+[Hier](Konzept-Events) kann die aktuellste Version der Events eingesehen werden.
 
 ### 4. Iteration: Bounded Context
 Der Bounded Context wurde überarbeitet ([Version 5](Bounded-Context#version-5)):
 * Änderung der Struktur des Aggregates UV-Ereignis: DVP-UVE Liste mit DVP und Sprachnachricht, nicht mehr DVP Liste
 * Schnittstelle zur Subdomäne "Behebung einer Notlage": nun über DVP-UVE und nicht mehr über UVE
+
 ### 4. Iteration: Implementierung
 **Änderung an Model "UVEreignis" und Erweiterung um Model "DVP_ UVEreignis":**
 
@@ -67,7 +76,7 @@ Das Model "UVEreignis" muss angepasst werden. Zusätzlich wird das Model "DVP_ U
 1. Model "UVEreignis"
      * Id
      * Liste DVP_UVEreignis
-     * Sprachnachricht 
+     * Sprachnachricht
      * Zeitstempel
      * Status (erstellt, abgeschickt, behoben)
 2. Model "DVP_UVEreignis"
@@ -81,32 +90,41 @@ Das DVP-Model erhält zusätzlich die folgenden zwei Attribute:
 * TrackerId
 * BildUrl
 
+**Wechsel der Datenbank: Von H2 zu Postgres**
+</br>Jeder Microservice wurde um einen Postgres Container erweitert, um von H2 (In-Memory) auf eine persistente Datenbank zu wechseln.
+</br>Das Vorgehen dabei (aktuellste Version) kann [hier](Implementierung#wechsel-der-datenbank-von-h2-zu-postgres) eingesehen werden.
+
+
+**Eventing mit Apache Kafka**
+</br>Die Umsetzung des Eventings im Code wurde begonnen. Implementiert werden die entsprechenden Comsumer und Producer mithilfe von Apache Kafka.
+</br>[Hier](Implementierung#implementierung-eventing) kann die Beschreibung (aktuellste Version) der Implementierung der Event-Schnittstelle eingesehen werden.
+
 ## 30.11.2018
 ### 3. Iteration: Implementierung
 Die Microservices wurden um je einen Docker-Container erweitert. Das Vorgehen dabei (aktuellste Version) kann [hier](Implementierung#docker-container) eingesehen werden.
 
-Zusätzlich wurde die Umsetzung der API Konzepte fortgesetzt. [Hier](Implementierung#spring-data-rest) kann die Beschreibung (aktuellste Version) der Implementierung der REST API eingesehen werden. 
+Zusätzlich wurde die Umsetzung der API Konzepte vollendet. [Hier](Implementierung#spring-data-rest) kann die Beschreibung (aktuellste Version) der Implementierung der REST API eingesehen werden.
 ### 2. Iteration: Konzept REST API
 Der Microservice "DVP" benötigt nur die Get-Methode getDVPs (URI: /dvps) mit der Filterung um Latitude, Longitude und Radius. Die GET-Methode getDVP mit Angabe der Id konnte entfernt werden
 ### 1. Iteration: Events
-Die Event-Schnittstelle zwischen unserer Subdomäne und der Subdomäne "Behebung einer Notlage" wurde mit Anwesenheit beider Teams definiert. Dabei ist eine Customer-Supplier-Beziehung mit starker fachlicher Trennung entstanden. 
+Die Event-Schnittstelle zwischen unserer Subdomäne und der Subdomäne "Behebung einer Notlage" wurde mit Anwesenheit beider Teams definiert. Dabei ist eine Customer-Supplier-Beziehung mit starker fachlicher Trennung entstanden.
 
 ![Events](images/Events.png)
 
 Wenn ein Ungewöhnliches Verhalten mehreren DVPs zugeordnet wird, wird das Event "UV entdeckt" für alle DVPs einzeln versendet. Das Event enthält **alle** Informationen zum Ungewöhnlichen Verhalten. Bevor die Danke-Nachricht an die Anlaufstelle versendet werden kann, muss die Subdomäne "UV" warten, bis sie von der Subdomäne "Behebung einer Notlage" zu allen versendeten Events das Event "Notlage gelöst" erhalten hat.   
 
-[Hier](Konzept-Events) kann die genaue Beschreibung (aktuellste Version) der Events eingesehen werden. 
+[Hier](Konzept-Events) kann die genaue Beschreibung (aktuellste Version) der Events eingesehen werden.
 
 ### 1. Iteration: Szenario  
 Die Änderungen im Eventing wurden im Szenario eingebaut.
 
-[Hier](https://github.com/Archi-Lab/fae-team-4/wiki#szenario) kann das aktuellste Szenario eingesehen werden. 
+[Hier](https://github.com/Archi-Lab/fae-team-4/wiki#szenario) kann das aktuellste Szenario eingesehen werden.
 
 ## 16.11.2018
 ### 2. Iteration: Implementierung
-Die Umsetzung der API Konzepte im Code wurde für alle Microservices fortgesetzt. 
+Die Umsetzung der API Konzepte im Code wurde für alle Microservices fortgesetzt.
 
-[Hier](Implementierung#spring-data-rest) kann die Beschreibung (aktuellste Version) der Implementierung der REST API eingesehen werden. 
+[Hier](Implementierung#spring-data-rest) kann die Beschreibung (aktuellste Version) der Implementierung der REST API eingesehen werden.
 
 ### 0. Iteration: Events
 Die folgenden Events wurden für unsere Subdomäne erörtert:
@@ -116,7 +134,7 @@ Die folgenden Events wurden für unsere Subdomäne erörtert:
 
 Die Events müssen jedoch noch mit der Subdomäne “Behebung einer Notlage” abgesprochen werden.
 
-Die Kommunikation mit der Subdomäne "DVP" erfolgt nicht über Events, sondern über eine REST-Schnittstelle. Über eine solche holt sich die Subdomäne "UV" synchron die Bilder der entsprechenden DVPs. 
+Die Kommunikation mit der Subdomäne "DVP" erfolgt nicht über Events, sondern über eine REST-Schnittstelle. Über eine solche holt sich die Subdomäne "UV" synchron die Bilder der entsprechenden DVPs.
 
 ### Überlegung: Microservices zusammenlegen
 Während der Implementierung kam der Gedanke auf, die Microservices wieder zusammenzulegen. Da unsere Code Basis sehr klein ist, stellt die Unterteilung in Microservices Overhead dar.
@@ -130,10 +148,10 @@ Nach dem Vortrag von Ansgar Brauner hat sich unser Team über UI relevante API G
 
 ## 9.11.2018
 ### Irrtümliche Annahme
-Fälschlicherweise wurde angenommen, dass die Subdomäne "Draußen-Ortung" die Positionen aller DVPs nachhält, sodass diese dort angefragt werden können. Die Subdomäne verschickt jedoch Events, sobald sich die Positionen einer DVP ändert. Das Speichern der Positionsdaten der DVPs muss also von unserer Subdomäne selbst übernommen werden. 
+Fälschlicherweise wurde angenommen, dass die Subdomäne "Draußen-Ortung" die Positionen aller DVPs nachhält, sodass diese dort angefragt werden können. Die Subdomäne verschickt jedoch Events, sobald sich die Positionen einer DVP ändert. Das Speichern der Positionsdaten der DVPs muss also von unserer Subdomäne selbst übernommen werden.
 
 Dieser Erkenntnis ergab Änderungen, die unter anderem in den folgenden Iterationen festgehalten werden.
-### 3. Iteration: Bounded Context 
+### 3. Iteration: Bounded Context
 Der Bounded Context wurde überarbeitet ([Version 4](2.1-Bounded-Context#version-4)):
   - Aggregate zur Speicherung der letzten Positionen aller DVPs hinzugefügt (DVP-Positions-Historie)
   - Service "Hilfebedürftige DVP herausfinden" aufgrund des neuen Aggregates irrelevant. Daher wurde der Service aus dem Bounded Context entfernt.
@@ -146,13 +164,13 @@ Der Bounded Context wurde überarbeitet ([Version 4](2.1-Bounded-Context#version
 
 Ein neues Projekt für die Positions-Historie der DVPs wurde hinzugefügt. Zudem wurde das Prinzip der expliziten Attribute umgesetzt.
 
-[Hier](Implementierung#implementierung-aggregates) kann die Beschreibung (aktuellste Version) der Implementierung der Aggregates eingesehen werden. 
+[Hier](Implementierung#implementierung-aggregates) kann die Beschreibung (aktuellste Version) der Implementierung der Aggregates eingesehen werden.
 
 **Spring Data REST:**
 
 Die Umsetzung der API Konzepte im Code wurde begonnen. Dafür wurde Spring Data Rest in alle Projekte eingebaut. Jeder Service erhielt einen Controller. Zudem wurden die Services in die build.gradle Datei um Bibliotheken erweitert.
 
-[Hier](Implementierung#spring-data-rest) kann die Beschreibung (aktuellste Version) der Implementierung der REST API eingesehen werden. 
+[Hier](Implementierung#spring-data-rest) kann die Beschreibung (aktuellste Version) der Implementierung der REST API eingesehen werden.
 
 ### Überlegung: Mono- vs Multirepository
 Unsere Subdomäne musste die Entscheidung treffen, wie es seine Services aufteilt. Die folgenden Möglichkeiten waren denkbar:
@@ -164,11 +182,11 @@ Unsere Subdomäne hat sich für ein Monorepository entschieden. Die Code Basis u
 Das gesamte Projekt (Subdomänen-übergreifend) besteht nicht aus einem Monorepository. Jede Subdomäne hat mindestens ein eigenes Repository.
 
 ## 02.11.2018
-### 2. Iteration: Bounded Context 
+### 2. Iteration: Bounded Context
 Der Bounded Context wurde überarbeitet ([Version 3](2.1-Bounded-Context#version-3))
 ### 1. Iteration: Implementierung
 
-Wechsel der Sprache im Code: 
+Wechsel der Sprache im Code:
 
 Um keinen Zwiespalt zwischen Ubiquitous Language und dem Code zu haben, erfolgte ein Wechsel der Sprache vom Englischen ins Deutsche.
 
@@ -191,15 +209,15 @@ Außerdem enthält das UVE eine Liste (Potentielle DVP Liste) mit den potentiell
 
 Von der Subdomäne "Draußen-Ortung" bekommt unsere Subdomäne alle DVPs mit ihren dazugehörigen GSP-Daten der letzten x-Minuten. Die Filterung dieser Liste nach den DVPs, die sich in den letzten x Minutem im Umkreis der Anlaufstelle befunden haben (Potentielle DVPs), wird durch die REST API abgebildet.
 
-[Hier](Konzept-REST-APIs) kann die aktuellste Version der REST API eingesehen werden. 
+[Hier](Konzept-REST-APIs) kann die aktuellste Version der REST API eingesehen werden.
 
 ## 26.10.2018
-### 1. Iteration: Bounded Context 
+### 1. Iteration: Bounded Context
 Der Bounded Context wurde überarbeitet ([Version 2](2.1-Bounded-Context#version-2))
 ### 0. Iteration: Implementierung
-Mit der Implementierung der Mircoservices (Anlaufstelle und UV-Event) wurde begonnen. Auf Basis des Bounded Context wurde eine erste Version des Domain-Layers erstellt. Die Microservices werden in Spring Boot implementiert. Eine Persisitierung der Domänenklassen erfolgt mit JPA Notationen. Implementiert wird in englisch. 
+Mit der Implementierung der Mircoservices (Anlaufstelle und UV-Event) wurde begonnen. Auf Basis des Bounded Context wurde eine erste Version des Domain-Layers erstellt. Die Microservices werden in Spring Boot implementiert. Eine Persisitierung der Domänenklassen erfolgt mit JPA Notationen. Implementiert wird in englisch.
 
-[Hier](Implementierung#implementierung-aggregates) kann die Beschreibung (aktuellste Version) der Implementierung der Aggregates eingesehen werden. 
+[Hier](Implementierung#implementierung-aggregates) kann die Beschreibung (aktuellste Version) der Implementierung der Aggregates eingesehen werden.
 ### 0. Iteration: Szenario    
 Das Szenario, für welches unser Team "Ungewöhnliches Verhalten" zuständig ist, haben wir in einer Schritt-für-Schritt Anleitung schriftlich festgehalten:
 - Die MAS drückt den Button auf ihrer Handy-App
@@ -211,8 +229,8 @@ Das Szenario, für welches unser Team "Ungewöhnliches Verhalten" zuständig ist
 - Die Liste der hilfsbedürftigen DVPs wird gemeinsam mit der Sprachnachricht (UV-Event) an die Subdomäne “Behebung einer Notlage” versandt.
 - Die generische Danke-Nachricht von der Subdomäne "Behebung einer Notlage" wird an die MAS gesendet.
 
-[Hier](https://github.com/Archi-Lab/fae-team-4/wiki#szenario) kann das aktuellste Szenario eingesehen werden. 
+[Hier](https://github.com/Archi-Lab/fae-team-4/wiki#szenario) kann das aktuellste Szenario eingesehen werden.
 
 ## 19.10.2018
-### 0. Iteration: Bounded Context 
+### 0. Iteration: Bounded Context
 Bounded Context wurde erstellt ([Version 1](2.1-Bounded-Context#version-1))
