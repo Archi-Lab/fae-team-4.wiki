@@ -91,13 +91,13 @@ Das DVP-Model erhält zusätzlich die folgenden zwei Attribute:
 * BildUrl
 
 **Wechsel der Datenbank: Von H2 zu Postgres**
-</br>Jeder Microservice wurde um einen Postgres Container erweitert, um von H2 (In-Memory) auf eine persistente Datenbank zu wechseln.
-</br>Das Vorgehen dabei (aktuellste Version) kann [hier](Implementierung#wechsel-der-datenbank-von-h2-zu-postgres) eingesehen werden.
+<br/>Jeder Microservice wurde um einen Postgres Container erweitert, um von H2 (In-Memory) auf eine persistente Datenbank zu wechseln.
+<br/>Das Vorgehen dabei (aktuellste Version) kann [hier](Implementierung#wechsel-der-datenbank-von-h2-zu-postgres) eingesehen werden.
 
 
 **Eventing mit Apache Kafka**
-</br>Die Umsetzung des Eventings im Code wurde begonnen. Implementiert werden die entsprechenden Comsumer und Producer mithilfe von Apache Kafka.
-</br>[Hier](Implementierung#implementierung-eventing) kann die Beschreibung (aktuellste Version) der Implementierung der Event-Schnittstelle eingesehen werden.
+<br/>Die Umsetzung des Eventings im Code wurde begonnen. Implementiert werden die entsprechenden Comsumer und Producer mithilfe von Apache Kafka.
+<br/>[Hier](Implementierung#implementierung-eventing) kann die Beschreibung (aktuellste Version) der Implementierung der Event-Schnittstelle eingesehen werden.
 
 ## 30.11.2018
 ### 3. Iteration: Implementierung
