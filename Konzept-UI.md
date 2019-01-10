@@ -35,10 +35,21 @@ Die DOM ist die API.
 * Button ID=bestätigen/absenden
 
 ### Funktionen
+
+**MAS**
 * UV melden
 * Sprachnachricht aufnehmen
 * DVPs auswählen
+* Verschicktes UVE/Sendungsbestätigung ansehen (ähnlich wie Bestellbestätigung)
+* Empfangsbestätigung ansehen
+* Versendetes UVE widerrufen???
 * Dankenachricht empfangen/ansehen
+
+**AS-Admin**
+* MAS hinzufügen
+* MAS bearbeiten
+* MAS löschen
+* MAS sperren?
 
 ### Szenario
 MAS drückt Button in einer Handy-App, weil sich eine ältere Person merkwürdig verhält. System prüft anhand der von „Draußen-Ortung“ empfangenen Location-Events und der Position der AS, ob das eine DVP sein kann. Wenn sich eine oder mehrere DVPs finden, auf die das zutrifft, dann werden diese Bilder auf der Handy-App darstellt.
