@@ -5,7 +5,7 @@ Es gibt mehrere Möglichkeiten das UI zu gestalten. Dabei muss die Entscheidung 
 
 ### UI Varianten
 
-**1. Frontend Monolith**
+**Frontend Monolith**
 Es gibt nur ein UI für alle Mircoservices. Decomposed UI: Jeder Microservice nutzt einen Teil des Frontends.
 
 **Micro Frontends**
