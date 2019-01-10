@@ -13,7 +13,7 @@ Zur einfacheren Entwicklung bleibt H2 im Projekt enthalten (in application.prope
 Die bestehenden Microservices wurden um Eventing erweitert. Dafür kommt Apache Kafka zum Einsatz. Grundlage dazu waren die konzeptuell entwickelten Event Definitionen, die zuvor mit den dazugehörigen Subdomänen abgesprochen wurden. 
 
 ### Apache Kafka
---> TBD 
+Kafka stellt den Message Broker zwischen den einzelnen Microservices dar. Alle Services veröffentlichen dort ihre Daten (Producer) und abonnieren die für sie relevanten Topics, um neue Daten von anderen Services zu erhalten.  Jeder Service sammelt alle Daten, die er für die Bearbeitung von Anfragen benötigt, um diese nicht erst bei den anderen Microservices anfragen zu müssen. Für uns ist z.B. wichtig, welche DVPs es gibt und welche TrackerID diesen zugeordnet sind. Sollte eine neue DVP angelegt werden, wird unser Microservice darüber informiert und wir können unsere DVP-Liste um den neuen Eintrag erweitern.
 
 ### Implementierung Event-Consumer und -Producer 
 Im Folgenden werden die implementierten Event-Consumer und -Producer näher erläutert:
