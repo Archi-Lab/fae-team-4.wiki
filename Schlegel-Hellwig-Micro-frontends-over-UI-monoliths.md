@@ -9,7 +9,7 @@ Wolf Schlegel & Niko Hellwig (ThoughtWorks)
 * Headless
   * Alle Microservices werden unter einer (oder mehrerer bei _Little frontends_) UIs vereint (4 Teams)
     * _Big UI monolith_: **alle** Microservices teilen sich eine UI  
-    ![Big UI monolith](images/ui_big_ui_monolith.svg?)
+    ![Big UI monolith](images/ui_big_ui_monolith.svg)
     * _Little frontends_: **mehrere** Microservices teilen sich eine UI (aber nicht alle)  
     ![Little frontends](images/ui_little_frontends.svg)
   * Abhängigkeiten zwischen Teams
