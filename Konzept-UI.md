@@ -57,3 +57,11 @@ Die MAS bestätigt durch Auswählen eines oder mehrerer Bilder, dass es sich um
 Nach Behebung der Notlage wird auf dem Handy eine generische Dankenachricht an die MAS angezeigt.
 
 ### Umsetzung
+
+![Standard Screen](images/StandardScreen.png)
+
+![DVPs auswählen und Sprachnachricht aufnehmen](images/selectDVPs.png)
+
+![UVE wurde versendet](images/MessageSend.png)
+
+![Dankenachrichten ansehen](images/Dankenachricht.png)
