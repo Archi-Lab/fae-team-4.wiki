@@ -1,5 +1,3 @@
-# Vom Big Ball of Mud zu DDD - Christian Nockemann
-
 ## Big Ball of Mud (BBM)
 **= Riesiger Software Monolith, Legacy System mit vielen Abhängigkeiten**
 
@@ -11,7 +9,7 @@
 
 ## Das wollen wir ändern
 
-* Robustheit + Änderbarkeit --> Software wird **immer** geändert, ist nie "fertig"!
+* Robustheit + Änderbarkeit &rarr; Software wird **immer** geändert, ist nie "fertig"!
   &rarr; Wettbewerbsvorteil!
   * Open-Closed-Prinzip: geschlossen gegenüber Modifikationen, aber offen gegenüber Erweiterungen
 * Unabhängige cross-functional Teams
@@ -20,7 +18,7 @@
 
 **&rarr; Agilität!**
 
-## Wie?
+## Wie? - Zwischenziel #1
 
 #### 1. Dependency Disziplin: Ist-Zustand übernehmen
 Ist-Zustand = gewachsende Architektur
@@ -95,3 +93,21 @@ Beispiel Ist-Zustand: A, B, C, D greifen gegenseitig aufeinander zu
 ![Strangler Pattern](images/strangler.png)
 
 # Strukturierter Monolith oder Microservices?
+
+_1. Herr Nockemann hat ein Zielbild eines „gut strukturierten Monolithen“ beschrieben.
+Wenn wir Ihnen den MS-Architekturstil nicht vorgegeben hätten, was wäre dann Ihre Wahl für Ihre Subdomäne gewesen?
+Gut strukturierter Monolith oder Zusammenspiel mehrerer Microservices?
+* Begründen Sie Ihre Wahl, indem Sie die Kriterien, die insbesondere in der Schlussdiskussion genannt wurden, auf Ihre Subdomäne anwenden_
+
+### Für Microservices:
+*	mehrere Teams &rarr; unabhängig voneinander arbeiten und deployen
+*	Wahrscheinlichkeit, dass der Monolith so gut strukturiert bleibt, ist relativ gering.
+*	Skalierbarkeit: System muss mit Lastspitzen gut umgehen können &rarr; beim Monolithen 1. schwieriger 2. teuer  
+*	Microservices müssen nicht alle denselben Technologiestack nutzen, Entwickler müssen nicht alle dasselbe Knowhow besitzen
+
+### Für Monolithen:
+* Transaktionen: fehlende Transaktionalität von Microserices ist ein Risiko bei Mircoservices
+
+_2. Ist dies eine Frage strategischer oder taktischer Architektur? D.h. ist eine übergreifende
+Entscheidung für die gesamte Applikationsdomäne (strategisch) nötig, oder kann jede
+Subdomäne ihre Entscheidung unabhängig für sich selbst treffen (taktisch)?_
