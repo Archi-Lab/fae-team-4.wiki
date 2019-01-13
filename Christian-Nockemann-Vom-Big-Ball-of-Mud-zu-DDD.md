@@ -38,23 +38,23 @@ Zwischenziel: Viele Komponenten, die einen Shared Kernel haben
 
 ## Änderungsfähiger Zustand erreicht - Was jetzt?
 
-1) API implementieren: Was darf auf was zugreifen?
+#### 1. API implementieren: Was darf auf was zugreifen?
 **Onion Pattern**
   * frei von jeglicher Framework Logik
   * überall ausführbar, lauffähig in alt und neu
   * plain old Java
   &rarr; Onion: Es wird drum herum gebaut
 
-2) Strangler-Pattern
+#### 2. Strangler-Pattern
   Übergang ohne "Big Bang"<br/>
   Mit jedem Release ein kleiner Schritt
 
-3) Domänen definieren
+#### 3. Domänen definieren
   * Was sind die Domänen?
   * Neuer Technologie-Stack
   * Jeder Teil darf sich nur mit einem ganz speziellen Concern beschäftigen
 
-4) Ist-Zustand dokumentieren
+#### 4. Ist-Zustand dokumentieren
   * arc<sup>42</sup>
   * Enterprise Integration Patterns Notation
     * gröber als kleinteilige UML
