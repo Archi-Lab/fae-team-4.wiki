@@ -22,16 +22,16 @@
 
 ## Wie?
 
-1) Dependency Disziplin: Ist-Zustand übernehmen
+#### 1. Dependency Disziplin: Ist-Zustand übernehmen
 Ist-Zustand = gewachsende Architektur
 &rarr; Es wird schnell unglaublich unübersichtlich
 **&rarr;** Dependency Disziplin, um zu verhindern, dass man wieder beim BBM landet
 
-2) Zwischenziel definieren
+#### 2. Zwischenziel definieren
 Von jetzt auf nachher geht nicht!
 Zwischenziel: Viele Komponenten, die einen Shared Kernel haben
 
-3) Sicherung des Betriebs
+#### 3. Sicherung des Betriebs
 * Integration Tests: End-to-End-Tests
 * Atomare Schritte: wieder rückgängig machbar
 * Änderungen müssen in alter und in neuer Welt laufen
@@ -46,8 +46,8 @@ Zwischenziel: Viele Komponenten, die einen Shared Kernel haben
   &rarr; Onion: Es wird drum herum gebaut
 
 #### 2. Strangler-Pattern
-  Übergang ohne "Big Bang"<br/>
-  Mit jedem Release ein kleiner Schritt
+  * Übergang ohne "Big Bang"<br/>
+  * Mit jedem Release ein kleiner Schritt
 
 #### 3. Domänen definieren
   * Was sind die Domänen?
