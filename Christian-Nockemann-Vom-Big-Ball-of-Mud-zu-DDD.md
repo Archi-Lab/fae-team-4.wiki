@@ -98,14 +98,31 @@ _1. Herr Nockemann hat ein Zielbild eines „gut strukturierten Monolithen“ be
 _Wenn wir Ihnen den MS-Architekturstil nicht vorgegeben hätten, was wäre dann Ihre Wahl für Ihre Subdomäne gewesen? Gut strukturierter Monolith oder Zusammenspiel mehrerer Microservices? Begründen Sie Ihre Wahl, indem Sie die Kriterien, die insbesondere in der Schlussdiskussion genannt wurden, auf Ihre Subdomäne anwenden_
 
 ### Für Microservices:
-*	mehrere Teams &rarr; unabhängig voneinander arbeiten und deployen
+*	Unabhängige Teams: Viele kleine Teams können unabhängig voneinander arbeiten und deployen. (MS können technische Basis bilden, um agil zu arbeiten.)
 *	Wahrscheinlichkeit, dass der Monolith so gut strukturiert bleibt, ist relativ gering.
+* Änderbar- und Erweiterbarkeit: Microservices sind einfacher und schneller änderbar und können leicht erweitert werden. Beim Monolithen kann jede Änderung ein Risiko bedeuten (fragil vs. stabil). <br/>
+&rarr; Wettbewerbsvorteil!
+* Schnelle Builds: Durch die "Spaltung" ist jeder MS (in unserem Fall) klein gehalten und kann schneller kompiliert werden.
 *	Skalierbarkeit: System muss mit Lastspitzen gut umgehen können &rarr; beim Monolithen 1. schwieriger 2. teuer  
-*	Microservices müssen nicht alle denselben Technologiestack nutzen, Entwickler müssen nicht alle dasselbe Knowhow besitzen
+*	Microservices müssen nicht alle denselben Technologiestack nutzen &rarr; Entwickler müssen nicht alle dasselbe Knowhow besitzen
 
-### Für Monolithen:
-* Transaktionen: fehlende Transaktionalität von Microserices ist ein Risiko bei Mircoservices
+### gegen Microservices:
+* Transaktionen: fehlende Transaktionalität von Microservices ist ein Risiko
+* Kommunikationsherausforderung: Durch Aufteilung des Teams ist eine "Abkapslung" möglich &rarr; Erhöhter Kommunikationsaufwand! Teams müssen sich gegenseitig austauschen. (Problem bei Monolith ebenfalls vorhanden, jedoch ist hier eine ständige Absprache notwenig, wegen der (zirkulären) Abhängigkeiten.)
+
+GdFd (Gesetz des Falles, dass) wir nicht die Aufgabe bekommen hätten Microservices zu bauen, hätten wir vermutlich einen Monolithen gebaut. Dies jedoch nicht, weil wir überzeugt davon sind, dass dies die bessere Lösung ist, sondern vielmehr, weil wir es so kennen, es also "gewohnt sind".
+GdFd wir uns bereits mit Microservices ausgekannt hätten, hätten wir Microservices implementiert, da wir den Ablauf und die Vorteile erkannt und gekannt hätten.
 
 _2. Ist dies eine Frage strategischer oder taktischer Architektur? D.h. ist eine übergreifende
 Entscheidung für die gesamte Applikationsdomäne (strategisch) nötig, oder kann jede
 Subdomäne ihre Entscheidung unabhängig für sich selbst treffen (taktisch)?_
+
+Strategie = langfristige und grundsätzliche Ausrichtung: Das große Ganze, der Big Plan
+
+Taktik = Mittel, um strategische Ziele zu erreichen: mittelfristig, weniger detailliert
+
+Generell kann das jede Subdomäne für sich selbst entscheiden. Allerdings kann es bei Überschneidungspunkten komplizierter werden Daten, Schnittstellen und dergleichen entsprechend zur Verfügung zu stellen, wenn ein oder mehrere Teams auf Basis eines Monolithen arbeiten. Auf dem Stand, auf dem sich das Projekt im Moment befindet, sollte das allerdings kein größeres Problem darstellen und jede Subdomäne könnte für sich selbst entscheiden (taktisch). Auf lange Sicht (strategisch) ist dies jedoch schwierig, da durch das Hinzukommen neuer Anforderungen und Funktionen immer mehr Abhängigkeiten entstehen könnten und der Monolith (einer Subdomäne) dadurch Gefahr läuft unübersichtlicher zu werden. Die Erweiterbarkeit und Änderbarkeit wäre dadurch gefährdet.
+Auf lange Sicht und für das gesamte Projekt bieten Microservices eindeutig mehr Vorteile (siehe oben) als ein "gut strukturierter" Software-Monolith. Generell gilt, je komplexer die Anforderungen und je mehr hinzu kommen, desto schwieriger wird es die "gute Strukturiertheit" des Monolithen zu erhalten. Ergo: desto eher lohnen sich Microservices.
+
+Da das DDD Konzept und Microservices für die meisten neu war bzw sie vorher noch nie damit gearbeitet haben, mag es in manchen Situationen "einfacher" erschienen sein einen Monolithen zu bauen. Taktisch gesehen wäre ein Monolith (pro Subdomäne) also durchaus denkbar gewesen. Strategisch (vor allem für diejenigen, die weiter mit dem Projekt arbeiten müssen) ist die Aufteilung in Microservices aus unserer Sicht absolut sinnvoll. Vor allem auf lange Sicht vereinfacht es den gesamten Entwicklungsprozess. <br/>
+Wenn allerdings alle Subdomänen an einem einzigen Monolithen gearbeitet hätten, wäre das zumindest im Kontext der Hochschule und auf der Basis eines Studenten-Teams nicht möglich gewesen, da der Kommunikationsaufwand zu hoch gewesen wäre. Hätte jedoch eine Firma mit einem Team, welches sich an einem Ort befindet, den Auftrag gehabt, wäre ein Monolith zwar in Frage gekommen (wird schließlich in der Praxis noch oft so umgesetzt), jedoch würden auch hier die Vorteile von Microservices gegenüber denen bei einem Monolithen überliegen. Auf lange Sicht (strategisch) sind Microservices die bessere Lösung.
