@@ -40,7 +40,7 @@ Wie die Umgebungen immer schneller verfügbar wurden
 5)	Container: Virtualisierungstechnik, die sich wie eine Anwendung verhält
 &rarr; schnelle Start- und Stoppbarkeit + wie VM, weil Abgeschlossenheit
 6)	Orchestrated Clusters: System aus mehreren Containern
-### Examples
+### Beispiel
 (Empfindliche) Daten nicht in der Cloud, sondern redundant lokal gespeichert (Zugriffskontrollen)
 ## Containers & Docker
 ### What is it?

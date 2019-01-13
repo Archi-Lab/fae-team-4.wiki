@@ -94,10 +94,8 @@ Beispiel Ist-Zustand: A, B, C, D greifen gegenseitig aufeinander zu
 
 # Strukturierter Monolith oder Microservices?
 
-_1. Herr Nockemann hat ein Zielbild eines „gut strukturierten Monolithen“ beschrieben.
-Wenn wir Ihnen den MS-Architekturstil nicht vorgegeben hätten, was wäre dann Ihre Wahl für Ihre Subdomäne gewesen?
-Gut strukturierter Monolith oder Zusammenspiel mehrerer Microservices?
-* Begründen Sie Ihre Wahl, indem Sie die Kriterien, die insbesondere in der Schlussdiskussion genannt wurden, auf Ihre Subdomäne anwenden_
+_1. Herr Nockemann hat ein Zielbild eines „gut strukturierten Monolithen“ beschrieben_
+_Wenn wir Ihnen den MS-Architekturstil nicht vorgegeben hätten, was wäre dann Ihre Wahl für Ihre Subdomäne gewesen? Gut strukturierter Monolith oder Zusammenspiel mehrerer Microservices? Begründen Sie Ihre Wahl, indem Sie die Kriterien, die insbesondere in der Schlussdiskussion genannt wurden, auf Ihre Subdomäne anwenden_
 
 ### Für Microservices:
 *	mehrere Teams &rarr; unabhängig voneinander arbeiten und deployen
