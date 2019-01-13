@@ -1,6 +1,7 @@
-# Vom Big Ball of Mud zu DDD
+# Vom Big Ball of Mud zu DDD - Christian Nockemann
 
-### Big Ball of Mud (BBM) = Riesiger Software Monolith, Legacy System mit vielen Abhängigkeiten
+## Big Ball of Mud (BBM)
+**= Riesiger Software Monolith, Legacy System mit vielen Abhängigkeiten**
 
 * Zirkuläre Abhängigkeiten werden umgangen anstatt hinterfragt
 * Langsame Builds + schlechte Skalierbarkeit
@@ -8,7 +9,7 @@
   &rarr; Zeit und Geld geht verloren!
 * Fragil (durch Abhängigkeits"salat") &rarr; Jede Änderung ist kritisch
 
-### Das wollen wir ändern
+## Das wollen wir ändern
 
 * Robustheit + Änderbarkeit --> Software wird **immer** geändert, ist nie "fertig"!
   &rarr; Wettbewerbsvorteil!
@@ -19,7 +20,7 @@
 
 **&rarr; Agilität!**
 
-### Wie?
+## Wie?
 
 1) Dependency Disziplin: Ist-Zustand übernehmen
 Ist-Zustand = gewachsende Architektur
@@ -35,38 +36,38 @@ Zwischenziel: Viele Komponenten, die einen Shared Kernel haben
 * Atomare Schritte: wieder rückgängig machbar
 * Änderungen müssen in alter und in neuer Welt laufen
 
-### Änderungsfähiger Zustand erreicht - Was jetzt?
+## Änderungsfähiger Zustand erreicht - Was jetzt?
 
 1) API implementieren: Was darf auf was zugreifen?
 **Onion Pattern**
-* frei von jeglicher Framework Logik
-* überall ausführbar, lauffähig in alt und neu
-* plain old Java
-&rarr; Onion: Es wird drum herum gebaut
+  * frei von jeglicher Framework Logik
+  * überall ausführbar, lauffähig in alt und neu
+  * plain old Java
+  &rarr; Onion: Es wird drum herum gebaut
 
 2) Strangler-Pattern
-Übergang ohne "Big Bang"<br/>
-Mit jedem Release ein kleiner Schritt
+  Übergang ohne "Big Bang"<br/>
+  Mit jedem Release ein kleiner Schritt
 
 3) Domänen definieren
-* Was sind die Domänen?
-* Neuer Technologie-Stack
-* Jeder Teil darf sich nur mit einem ganz speziellen Concern beschäftigen
+  * Was sind die Domänen?
+  * Neuer Technologie-Stack
+  * Jeder Teil darf sich nur mit einem ganz speziellen Concern beschäftigen
 
 4) Ist-Zustand dokumentieren
-* arc<sup>42</sup>
-* Enterprise Integration Patterns Notation
-  * gröber als kleinteilige UML
-  * kann Außengrenzen und innere Grenzen eines Systems darstellen
-* UML (aber nur für Teilbereiche)
+  * arc<sup>42</sup>
+  * Enterprise Integration Patterns Notation
+    * gröber als kleinteilige UML
+    * kann Außengrenzen und innere Grenzen eines Systems darstellen
+  * UML (aber nur für Teilbereiche)
 
 #### &rarr; Zwischenziel erreicht: Abhängigkeiten sind gekapselt
 Es gibt einzelne Maven Artefakte, die aber immer noch gemeinsam deployed werden &rarr; immer noch Monolith!
 
-### Onion-Pattern
+## Onion-Pattern
 1) Domain Model: Keine Frameworks! &rarr; Vendor Lock-In
 2) Domain Services: Bestenfalls auch frei von technischen Details &rarr; Fachliche Business Logik in Value Objects (zustandslos!)
 3) Application Services: Keine Business Logik, sonder Verschaltung, um Use Cases abzubilden (auch frei von techn. Details)
 4) Letzte Schicht: UI, ... greifen alle von außen drauf zu
 
-### Inversion of Control 
+## Inversion of Control
