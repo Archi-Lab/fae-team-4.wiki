@@ -61,7 +61,7 @@ Zwischenziel: Viele Komponenten, die einen Shared Kernel haben
     * kann Außengrenzen und innere Grenzen eines Systems darstellen
   * UML (aber nur für Teilbereiche)
 
-#### &rarr; Zwischenziel erreicht: Abhängigkeiten sind gekapselt
+#### &rarr; Zwischenziel #1 erreicht: Abhängigkeiten sind gekapselt
 Es gibt einzelne Maven Artefakte, die aber immer noch gemeinsam deployed werden &rarr; immer noch Monolith!
 
 ## Onion-Pattern
@@ -70,4 +70,28 @@ Es gibt einzelne Maven Artefakte, die aber immer noch gemeinsam deployed werden 
 3) Application Services: Keine Business Logik, sonder Verschaltung, um Use Cases abzubilden (auch frei von techn. Details)
 4) Letzte Schicht: UI, ... greifen alle von außen drauf zu
 
-## Inversion of Control
+## Inversion of Control (IoC)
+
+* kein 'autowired' in Beans, sondern per constructor-injection (post-construct)
+* nicht im Kern, sondern alles auf der oberen Ebene, in Infrastruktur
+
+## API & Impl
+
+Zirkuläre Abhängigkeiten entstehen aus Unwissenheit und Ignoranz
+&rarr; DRY (Don't repeat yourself) vs "WET" (Write everything twice) Aber nur innerhalb der Domäne!
+
+## Zwischenziel #2
+Big Picture - die strategische Sicht
+
+Was ist unser neuer Technologie-Stack? (Betrieb weiterhin nicht beeinträgtigt!)
+* Domänenexperten befragen
+* Builds unabhängig voneinander machen <br/>
+&rarr; Bounded Context wird nicht ganz erreicht, lediglich Annäherung
+
+## Strangler Pattern (nach Fowler)
+Beispiel Ist-Zustand: A, B, C, D greifen gegenseitig aufeinander zu
+* Schritt 1: Bringe Monolithen in neue Umgebung (lauffähig): Repo = Bean &rarr; C* = Bean
+* Schritt 2: "Extrahiere" Microservices aus Monolithen
+![Strangler Pattern](images/strangler.png)
+
+# Strukturierter Monolith oder Microservices?
