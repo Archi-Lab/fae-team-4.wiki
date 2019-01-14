@@ -35,7 +35,38 @@ Der Event-Consumer hört auf das Event -hier Name Event eintragen- der Subdomän
 #### Projekt UVEreignis
 *1. Event-Producer: Ungewöhnliches Verhalten wurde festgestellt*
 
-Nachdem ungewöhnliches Verhalten festgestellt und die Menge an hilfebedürftigen DVPs ermittelt wurde, werden die individuellen DvpUves (Ungewöhnliches Verhalten bezogen auf eine DVP) in Events umgewandelt. Sowohl für die ID, als auch für den Key des Events wird dabei eine zufällige UUID erzeugt. Dies reicht aus, da ein DvpUve nur einmal erstellt wird und danach nicht mehr geupdated werden soll. Somit müssen also auch keine Events verschickt werden, nachdem CRUD Operationen auf einem DvpUve ausgeführt wurden. Schlussendlich werden diese DvpUveEvents unter dem Topic "dvpuve" über die Kafka Queue verteilt.
+Nachdem ungewöhnliches Verhalten festgestellt und die Menge an hilfebedürftigen DVPs ermittelt wurde, werden die individuellen DvpUves (Ungewöhnliches Verhalten bezogen auf eine DVP) in Events umgewandelt. Sowohl für die ID, als auch für den Key des Events wird dabei eine zufällige UUID erzeugt. Dies reicht aus, da ein DvpUve nur einmal erstellt wird und danach nicht mehr geupdated werden soll. Somit müssen also auch keine Events verschickt werden, nachdem CRUD Operationen auf einem DvpUve ausgeführt wurden. Schlussendlich werden diese DvpUveEvents unter dem Topic "dvpuve" über die Kafka Queue verteilt. Ein verschicktes Event weist folgende Struktur auf:
+
+```json
+{
+   "payload":{
+      "dvPerson":{
+         "dvpId":5,
+         "bild":{
+            "bild":"DVP1ImageURL.png"
+         },
+         "position":{
+            "latitude":{
+               "latitude":10.0
+            },
+            "longitude":{
+               "longitude":20.0
+            }
+         }
+      },
+      "sprachnachricht":{
+         "sprachnachricht":"AAAAAAA="
+      },
+      "status":"ABGESCHICKT",
+      "dvpUveId":"86a3a675-e4da-42de-8b6f-7dbe21feeaeb"
+   },
+   "id":"f8375b48-6d14-4286-a4e7-bc82d5993da2",
+   "time":"2019-01-14T14:11:48.716Z",
+   "type":"dvpuve",
+   "version":0,
+   "key":"86a3a675-e4da-42de-8b6f-7dbe21feeaeb"
+}
+```
 
 *2. Event-Consumer: Notlage behoben*
 
