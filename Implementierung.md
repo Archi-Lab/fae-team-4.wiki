@@ -1,21 +1,21 @@
 ## Wechsel der Datenbank: von H2 zu postgres
 Jeder Microservice wurde um einen Postgres Container erweitert, um von H2 (In-Memory) auf eine persistente Datenbank zu wechseln. Dafür hat jeder Service ein eigenes Docker-Compose File erhalten, um den Service und die Datenbank zu starten.
 
-### DNS:	
+### DNS:
 Dadurch, dass beide Container über ein docker-compose gestartet werden, erstellt Docker automatisch ein Netzwerk und ermöglicht die Kommunikation der Container untereinander. Da die IP Adressen der einzelnen Container zufällig vergeben werden, bietet Docker einen DNS Service. Der in docker-compose vergebene Name (z.B. 'db') kann im Verbindungsstring (postgresql://db:5432) aufgelöst werden. 	
- 
-### Ports:	
-Wichtig ist hierbei auch die Unterscheidung der einzelnen Ports. In docker-compose wird z.B. das Mapping 9080:5432 vorgenommen. Damit kann über den Port 9080 von extern auf die Datanbank (5432) zugegriffen werden. Wenn die Container aber über ein docker-compose gestartet werden, befinden sie sich im selben Netzwerk und kommunizieren direkt über den Port 5432.	
- 
+
+### Ports:
+Wichtig ist hierbei auch die Unterscheidung der einzelnen Ports. In docker-compose wird z.B. das Mapping 9080:5432 vorgenommen. Damit kann über den Port 9080 von extern auf die Datanbank (5432) zugegriffen werden. Wenn die Container aber über ein docker-compose gestartet werden, befinden sie sich im selben Netzwerk und kommunizieren direkt über den Port 5432.
+
 Zur einfacheren Entwicklung bleibt H2 im Projekt enthalten (in application.properties wird die zu verwendende Datenbank festgelegt).
 
 ## Implementierung Eventing
-Die bestehenden Microservices wurden um Eventing erweitert. Dafür kommt Apache Kafka zum Einsatz. Grundlage dazu waren die konzeptuell entwickelten Event Definitionen, die zuvor mit den dazugehörigen Subdomänen abgesprochen wurden. 
+Die bestehenden Microservices wurden um Eventing erweitert. Dafür kommt Apache Kafka zum Einsatz. Grundlage dazu waren die konzeptuell entwickelten Event Definitionen, die zuvor mit den dazugehörigen Subdomänen abgesprochen wurden.
 
 ### Apache Kafka
 Kafka stellt den Message Broker zwischen den einzelnen Microservices dar. Alle Services veröffentlichen dort ihre Daten (Producer) und abonnieren die für sie relevanten Topics, um neue Daten von anderen Services zu erhalten.  Jeder Service sammelt alle Daten, die er für die Bearbeitung von Anfragen benötigt (Consumer), um diese nicht erst bei den anderen Microservices anfragen zu müssen. Für uns ist z.B. wichtig, welche DVPs es gibt und welche TrackerID diesen zugeordnet sind. Sollte eine neue DVP angelegt werden, wird unser Microservice darüber informiert und wir können unsere DVP-Liste um den neuen Eintrag erweitern.
 
-### Implementierung Event-Consumer und -Producer 
+### Implementierung Event-Consumer und -Producer
 Im Folgenden werden die implementierten Event-Consumer und -Producer näher erläutert:
 
 #### Projekt DVP
@@ -127,26 +127,26 @@ docker run -p 8080:80 dvp
 ### Docker Compose
 Um alle Services gleichzeitig zu starten, kann Docker-Compose verwendet werden. Dazu ist es erforderlich, dass alle Services als .jar kompiliert sind. Anschließend kann der Befehl `docker-compose up` im Startverzeichnis (hier liegt die Datei docker-compose.yml) ausgeführt werden.
 
-Die Datei 'docker-compose.yaml': 
+Die Datei 'docker-compose.yaml':
 
 ```yaml
 version: '3.4'
 
 services:
   ungewoehnlichesverhalten.dvp:
-    ports: 
+    ports:
       - "8001:80"
     build:
       context: ./DVP
       dockerfile: Dockerfile
   ungewoehnlichesverhalten.as:
-    ports: 
+    ports:
       - "8002:80"
     build:
       context: ./AnlaufstellenService
       dockerfile: Dockerfile
   ungewoehnlichesverhalten.uvereignis:
-    ports: 
+    ports:
       - "8003:80"
     build:
       context: ./uvereignisservice
@@ -159,12 +159,12 @@ Die Datei beinhaltet alle drei Services.Im Folgenden werden die verwendeten Befe
 **dockerfile** = Das Dockerfile liegt immer im Startverzeichnis (context) des Services, deshalb wird nur der Name selbst angegeben.
 
 ## Spring Data Rest
-Die bestehenden Microservices wurden um Spring Data Rest erweitert, weshalb den Services die entsprechenden Controller hinzugefügt wurden. Grundlage dazu waren die konzeptuell entwickelten Rest API Definitionen. 
+Die bestehenden Microservices wurden um Spring Data Rest erweitert, weshalb den Services die entsprechenden Controller hinzugefügt wurden. Grundlage dazu waren die konzeptuell entwickelten Rest API Definitionen.
 
 Im folgenden wird zunächst das REST Maturity Model und der HAL Browser erläutert, danach wird die Umsetzung von Spring Data Rest in den verschiedenen Projekten erklärt.
 
 ### REST Maturity Model
-Leonard Richardson analysierte hundert verschiedene Webservice-Designs und unterteilte sie in vier Kategorien. Die Kategorien entschieden, wie sehr die Webservice-Designs REST-konform sind. Dieses Modell der Aufteilung von REST-Diensten zur Identifizierung ihres Reifegrads wird **Richardson Maturity Model** genannt. 
+Leonard Richardson analysierte hundert verschiedene Webservice-Designs und unterteilte sie in vier Kategorien. Die Kategorien entschieden, wie sehr die Webservice-Designs REST-konform sind. Dieses Modell der Aufteilung von REST-Diensten zur Identifizierung ihres Reifegrads wird **Richardson Maturity Model** genannt.
 
 Implementiert wird die Subdomäne "Ungewöhnliches Verhalten" nun nach REST Maturity Model Level 3. Um zu verstehen, welche Levels für uns relevant sind und warum, sind hier die Eigenschaften der Level 2 und 3 dargestellt.
 
@@ -175,9 +175,9 @@ Die Dienste der Stufe 2 enthalten zahlreiche URI-adressierbare Ressourcen und nu
 Die dritte Stufe nutzt alle drei, d.h. URIs und HTTP und HATEOAS. Dies ist die ausgereifteste Stufe des Richardson-Modells, die eine leichte Auffindbarkeit fördert und es den Antworten mit HATEOAS leicht macht, selbsterklärend zu sein. Der Dienst führt die Verbraucher durch eine Reihe von Ressourcen und verursacht dadurch Übergänge des Anwendungszustands.
 
 ### HAL Browser
-Zusätzlich wurde der HAL Browser eingebunden. HAL steht für (JSON) Hypertext Application Language. Es ist ein einfaches Format, das einen konsistenten und einfachen Weg zur Hyperlink-Funktion zwischen den Ressourcen in unserer API bietet. Die Einbindung von HAL in die REST-API macht es für den Benutzer viel besser zugänglich und ist im Wesentlichen selbstdokumentierend. 
+Zusätzlich wurde der HAL Browser eingebunden. HAL steht für (JSON) Hypertext Application Language. Es ist ein einfaches Format, das einen konsistenten und einfachen Weg zur Hyperlink-Funktion zwischen den Ressourcen in unserer API bietet. Die Einbindung von HAL in die REST-API macht es für den Benutzer viel besser zugänglich und ist im Wesentlichen selbstdokumentierend.
 Das HAL-Modell beruht auf zwei einfachen Konzepten:
-1. Ressourcen, die 
+1. Ressourcen, die
 * Links zu relevanten URIs
 * eingebettete Ressourcen
 * und Zustände
@@ -189,13 +189,13 @@ enthalten.
 * und ein paar weitere optionale Eigenschaften, die bei depreciation, content negotiation usw. helfen,
 enthalten.
 
-Der HAL-Browser bietet eine In-Browser-GUI, um die REST-API zu durchlaufen. Eingebunden wird der HAL Browsers in den gradle Dependencies über: `implementation('org.springframework.data:spring-data-rest-hal-browser')`. Sobald die Dependency eingefügt wurde, konfiguriert Spring den Browser automatisch und stellt ihn über den Standard-Endpoint zur Verfügung. 
+Der HAL-Browser bietet eine In-Browser-GUI, um die REST-API zu durchlaufen. Eingebunden wird der HAL Browsers in den gradle Dependencies über: `implementation('org.springframework.data:spring-data-rest-hal-browser')`. Sobald die Dependency eingefügt wurde, konfiguriert Spring den Browser automatisch und stellt ihn über den Standard-Endpoint zur Verfügung.
 
 Der HAL-Browser gliedert sich in zwei Teile - den Explorer und den Inspektor. Über ihn können neue Teile der API in Bezug auf den aktuellen Endpunkt erkunden werden. Er enthält eine Suchleiste sowie Textfelder, um benutzerdefinierte Auftragsköpfe und Eigenschaften des aktuellen Endpunkts anzuzeigen. </br> Der Inspektor auf der rechten Seite des Browsers enthält die Response Header und Response Body. Diese HAL-Daten stellen die Links und eingebetteten Ressourcen dar. Somit können einfache Anfragen über den HAL-Explorer an die REST-API gesendet werden. Man bekommt den Payload direkt als JSON-Objekt im Inspektor angezeigt und kann daraufhin die Werte überprüfen.
 
 ### Implementierung Spring Data Rest
 
-Springt Data REST generiert automatisch alle HTTP-Methoden zur Umsetzung der CRUD Funktionalität auf Basis der vom Repository genutzten `models`.Wird also keine zusätzliche Logik wie zum Beispiel Zustandsübergänge via REST-API benötigt, können die automatisch generierten Methoden verwendet werden.Dabei ist es auch möglich direkt Beziehungen zwischen verschiedenen Repositories anzugeben. Dazu müssen die `model` Klassen wie im unteren Beispiel miteinander verknüpft werden, z.B. via "one to many"-Beziehung.
+Springt Data REST generiert automatisch alle HTTP-Methoden zur Umsetzung der CRUD Funktionalität auf Basis der vom Repository genutzten `models`. Wird also keine zusätzliche Logik wie zum Beispiel Zustandsübergänge via REST-API benötigt, können die automatisch generierten Methoden verwendet werden. Dabei ist es auch möglich direkt Beziehungen zwischen verschiedenen Repositories anzugeben. Dazu müssen die `model` Klassen wie im unteren Beispiel miteinander verknüpft werden, z.B. via "one to many"-Beziehung.
 
 ```java
 @Entity
@@ -224,7 +224,7 @@ Durch die Verknüpfung der Models können für jede Anlaufstelle unter `/anlaufs
 Der Service DVP bietet die Möglichkeit über die HTTP-Methode GET mit Filtern (Latitude, Longitude, Radius) alle DVPs zu erhalten, die sich im angegebenen Umkreis um die übergeben Position (GPS-Koordinaten) befinden.
 
 ##### Implementierung Filterung  
-Für die Filterung werden die gespeicherten Koordinaten einer einzelnen DVP mit den übergebene Koordinaten verglichen. Hierfür wird die [Haversine-Formel](https://en.wikipedia.org/wiki/Haversine_formula) angewandt, mit welcher es möglich ist, den Abstand zwischen zwei Punkten einer Kugel im Hinblick auf ihre Längen- und Breitengrade zu bestimmen. Die Formel wird direkt in der Datenbankabfrage verwendet. Mittels Joins werden alle notwendigen Tabellen verknüpft, um über die gespeicherten Koordinaten der letzten X Minuten die DVP zu ermitteln. 
+Für die Filterung werden die gespeicherten Koordinaten einer einzelnen DVP mit den übergebene Koordinaten verglichen. Hierfür wird die [Haversine-Formel](https://en.wikipedia.org/wiki/Haversine_formula) angewandt, mit welcher es möglich ist, den Abstand zwischen zwei Punkten einer Kugel im Hinblick auf ihre Längen- und Breitengrade zu bestimmen. Die Formel wird direkt in der Datenbankabfrage verwendet. Mittels Joins werden alle notwendigen Tabellen verknüpft, um über die gespeicherten Koordinaten der letzten X Minuten die DVP zu ermitteln.
 
 #### Projekt Anlaufstellenservice
 
@@ -234,49 +234,49 @@ Da abseits der CRUD-Operationen keine weiteren REST-Methoden benötigt werden, r
 #### Projekt UVEreignis
 Die spezifizierten Methoden können durch die von Spring Data Rest autogenerierten Methoden abgedeckt werden.
 
-##### Implementierung UVEreignis
+##### Implementierung UVEreignis und DvpUve
 
-UVEreignis mit Sprachnachricht und Dankenachricht verknüpft.	
+Um die Ereignisse pro DVP eindeutig zuordnen zu können fand eine fachliche Aufteilung statt. Ein UVE enthält nun eine Liste der DVPs, die UV aufweisen. Für jeden DVP mit UV wird dann ein Event, das DvpUve, gesendet. Hierbei wurde anstatt `@OneToMany` die Annotation `@ElementCollection` verwendet, da es sich um eine  Sammlung von einfachen ValueObjects handelt und keine Sammlung von Entitäten. Das bedeutet auch, dass die Elemente vollständig im Besitz der Entität sind: sie werden geändert, wenn die Entität geändert wird, gelöscht, wenn die Entität gelöscht wird, usw. Sie können keinen eigenen Lebenszyklus haben. <br/>
+UVEreignis/DvpUve mit Sprachnachricht.
 
-CODE	
- 
-##### Implementierung des REST-Controllers	
- 
-Im UVEreignisController müssen unter anderem Methoden für das hinzufügen einer Sprach- oder Dankenachricht abgedeckt werden. Hierfür wird eine Sprachnachricht- und eine DankenachrichtRepository nötig. 	
-Die GET-Methode auf ein bestimmtes UVEreignis sieht dann wie folgt aus.	
+```java
+@Entity
+@Setter
+@Getter
+public class UVEreignis {
 
-```java	
- /**	
-  * GET auf bestimmtes UVEreignis (by ID)	
-  * @param eid ID des UVEreignis	
-  * @return	
-  */	
- @GetMapping(path = "/uvereignisse/{eId}")	
- public ResponseEntity<?> getUVEreignis (@PathVariable("eId") long eid) {	
-     final Optional<UVEreignis> uvEreignis = this.uvEreignisRepository.findById(eid);	
-     Resource<Optional<UVEreignis>> uvEreignisRessource = new Resource<>(uvEreignis);	
-     uvEreignisRessource.add(linkTo(methodOn(UVEreignisController.class).getUVEreignis(eid)).withSelfRel());	
-     return ResponseEntity.ok(uvEreignisRessource);	
- }	
-```	
- 
-Um dem UVEreignis eine Sprachnachricht hinzuzufügen, muss der UVEController die Möglichkeit haben ein neues Objekt zu erstellen und dieses dem UVE per setter hinzuzufügen.	
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    private long id;
 
-```java	
- @PostMapping(path = "/uvereignisse/{eid}/sprachnachricht")	
- public ResponseEntity<?> postDankenachricht(@PathVariable("eid") long eid, @RequestBody Dankenachricht dankenachricht) {	
-     LOGGER.info("POST Dankenachricht zum UVEreignis {}", eid);	
-     Optional<UVEreignis> optionalUVEreignis = this.uvEreignisRepository.findById(eid);	
-     if (optionalUVEreignis.isPresent()) {	
-         UVEreignis uvEreignis = optionalUVEreignis.get(); //nicht final?	
-         uvEreignis.setDankenachricht(dankenachricht);	
-         return new ResponseEntity<>(uvEreignisRepository.save(uvEreignis), HttpStatus.CREATED);	
-     } else {	
-         LOGGER.info("UVEreignis {} not found", eid);	
-         return ResponseEntity.notFound().build();	
-     }	
- }	
+    @ElementCollection
+    private List<DvpUve> dvpuves = new ArrayList<>();
+
+    @Embedded
+    private Sprachnachricht sprachnachricht;
+}
+@Setter
+@Getter
+@Embeddable
+public class DvpUve implements EventSource {
+    @Embedded
+    private DVPerson dvPerson;
+
+    @Embedded
+    private Sprachnachricht sprachnachricht;
+}
+@Embeddable
+@Setter
+@Getter
+public class Sprachnachricht {
+
+    private byte[] sprachnachricht;
+}
 ```
+
+
+##### Implementierung des REST-Controllers
+TBD: Selina?
 
 ## Implementierung Aggregates
 Für jedes Aggregate (Anlaufstelle, DVP und UV-Ereignis) wurde mittels [Spring Initializr](https://start.spring.io) ein Gradle Projekt mit Java und Spring Boot angelegt (Abhängigkeiten: H2, JPA, Web). Als Datenbankmanagementsystem wird die H2 Database Engine verwendet. Das Datenmodell wird mit JPA (Java Persistence API) erstellt, indem Klassen und Beziehungen (also nach MVC die Models) auf ein Datenmodell überführt werden.
@@ -285,8 +285,8 @@ Neben den Models beinhalten die Projekte die entsprechenden Repositories sowie T
 Zur Implementierung wurde noch die Java-Bibliothek Lombok eingebunden. Diese ermöglicht es über Annotationen Code einzusparen. Zum Beispiel werden über die Annotation @Setter überhalb der Klassendeklaration für alle nicht statischen Variablen automatisch Setter-Methoden erzeugt. So muss man als Entwickler nicht nur weniger Code schreiben, sondern die Klasse bleibt auch besser lesbar.   
 
 ### Microservice DVP
-Der Microservice DVP speichert die letzten Positionen sowie TrackerId und BildUrl von den demenziell Veränderten. Die Positionen der DVPs erhält der Service über Events von der Subdomäne "Draußen-Ortung". Jede Positionsänderung wird von der Subdomäne Draußen-Ortung per Event verschickt. 
-Die restlichen Informationen über die DVP erhält der Service über Events von der Subdomäne "DVP". Für jede Änderung an den Stammdaten des DVPs verschickt die Subdomäne DVP ein entsprechendes Event mit den notwendigen Informationen. 
+Der Microservice DVP speichert die letzten Positionen sowie TrackerId und BildUrl von den demenziell Veränderten. Die Positionen der DVPs erhält der Service über Events von der Subdomäne "Draußen-Ortung". Jede Positionsänderung wird von der Subdomäne Draußen-Ortung per Event verschickt.
+Die restlichen Informationen über die DVP erhält der Service über Events von der Subdomäne "DVP". Für jede Änderung an den Stammdaten des DVPs verschickt die Subdomäne DVP ein entsprechendes Event mit den notwendigen Informationen.
 DVPs in einem Radius (in km) um eine bestimmte Position (Latitude, Longitude) können abgefragt werden.
 
 #### Models:
@@ -314,7 +314,7 @@ Der Micorserice Anlaufstellen bietet die Möglichkeit Anlaufstellen mit ihren Mi
 * MitarbeiterRepository (@Repository): erbt von CrudRepository<Mitarbeiter, Long>
 
 ### Microservice UvEreignis
-Der Micorserice erlaubt es Mitarbeitern von Anlaufstellen ungewöhnliches Verhalten von demenziell Veränderten zu melden. Per Event wird die Subdomäne "Behebung einer Notlage" über das ungewöhnliche Verhalten informiert. Diese sind dann dafür zuständig die Notlage zu beheben, indem die Bezugsperson der DVP mit dem ungewöhnlichen Verhalten benachrichtigt wird. 
+Der Micorserice erlaubt es Mitarbeitern von Anlaufstellen ungewöhnliches Verhalten von demenziell Veränderten zu melden. Per Event wird die Subdomäne "Behebung einer Notlage" über das ungewöhnliche Verhalten informiert. Diese sind dann dafür zuständig die Notlage zu beheben, indem die Bezugsperson der DVP mit dem ungewöhnlichen Verhalten benachrichtigt wird.
 
 #### Models:
 * Dankenachricht (@Embeddable)
