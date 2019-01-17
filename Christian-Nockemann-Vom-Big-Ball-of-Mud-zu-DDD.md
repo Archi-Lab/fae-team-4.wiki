@@ -19,7 +19,7 @@
 **&rarr; Agilität!**
 
 ## Wie? - Zwischenziel #1
-Wohl-strukturierter Monolith
+WOHL-STRUKTURIERTER MONOLITH
 
 #### 1. Vorbedingung: Dependency Disziplin: Ist-Zustand übernehmen
 Ist-Zustand = gewachsene Architektur
@@ -63,24 +63,24 @@ Zwischenziel: Viele Komponenten, die einen Shared Kernel haben
 #### &rarr; Zwischenziel #1 erreicht: Abhängigkeiten sind gekapselt
 Es gibt einzelne Maven Artefakte, die aber immer noch gemeinsam deployed werden &rarr; immer noch Monolith!
 
-## Onion-Pattern
+### Onion-Pattern
 1) Domain Model: Keine Frameworks! &rarr; Vendor Lock-In
 2) Domain Services: Bestenfalls auch frei von technischen Details &rarr; Fachliche Business Logik in Value Objects (zustandslos!)
 3) Application Services: Keine Business Logik, sonder Verschaltung, um Use Cases abzubilden (auch frei von techn. Details)
 4) Letzte Schicht: UI, ... greifen alle von außen drauf zu
 
-## Inversion of Control (IoC)
+### Inversion of Control (IoC)
 
 * kein 'autowired' in Beans, sondern per constructor-injection (post-construct)
 * nicht im Kern, sondern alles auf der oberen Ebene, in Infrastruktur
 
-## API & Impl
+### API & Impl
 
 Zirkuläre Abhängigkeiten entstehen aus Unwissenheit und Ignoranz
 &rarr; DRY (Don't repeat yourself) vs "WET" (Write everything twice) Aber nur innerhalb der Domäne!
 
 ## Wie? - Zwischenziel #2
-Neue Laufzeitumgebung und getrennte Domänen
+NEUE LAUFZEITUMGEBUNG UND GETRENNTE DOMÄNEN
 
 Big Picture - die strategische Sicht: </br>
 Was ist unser neuer Technologie-Stack? (Betrieb weiterhin nicht beeinträgtigt!)
