@@ -46,7 +46,8 @@ Der Fokus liegt darauf, durch ein Stadtteil-Netzwerk (z.B. Bäckerei-Verkäuferi
 3.	Die Bilder der potentiellen DVPs werden von der Subdomäne “DVP” angefordert
 4. 	Der MAS werden die Bilder der potentiellen DVPs wenn vorhanden angezeigt, sonst gibt es ein Standard-Benutzerbild, welches über das Geschlecht der DVP informiert. Die MAS wählt die Bilder (0 bis n) aus, die augenscheinlich die verwirrte DVP darstellen könnte(n)
 5.	Ausgewählte DVPs werden in einer Liste zusammengefasst (hilfsbedürftigen DVPs).
-6.	Eine Sprachnachricht kann optional von der MAS aufgenommen werden. MAS bestätigt die Auswahl und versendet somit das UV-Ereignis.
-7.	Pro hilfsbedürftigen DVPs wird gemeinsam mit der Sprachnachricht ein DVP_UVE (Event) an die Subdomäne “Behebung einer Notlage” versandt.
-8.	Die Subdomäne "Behebung einer Notlage" schickt ein Notlage-behoben-Event (NB-Event), sobald die entsprechende(n) Bezugsperson(en) informiert wurde(n).
-9.	Daraufhin wird eine generische Danke-Nachricht an die MAS gesendet.
+6.	Für die p-DVPs und die h-DVPs werden DVP_UVEs (ValueObjects) im UVE angelegt bzw wieder gelöscht.
+7.	Eine Sprachnachricht kann optional von der MAS aufgenommen werden. MAS bestätigt die Auswahl und versendet somit das UV-Ereignis.
+8.	Pro hilfsbedürftigen DVPs wird gemeinsam mit der Sprachnachricht ein DVP_UVE (Event) an die Subdomäne “Behebung einer Notlage” versandt.
+9.	Die Subdomäne "Behebung einer Notlage" schickt ein Notlage-behoben-Event (NB-Event), sobald die entsprechende(n) Bezugsperson(en) informiert wurde(n).
+10. Daraufhin wird eine generische Danke-Nachricht an die MAS gesendet.
