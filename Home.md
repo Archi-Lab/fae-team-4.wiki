@@ -38,8 +38,6 @@ Der Fokus liegt darauf, durch ein Stadtteil-Netzwerk (z.B. Bäckerei-Verkäuferi
 * Die MAS wählt die Bilder (ein oder mehrere) der DVPs aus, um welche es sich nach Meinung der MAS halten kann
 * Die MAS kann zusätzlich (optional) noch eine Sprachnachricht mit relevanten Informationen aufnehmen.
 * Bestätigt die MAS die Eingaben, wird vom System ein Ereignis „Ungewöhnliches Verhalten“ mit den/der DVPs ausgelöst.
-* Es wird daraufhin ein Event pro DVP geworfen.
-* (Die Subdomäne "Behebung einer Notlage" wird aktiv.)
 * Nach Behebung der Notlage wird auf dem Handy eine generische Dankenachricht an die MAS angezeigt.
 
 ### Technische Sicht
