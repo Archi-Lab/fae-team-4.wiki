@@ -94,6 +94,9 @@ Beispiel Ist-Zustand: A, B, C, D greifen gegenseitig aufeinander zu
 * Schritt 2: "Extrahiere" Microservices aus Monolithen
 ![Strangler Pattern](images/strangler.png)
 
+
+___________________________________________________________________________
+
 # Strukturierter Monolith oder Microservices?
 
 _1. Herr Nockemann hat ein Zielbild eines „gut strukturierten Monolithen“ beschrieben._
