@@ -7,7 +7,7 @@
   &rarr; Zeit und Geld geht verloren!
 * Fragil (durch Abhängigkeits"salat") &rarr; Jede Änderung ist kritisch
 
-## Das wollen wir ändern
+## Was wollen wir erreichen?
 
 * Robustheit + Änderbarkeit &rarr; Software wird **immer** geändert, ist nie "fertig"!
   &rarr; Wettbewerbsvorteil!
@@ -19,22 +19,23 @@
 **&rarr; Agilität!**
 
 ## Wie? - Zwischenziel #1
+Wohl-strukturierter Monolith
 
-#### 1. Dependency Disziplin: Ist-Zustand übernehmen
+#### 1. Vorbedingung: Dependency Disziplin: Ist-Zustand übernehmen
 Ist-Zustand = gewachsene Architektur
 <br/>&rarr; Es wird schnell unglaublich unübersichtlich
 <br/>**&rarr;** Dependency Disziplin, um zu verhindern, dass man wieder beim BBM landet
 
-#### 2. Zwischenziel definieren
+#### 2.  Vorbedingung: Zwischenziel definieren
 Von jetzt auf nachher geht nicht!
 Zwischenziel: Viele Komponenten, die einen Shared Kernel haben
 
-#### 3. Sicherung des Betriebs
+#### 3. Vorbedingung: Sicherung des Betriebs
 * Integration Tests: End-to-End-Tests
 * Atomare Schritte: wieder rückgängig machbar
 * Änderungen müssen in alter und in neuer Welt laufen
 
-## Änderungsfähiger Zustand erreicht - Was jetzt?
+### Änderungsfähiger Zustand erreicht - Was jetzt?
 
 #### 1. API implementieren: Was darf auf was zugreifen?
 **Onion Pattern**
@@ -78,9 +79,10 @@ Es gibt einzelne Maven Artefakte, die aber immer noch gemeinsam deployed werden 
 Zirkuläre Abhängigkeiten entstehen aus Unwissenheit und Ignoranz
 &rarr; DRY (Don't repeat yourself) vs "WET" (Write everything twice) Aber nur innerhalb der Domäne!
 
-## Zwischenziel #2
-Big Picture - die strategische Sicht
+## Wie? - Zwischenziel #2
+Neue Laufzeitumgebung und getrennte Domänen
 
+Big Picture - die strategische Sicht: </br>
 Was ist unser neuer Technologie-Stack? (Betrieb weiterhin nicht beeinträgtigt!)
 * Domänenexperten befragen
 * Builds unabhängig voneinander machen <br/>
