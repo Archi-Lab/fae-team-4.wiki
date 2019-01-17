@@ -1,7 +1,7 @@
 ## Big Ball of Mud (BBM)
 **= Riesiger Software Monolith, Legacy System mit vielen Abhängigkeiten**
 
-* Zirkuläre Abhängigkeiten werden umgangen anstatt hinterfragt
+* Zirkuläre Abhängigkeiten werden umgangen, anstatt hinterfragt
 * Langsame Builds + schlechte Skalierbarkeit
   * Release klappt nicht, erst mit Fix-build
   &rarr; Zeit und Geld geht verloren!
@@ -21,9 +21,9 @@
 ## Wie? - Zwischenziel #1
 
 #### 1. Dependency Disziplin: Ist-Zustand übernehmen
-Ist-Zustand = gewachsende Architektur
-&rarr; Es wird schnell unglaublich unübersichtlich
-**&rarr;** Dependency Disziplin, um zu verhindern, dass man wieder beim BBM landet
+Ist-Zustand = gewachsene Architektur
+<br/>&rarr; Es wird schnell unglaublich unübersichtlich
+<br/>**&rarr;** Dependency Disziplin, um zu verhindern, dass man wieder beim BBM landet
 
 #### 2. Zwischenziel definieren
 Von jetzt auf nachher geht nicht!
@@ -94,7 +94,7 @@ Beispiel Ist-Zustand: A, B, C, D greifen gegenseitig aufeinander zu
 
 # Strukturierter Monolith oder Microservices?
 
-_1. Herr Nockemann hat ein Zielbild eines „gut strukturierten Monolithen“ beschrieben_
+_1. Herr Nockemann hat ein Zielbild eines „gut strukturierten Monolithen“ beschrieben._
 _Wenn wir Ihnen den MS-Architekturstil nicht vorgegeben hätten, was wäre dann Ihre Wahl für Ihre Subdomäne gewesen? Gut strukturierter Monolith oder Zusammenspiel mehrerer Microservices? Begründen Sie Ihre Wahl, indem Sie die Kriterien, die insbesondere in der Schlussdiskussion genannt wurden, auf Ihre Subdomäne anwenden_
 
 ### Für Microservices:
