@@ -23,7 +23,7 @@ Es gibt mehrere UIs, aber weniger als es Microservices gibt. Shared UI: Teile de
 
 Für unsere Subdomäne ist ein little UI sinnvoll, da wir für den Administrator einer Anlaufstelle (z.B. Filialleiter) verwaltende Funktionen zur Verfügung stellen müssen, während wir für die MAS lediglich problemspezifische Funktionen anbieten müssen (Problem = UV tritt auf). Allerdings können Menüstruktur und Login Verfahren wiederverwendet werden. Dabei wäre ein Rollensystem denkbar, welches durchaus auch für die anderen Subdomänen funktionieren würde. Dabei könnten sich eine MAS, ein Admin oder eine BP mit Nutzerkennung und Passwort einloggen und je nach "Rolle" würden verschiedene Funktionalitäten zur Verfügung gestellt werden.
 
-Aufgrund der initialen Anforderungen, werden wir für die MAS eine Handy-App zur Verfügung stellen. Für die Administrator-Funktionen wäre jedoch eine Desktop-App denkbar, da Dateneingaben dort einfacher zu realisieren sind.
+Aufgrund der initialen Anforderungen, werden wir für die MAS eine Handy-App zur Verfügung stellen ("Micro-Frontend"). Für die Administrator-Funktionen wäre jedoch eine Web-App z.B. als SPA (Single Page Application) denkbar, da Dateneingaben dort einfacher zu realisieren sind. Diese kann jedoch auch responsive für ein Smartphone designed werden und wäre auch für andere Microservices der anderen Subdomänen nutzbar. 
 
 ### Funktionen
 
