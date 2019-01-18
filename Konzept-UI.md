@@ -1,9 +1,9 @@
-## Micro frontends anstatt UI-Monolithen
+## Little Frontends anstatt UI-Monolith
 
 ### UI Allgemein
 Es gibt mehrere Möglichkeiten das UI zu gestalten. Dabei muss die Entscheidung im Hinblick auf Erweiterbarkeit und Änderbarkeit gefällt werden. Um die Unabhängigkeit der einzelnen Teams auch in Zukunft für das Projekt zu gewährleisten, müssen wir eine komponentenbasierte Lösung finden.
 
-### UI Varianten
+#### UI Varianten
 
 **Frontend Monolith**
 Es gibt nur ein UI für alle Mircoservices. Decomposed UI: Jeder Microservice nutzt einen Teil des Frontends.
@@ -16,12 +16,12 @@ Es gibt mehrere UIs, aber weniger als es Microservices gibt. Shared UI: Teile de
 
 --> **Re-use vs Decomposition**
 
-### Re-use - A simple and generic UI
+#### Re-use - A simple and generic UI
 * Snippets
 * UI Library
 * Living Styleguide
 
-### API over BFF
+#### API over BFF
 Service APIs sind ein Muss, BFFs sind optional.
 Die DOM ist die API.
 
@@ -56,7 +56,7 @@ Nach Behebung der Notlage wird auf dem Handy eine generische Dankenachricht an d
 
 Für unsere Subdomäne ist ein little UI sinnvoll, da wir für den Administrator einer Anlaufstelle (z.B. Filialleiter) verwaltende Funktionen zur Verfügung stellen müssen, während wir für die MAS lediglich problemspezifische Funktionen anbieten müssen (Problem = UV tritt auf). Allerdings können Menüstruktur und LogIn Verfahren wiederverwendet werden. Dabei wäre ein Rollensystem denkbar, welches durchaus auch für die anderen Subdomänen funktionieren würde.
 
-### UI-Komponenten
+#### UI-Komponenten
 * Menü
 * Infobereich/Bedienungsanleitung
 * Button = UV melden
@@ -65,13 +65,27 @@ Für unsere Subdomäne ist ein little UI sinnvoll, da wir für den Administrator
 * Abbrechen Button/Zurück-Button
 * Button = bestätigen/absenden
 * Bestätigungsansicht
+* Dankenachricht-Anzeige
 
+**Menü**
+![Menü Komponenten](images/Menue-Komponenten.png) </br>
 
+**UV melden**
+![UV melden Komponenten](images/UV-melden-Komponenten.png) </br>
 
+**Dankenachricht**
+![Dankenachricht Komponenten](images/DN-Komponenten.png) </br>
+
+#### Wireframes
+
+**Startbildschirm**
 ![Standard Screen](images/StandardScreen.png)
 
+**DVPs auswählen**
 ![DVPs auswählen und Sprachnachricht aufnehmen](images/selectDVPs.png)
 
+**Sendungsbestätigung**
 ![UVE wurde versendet](images/MessageSend.png)
 
+**Dankenachricht**
 ![Dankenachrichten ansehen](images/Dankenachricht.png)
