@@ -78,14 +78,15 @@ Für unsere Subdomäne ist ein little UI sinnvoll, da wir für den Administrator
 
 #### Wireframes
 
-**Startbildschirm**
+
+**Startbildschirm**</br>
 ![Standard Screen](images/StandardScreen.png)
 
-**DVPs auswählen**
+**DVPs auswählen**</br>
 ![DVPs auswählen und Sprachnachricht aufnehmen](images/selectDVPs.png)
 
-**Sendungsbestätigung**
+**Sendungsbestätigung**</br>
 ![UVE wurde versendet](images/MessageSend.png)
 
-**Dankenachricht**
+**Dankenachricht**</br>
 ![Dankenachrichten ansehen](images/Dankenachricht.png)
