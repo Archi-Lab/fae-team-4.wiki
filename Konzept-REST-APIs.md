@@ -62,8 +62,9 @@ Zu einem UV-Ereignis müssen zusätzlich die Danke-Nachrichten gepflegt werden. 
 3. PATCH/PUT für UVE(id) &rarr; Bearbeiten, aber was?
 4. PATCH/PUT für UVE(id) updateStatus für Statusänderung
 5. GET für UVE(id)status Status abrufen
-6. GET für DvpUves in einem UVE
+6. GET für DvpUves in einem UVE ???
 7. PUT/PATCH DvpUve in UVE
 8. PUT/PATCH DvpUve status ?
-Sprachnachricht
-Dankenachricht 
+9. POST Sprachnachricht hinzufügen
+10. GET Sprachnachricht abrufen
+11. GET Dankenachricht abrufen  

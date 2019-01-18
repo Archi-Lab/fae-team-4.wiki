@@ -16,17 +16,14 @@ Es gibt mehrere UIs, aber weniger als es Microservices gibt. Shared UI: Teile de
 
 --> **Re-use vs Decomposition**
 
-#### Re-use - A simple and generic UI
-* Snippets
-* UI Library
-* Living Styleguide
-
-#### API over BFF
-Service APIs sind ein Muss, BFFs sind optional.
-Die DOM ist die API.
-
 ## Das DUAL-UV-UI
 **Ziel**: Ungewöhnliches Verhalten von DVPs schnellstmöglich der entsprechenden Bezugsperson zu melden.
+
+### Umsetzung
+
+Für unsere Subdomäne ist ein little UI sinnvoll, da wir für den Administrator einer Anlaufstelle (z.B. Filialleiter) verwaltende Funktionen zur Verfügung stellen müssen, während wir für die MAS lediglich problemspezifische Funktionen anbieten müssen (Problem = UV tritt auf). Allerdings können Menüstruktur und Login Verfahren wiederverwendet werden. Dabei wäre ein Rollensystem denkbar, welches durchaus auch für die anderen Subdomänen funktionieren würde. Dabei könnten sich eine MAS, ein Admin oder eine BP mit Nutzerkennung und Passwort einloggen und je nach "Rolle" würden verschiedene Funktionalitäten zur Verfügung gestellt werden.
+
+Aufgrund der initialen Anforderungen, werden wir für die MAS eine Handy-App zur Verfügung stellen. Für die Administrator-Funktionen wäre jedoch eine Desktop-App denkbar, da Dateneingaben dort einfacher zu realisieren sind.
 
 ### Funktionen
 
@@ -52,16 +49,13 @@ MAS drückt Button in einer Handy-App, weil sich eine ältere Person merkwür
 Die MAS bestätigt durch Auswählen eines oder mehrerer Bilder, dass es sich um diese DVP(s) handeln kann, und kann zusätzlich noch eine Sprachnachricht mit relevanten Informationen aufnehmen. Daraufhin wird vom System ein Ereignis „Ungewöhnliches Verhalten“ mit den/der DVP-ID ausgelöst.
 Nach Behebung der Notlage wird auf dem Handy eine generische Dankenachricht an die MAS angezeigt.
 
-### Umsetzung
-
-Für unsere Subdomäne ist ein little UI sinnvoll, da wir für den Administrator einer Anlaufstelle (z.B. Filialleiter) verwaltende Funktionen zur Verfügung stellen müssen, während wir für die MAS lediglich problemspezifische Funktionen anbieten müssen (Problem = UV tritt auf). Allerdings können Menüstruktur und LogIn Verfahren wiederverwendet werden. Dabei wäre ein Rollensystem denkbar, welches durchaus auch für die anderen Subdomänen funktionieren würde.
-
 #### UI-Komponenten
 * Menü
 * Infobereich/Bedienungsanleitung
 * Button = UV melden
 * Auswahlkästchen für DVPs
 * Button = SprachnachrichtAufnahme
+* Button = Sprachnachricht löschen/Neuer Versuch
 * Abbrechen Button/Zurück-Button
 * Button = bestätigen/absenden
 * Bestätigungsansicht
