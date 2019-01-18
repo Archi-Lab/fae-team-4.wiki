@@ -68,25 +68,26 @@ Für unsere Subdomäne ist ein little UI sinnvoll, da wir für den Administrator
 * Dankenachricht-Anzeige
 
 **Menü**
-![Menü Komponenten](images/Menue-Komponenten.png) </br>
+![Menü Komponenten](images/Menue-Komponenten.png) <br/>
 
 **UV melden**
-![UV melden Komponenten](images/UV-melden-Komponenten.png) </br>
+![UV melden Komponenten](images/UV-melden-Komponenten.png) <br/>
 
 **Dankenachricht**
-![Dankenachricht Komponenten](images/DN-Komponenten.png) </br>
+![Dankenachricht Komponenten](images/DN-Komponenten.png) <br/>
 
 #### Wireframes
 
 
-**Startbildschirm**</br>
+**Startbildschirm**<br/>
+
 ![Standard Screen](images/StandardScreen.png)
 
-**DVPs auswählen**</br>
+**DVPs auswählen**<br/>
 ![DVPs auswählen und Sprachnachricht aufnehmen](images/selectDVPs.png)
 
-**Sendungsbestätigung**</br>
+**Sendungsbestätigung**<br/>
 ![UVE wurde versendet](images/MessageSend.png)
 
-**Dankenachricht**</br>
+**Dankenachricht**<br/>
 ![Dankenachrichten ansehen](images/Dankenachricht.png)
