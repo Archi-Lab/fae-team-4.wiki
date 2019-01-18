@@ -80,8 +80,7 @@ Für unsere Subdomäne ist ein little UI sinnvoll, da wir für den Administrator
 
 **UI Aufteilung**<br/>
 
-![UI Aufteilung](images/UI-Aufteilung.png)
-![UI Aufteilung](images/UI-Aufteilung1.png)
+![UI Aufteilung](images/UI-Aufteilung.png)<br/>
 
 
 **Startbildschirm**<br/>
