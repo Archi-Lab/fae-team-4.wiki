@@ -12,7 +12,7 @@ Es gibt nur ein UI für alle Mircoservices. Decomposed UI: Jeder Microservice nu
 Jeder Microservices besitzt seine eigene UI. Die UIs werden durch eine technische Schnittstelle vereint.
 
 **Little Frontends**
-Es gibt mehrere UIs, aber weniger als es Microservices gibt. Shared UI: Teile der UI einzelner Microservices werden in Gesamt-UI verwendet (Warenkorb-Widget bsp).
+Es gibt mehrere UIs, aber weniger als es Microservices gibt. Shared UI: Teile der UI einzelner Microservices werden in Gesamt-UI verwendet (Warenkorb-Widget bspw.).
 
 --> **Re-use vs Decomposition**
 
@@ -28,18 +28,13 @@ Die DOM ist die API.
 ## Das DUAL-UV-UI
 **Ziel**: Ungewöhnliches Verhalten von DVPs schnellstmöglich der entsprechenden Bezugsperson zu melden.
 
-### UI-Komponenten
-* Button ID=UV melden
-* Button + ID=SprachnachrichtAufnahme
-* Auswahlkästchen für DVPs
-* Button ID=bestätigen/absenden
-
 ### Funktionen
 
 **MAS**
 * UV melden
-* Sprachnachricht aufnehmen
 * DVPs auswählen
+* Sprachnachricht aufnehmen
+* Abbrechen bzw. Zurück-Funktion
 * Verschicktes UVE/Sendungsbestätigung ansehen (ähnlich wie Bestellbestätigung)
 * Empfangsbestätigung ansehen
 * Versendetes UVE widerrufen???
@@ -50,6 +45,7 @@ Die DOM ist die API.
 * MAS bearbeiten
 * MAS löschen
 * MAS sperren?
+* Administrator-Rollen zuteilen?
 
 ### Szenario
 MAS drückt Button in einer Handy-App, weil sich eine ältere Person merkwürdig verhält. System prüft anhand der von „Draußen-Ortung“ empfangenen Location-Events und der Position der AS, ob das eine DVP sein kann. Wenn sich eine oder mehrere DVPs finden, auf die das zutrifft, dann werden diese Bilder auf der Handy-App darstellt.
@@ -57,6 +53,20 @@ Die MAS bestätigt durch Auswählen eines oder mehrerer Bilder, dass es sich um
 Nach Behebung der Notlage wird auf dem Handy eine generische Dankenachricht an die MAS angezeigt.
 
 ### Umsetzung
+
+Für unsere Subdomäne ist ein little UI sinnvoll, da wir für den Administrator einer Anlaufstelle (z.B. Filialleiter) verwaltende Funktionen zur Verfügung stellen müssen, während wir für die MAS lediglich problemspezifische Funktionen anbieten müssen (Problem = UV tritt auf). Allerdings können Menüstruktur und LogIn Verfahren wiederverwendet werden. Dabei wäre ein Rollensystem denkbar, welches durchaus auch für die anderen Subdomänen funktionieren würde.
+
+### UI-Komponenten
+* Menü
+* Infobereich/Bedienungsanleitung
+* Button = UV melden
+* Auswahlkästchen für DVPs
+* Button = SprachnachrichtAufnahme
+* Abbrechen Button/Zurück-Button
+* Button = bestätigen/absenden
+* Bestätigungsansicht
+
+
 
 ![Standard Screen](images/StandardScreen.png)
 
