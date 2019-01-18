@@ -23,13 +23,24 @@ Der Fokus liegt darauf, durch ein Stadtteil-Netzwerk (z.B. Bäckerei-Verkäuferi
 * An welchem Ort ist das ungewöhnliche Verhalten aufgefallen?
 
 ### Use Cases
-* Anlaufstellen verwalten (CRUD)
-* Mitarbeiter/in einer Anlaufstelle (MAS) kann durch einfachen Knopfdruck melden „verwirrte / hilfsbedürftige Person“
-* MAS kann zusätzlich mit einem Tastendruck Sprachnachricht übermitteln (I2_UC17)
-* Letzten Aufenthaltsort und Kontaktdaten einer Anlaufstelle (AS) anfragen (durch BP, zur direkten Nachfrage)
-* Sprachnachricht der MAS abhören (durch BP)
-* MAS Dankeschön-Nachricht senden
-* Ggfs. Kommunikationskanal für MAS konfigurieren (fachl. Admin)
+1. Anlaufstellen (AS) verwalten (CRUD): <br/>
+Der Administrator (Admin) möchte Anlaufstellen hinzufügen, bearbeiten und löschen können, um das Stadtteil-Netzwerk aktuell zu halten.
+2. AS-Daten inklusive MAS verwalten (CRUD): <br/>
+AS-Admin möchte Mitarbeiter und Daten der AS hinzufügen, bearbeiten und löschen können, um die Daten der AS aktuell zu halten.
+3. Ungewöhnliches Verhalten (UV) melden: <br/>
+Mitarbeiter/in einer Anlaufstelle (MAS) kann durch einfachen Knopfdruck melden, dass sich eine „verwirrte / hilfsbedürftige Person“ in der Nähe befindet.
+4. Dementiell Veränderte Person(en) (DVPs) auswählen: <br/>
+MAS kann auswählen, um welche DVP(s) es sich beim UV (ihrer Meinung nach) handeln kann, um diese Information dem UVE hinzuzufügen.
+5. Sprachnachricht übermitteln (I2_UC17): <br/>
+MAS kann beim Melden eines UVEs per Tastendruck eine Sprachnachricht aufnehmen, um wichtige Informationen zum Zustand der betroffenen DVP mitzusenden.
+6. Kontaktdaten einer AS anfragen: <br/>
+BP (Bezugsperson) möchte nach Empfang des UVEs die Kontaktdaten der AS abrufen, um dort hinzufahren/weitere Informationen telefonisch zu erfragen.
+7. Sprachnachricht (SN) der MAS abhören: <br/>
+BP möchte nach Empfang des UVEs die SN der MAS abhören, um Informationen zum UV der DVP zu bekommen.
+8. MAS Danke-Nachricht (DN) senden: <br/>
+BP möchte der MAS eine DN an die MAS senden, um sich bei ihr für das melden des UVs zu bedanken.
+9. DN abrufen: <br/>
+MAS möchte Dankenachricht abrufen, um Informationen zum Erfolg Ihrer Meldung zu bekommen. 
 
 ## Szenario:
 
