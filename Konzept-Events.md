@@ -1,4 +1,4 @@
-## Events der Subdomäne "Umgewöhnliches Verhalten"
+## Events der Subdomäne "Ungewöhnliches Verhalten"
 
 ### Event "Ungewöhnliches Verhalten"
 
@@ -14,7 +14,7 @@ _Daten:_ <br/>
 |---|---|---|
 | UVEventId | int | ID des UV-Ereignisses |
 | DVP | DVP  | potentielle DVP, die sich ungewöhnlich verhält |
-| GPS | GPS | GPS-Koordinaten unter welchen das Ereignis gemeldet wurde (AS GPS) |
+| GPS | GPS | [GPS-Koordinaten](#gps-koordinaten) unter welchen das Ereignis gemeldet wurde (AS GPS) |
 
 ## Events anderer Subdomänen, die die Subdomäne UV abonniert
 
@@ -51,7 +51,7 @@ _Daten:_ <br/>
 
 | Name | Typ  | Beschreibung |
 |---|---|---|
-| GPS | GPS | GPS-Koordinaten der DVP |
+| GPS | GPS | [GPS-Koordinaten](#gps-koordinaten) der DVP |
 | dvpId | int | ID der zugehörigen DVP  |
 
 
