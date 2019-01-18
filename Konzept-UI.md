@@ -78,6 +78,11 @@ Für unsere Subdomäne ist ein little UI sinnvoll, da wir für den Administrator
 
 #### Wireframes
 
+**UI Aufteilung**<br/>
+
+![UI Aufteilung](images/UI-Aufteilung.png)
+![UI Aufteilung](images/UI-Aufteilung1.png)
+
 
 **Startbildschirm**<br/>
 
