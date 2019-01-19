@@ -196,7 +196,7 @@ Das gesamte Projekt (Subdomänen-übergreifend) besteht nicht aus einem Monorepo
 
 ## 02.11.2018
 ### 2. Iteration: Bounded Context
-Der Bounded Context wurde überarbeitet ([Version 3](2.1-Bounded-Context#version-3))
+Der Bounded Context wurde überarbeitet ([Version 3](Bounded-Context#version-3))
 ### 1. Iteration: Implementierung
 
 Wechsel der Sprache im Code:
@@ -226,7 +226,7 @@ Von der Subdomäne "Draußen-Ortung" bekommt unsere Subdomäne alle DVPs mit ihr
 
 ## 26.10.2018
 ### 1. Iteration: Bounded Context
-Der Bounded Context wurde überarbeitet ([Version 2](2.1-Bounded-Context#version-2))
+Der Bounded Context wurde überarbeitet ([Version 2](Bounded-Context#version-2))
 ### 0. Iteration: Implementierung
 Mit der Implementierung der Mircoservices (Anlaufstelle und UV-Event) wurde begonnen. Auf Basis des Bounded Context wurde eine erste Version des Domain-Layers erstellt. Die Microservices werden in Spring Boot implementiert. Eine Persisitierung der Domänenklassen erfolgt mit JPA Notationen. Implementiert wird in englisch.
 
@@ -246,4 +246,4 @@ Das Szenario, für welches unser Team "Ungewöhnliches Verhalten" zuständig ist
 
 ## 19.10.2018
 ### 0. Iteration: Bounded Context
-Bounded Context wurde erstellt ([Version 1](2.1-Bounded-Context#version-1))
+Bounded Context wurde erstellt ([Version 1](Bounded-Context#version-1))
