@@ -1,6 +1,3 @@
-# Eventing mit Apache Kafka/Transactions Between Microservices - Sebastian Gauder
-
-
 * Eventing ist eine Lösung um asynchron zwischen Services zu kommunizieren
 * Nötig, weil synchrone Kommunikation nicht resilient bei Teilausfällen ist und
   durch Kettenbildung unperformant werden kann
@@ -27,7 +24,7 @@
 * Darstellungsform frei wählbar: REWE nutzt JSON
 * Payload eines Events ist eine komplette Entity
 
-* Eventstorming (analog zum Brainstorming) als Stategie bei der Entwicklung 
+* Eventstorming (analog zum Brainstorming) als Stategie bei der Entwicklung
 
 ## Regeln für das Eventing
 
@@ -38,7 +35,7 @@
 2) only publish facts
   * Reihenfolge einhalten: Es passiert etwas, speichern, publishen
 3) Events sind immer mit einer root entity assoziiert.
-  * Events enthalten die vollständige Aggregate 
+  * Events enthalten die vollständige Aggregate
   * Hilft bei Log Compaction
 
 ## Gründe gegen Eventing
@@ -53,7 +50,7 @@
 * Opensource Stream-Processor
 * sehr performant, kurze Latenzen
 * 4 APIs:
-  * Producer 
+  * Producer
   * Consumer
   * Stream
   * Connect (Speziell zur DB Replikation)
@@ -114,4 +111,3 @@ Drei Datenbanken, zwei Transaktionen:
   gemeinsam genutzte Libraries zu entwickeln, um die Unabhänigkeit zu erhöhen.
 * [Git Repo mit Referenzimplementierung von REWE digital](http://git.io/vA2MY)
 * [Kafka Tool](http://www.kafkatool.com/)
-

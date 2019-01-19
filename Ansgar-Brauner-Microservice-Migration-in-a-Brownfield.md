@@ -1,8 +1,5 @@
-# Microservice Migration in a Brownfield - Ansgar Brauner
-Im Folgenden werden die für unser Projekt wichtigsten Kernaspekte des Vortrags zusammengefasst.
-
 ## Design Goals
-Designentscheidungen sollen dezentralisiert werden, sodass Teams möglichst unabhängig Entscheidungen treffen können. Die Teams sollten dabei aus fachlichen Grenzen resultieren, wobei die gewünschte Architektur Organisationsstrukturen bestimmen sollte. Das resultiert aus Conways Law, was besagt, dass die Organisationsstrukturen die Strukturen der Software vorbestimmt. 
+Designentscheidungen sollen dezentralisiert werden, sodass Teams möglichst unabhängig Entscheidungen treffen können. Die Teams sollten dabei aus fachlichen Grenzen resultieren, wobei die gewünschte Architektur Organisationsstrukturen bestimmen sollte. Das resultiert aus Conways Law, was besagt, dass die Organisationsstrukturen die Strukturen der Software vorbestimmt.
 
 Bei der Teamzusammenstellung ist darauf zu achten, dass möglichst jeder Entwickler des Teams grundlegende Verständnisse in allen Bereichen (Bsp: Frontend, Backend, Datenbanken, Deployment) aufweist. Darüber hinaus sollte jedes Teammitglied ein besonderes Verständnis für eines der Gebiete aufweisen (T-Shape Developer). So kann jenes Teammitglied den anderen Entwicklern als Wegweiser bei Architekturentscheidungen dienen und neues Wissen in das Team tragen.
 
