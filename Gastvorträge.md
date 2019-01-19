@@ -10,3 +10,4 @@ Unsere Zusammenfassungen:
 4. [Sebastian Gauder: Transactions between Microservices](Sebastian-Gauder-Transactions-Between-Microservices)
 5. [Schlegel und Hellwig: Micro frontends over UI monoliths](Schlegel-Hellwig-Micro-frontends-over-UI-monoliths)
 6. [Christian Nockemann: Vom Big Ball of Mud zu DDD](Christian-Nockemann-Vom-Big-Ball-of-Mud-zu-DDD)
+7. [Ahluwalia und Bruns: Resilience, Monitoring, Logging and Desaster Recovery Strategies](Ahluwalia-Bruns-Resilience,-Monitoring,-Logging-and-desaster-recovery-strategies)v
