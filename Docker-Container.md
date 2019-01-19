@@ -1,16 +1,14 @@
-## Docker Container
-
-### 0. Vorbereitung
+## 0. Vorbereitung
 [Docker for Windows](https://docs.docker.com/docker-for-windows/) installieren.
 
-### 1. Jar erstellen
+## 1. Jar erstellen
 Die einzelnen Projekte müssen als jars kompiliert werden. Dazu werden die entsprechenden Befehle für Gradle und Maven ausgeführt.
 
 Maven: `mvn package`
 
 Gradle: `gradle build`
 
-### 2. Dockerfile
+## 2. Dockerfile
 Dockerfiles dienen dazu, die Anwendung in DockerImages zu integrieren.
 
 Im Folgenden wird das Dockerfile für den DVP-Service dargestellt. Die Dockerfiles für die anderen Services sind identisch aufgebaut.
@@ -28,7 +26,7 @@ Im Folgenden werden die verwendeten Befehle kurz erklärt: <br/>
 
 Im Detail können die Befehler [hier](https://docs.docker.com/engine/reference/builder) eingesehen werden.
 
-### 3. Docker Image erstellen
+## 3. Docker Image erstellen
 Mit dem folgenden Befehl wird das Image erstellt. Der Befehl muss im Verzeichnis des Dockerfiles ausgeführt werden.
 ```
 docker build -t dvp .
@@ -36,7 +34,7 @@ docker build -t dvp .
 **-t dvp** = Name des Images<br/>
 **.** = aktuelles Verzeichnis
 
-### 4. Docker starten
+## 4. Docker starten
 Nachdem das Image erstellt wurde, kann der Container gestartet werden.<br/>
 ```
 docker run -p 8080:80 dvp
@@ -45,7 +43,7 @@ docker run -p 8080:80 dvp
 **-p 8080:80** = Port Mapping auf den internen Port<br/>
 **dvp** = Name des Images<br/>
 
-### Docker Compose
+## Docker Compose
 Um alle Services gleichzeitig zu starten, kann Docker-Compose verwendet werden. Dazu ist es erforderlich, dass alle Services als .jar kompiliert sind. Anschließend kann der Befehl `docker-compose up` im Startverzeichnis (hier liegt die Datei docker-compose.yml) ausgeführt werden.
 
 Die Datei 'docker-compose.yaml':
