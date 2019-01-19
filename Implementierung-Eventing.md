@@ -1,13 +1,12 @@
-## Implementierung Eventing
 Die bestehenden Microservices wurden um Eventing erweitert. Dafür kommt Apache Kafka zum Einsatz. Grundlage dazu waren die konzeptuell entwickelten Event Definitionen, die zuvor mit den dazugehörigen Subdomänen abgesprochen wurden.
 
-### Apache Kafka
+## Apache Kafka
 Kafka stellt den Message Broker zwischen den einzelnen Microservices dar. Alle Services veröffentlichen dort ihre Daten (Producer) und abonnieren die für sie relevanten Topics, um neue Daten von anderen Services zu erhalten.  Jeder Service sammelt alle Daten, die er für die Bearbeitung von Anfragen benötigt (Consumer), um diese nicht erst bei den anderen Microservices anfragen zu müssen. Für uns ist z.B. wichtig, welche DVPs es gibt und welche TrackerID diesen zugeordnet sind. Sollte eine neue DVP angelegt werden, wird unser Microservice darüber informiert und wir können unsere DVP-Liste um den neuen Eintrag erweitern.
 
-### Implementierung Event-Consumer und -Producer
+## Implementierung Event-Consumer und -Producer
 Im Folgenden werden die implementierten Event-Consumer und -Producer näher erläutert:
 
-#### Projekt DVP
+### Projekt DVP
 
 *1. Event-Consumer: Änderung einer DVP*
 
@@ -21,7 +20,7 @@ Der Event-Consumer hört auf das Event -hier Name Event eintragen- der Subdomän
 
 --> TBD Franzi
 
-#### Projekt UVEreignis
+### Projekt UVEreignis
 *1. Event-Producer: Ungewöhnliches Verhalten wurde festgestellt*
 
 Nachdem ungewöhnliches Verhalten festgestellt und die Menge an hilfebedürftigen DVPs ermittelt wurde, werden die individuellen DvpUves (Ungewöhnliches Verhalten bezogen auf eine DVP) in Events umgewandelt. Sowohl für die ID, als auch für den Key des Events wird dabei eine zufällige UUID erzeugt. Dies reicht aus, da ein DvpUve nur einmal erstellt wird und danach nicht mehr geupdated werden soll. Somit müssen also auch keine Events verschickt werden, nachdem CRUD Operationen auf einem DvpUve ausgeführt wurden. Schlussendlich werden diese DvpUveEvents unter dem Topic "dvpuve" über die Kafka Queue verteilt. Ein verschicktes Event weist folgende Struktur auf:
@@ -63,5 +62,5 @@ Der Event-Consumer hört auf das Event -hier Name Event eintragen- der Subdomän
 
 --> TBD David
 
-#### Projekt Anlaufstellenservice
+### Projekt Anlaufstellenservice
 Das Projekt Anlaufstellenservice besitzt weder Event-Producer noch -Consumer.
