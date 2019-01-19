@@ -103,18 +103,18 @@ Das DVP-Model erhält zusätzlich die folgenden zwei Attribute:
 
 **Wechsel der Datenbank: Von H2 zu Postgres**
 <br/>Jeder Microservice wurde um einen Postgres Container erweitert, um von H2 (In-Memory) auf eine persistente Datenbank zu wechseln.
-<br/>Das Vorgehen dabei (aktuellste Version) kann [hier](Implementierung#wechsel-der-datenbank-von-h2-zu-postgres) eingesehen werden.
+<br/>Das Vorgehen dabei (aktuellste Version) kann [hier](Postgres-Datenbank) eingesehen werden.
 
 
 **Eventing mit Apache Kafka**
 <br/>Die Umsetzung des Eventings im Code wurde begonnen. Implementiert werden die entsprechenden Comsumer und Producer mithilfe von Apache Kafka.
-<br/>[Hier](Implementierung#implementierung-eventing) kann die Beschreibung (aktuellste Version) der Implementierung der Event-Schnittstelle eingesehen werden.
+<br/>[Hier](Implementierung-eventing) kann die Beschreibung (aktuellste Version) der Implementierung der Event-Schnittstelle eingesehen werden.
 
 ## 30.11.2018
 ### 3. Iteration: Implementierung
-Die Microservices wurden um je einen Docker-Container erweitert. Das Vorgehen dabei (aktuellste Version) kann [hier](Implementierung#docker-container) eingesehen werden.
+Die Microservices wurden um je einen Docker-Container erweitert. Das Vorgehen dabei (aktuellste Version) kann [hier](Docker-container) eingesehen werden.
 
-Zusätzlich wurde die Umsetzung der API Konzepte vollendet. [Hier](Implementierung#spring-data-rest) kann die Beschreibung (aktuellste Version) der Implementierung der REST API eingesehen werden.
+Zusätzlich wurde die Umsetzung der API Konzepte vollendet. [Hier](Spring-data-rest) kann die Beschreibung (aktuellste Version) der Implementierung der REST API eingesehen werden.
 ### 2. Iteration: Konzept REST API
 Der Microservice "DVP" benötigt nur die Get-Methode getDVPs (URI: /dvps) mit der Filterung um Latitude, Longitude und Radius. Die GET-Methode getDVP mit Angabe der Id konnte entfernt werden
 
@@ -137,7 +137,7 @@ Die Änderungen im Eventing wurden im Szenario eingebaut.
 ### 2. Iteration: Implementierung
 Die Umsetzung der API Konzepte im Code wurde für alle Microservices fortgesetzt.
 
-[Hier](Implementierung#spring-data-rest) kann die Beschreibung (aktuellste Version) der Implementierung der REST API eingesehen werden.
+[Hier](spring-data-rest) kann die Beschreibung (aktuellste Version) der Implementierung der REST API eingesehen werden.
 
 ### 0. Iteration: Events
 Die folgenden Events wurden für unsere Subdomäne erörtert:
@@ -177,13 +177,13 @@ Der Bounded Context wurde überarbeitet ([Version 4](2.1-Bounded-Context#version
 
 Ein neues Projekt für die Positions-Historie der DVPs wurde hinzugefügt. Zudem wurde das Prinzip der expliziten Attribute umgesetzt.
 
-[Hier](Implementierung#implementierung-aggregates) kann die Beschreibung (aktuellste Version) der Implementierung der Aggregates eingesehen werden.
+[Hier](Implementierung-aggregates) kann die Beschreibung (aktuellste Version) der Implementierung der Aggregates eingesehen werden.
 
 **Spring Data REST:**
 
 Die Umsetzung der API Konzepte im Code wurde begonnen. Dafür wurde Spring Data Rest in alle Projekte eingebaut. Jeder Service erhielt einen Controller. Zudem wurden die Services in die build.gradle Datei um Bibliotheken erweitert.
 
-[Hier](Implementierung#spring-data-rest) kann die Beschreibung (aktuellste Version) der Implementierung der REST API eingesehen werden.
+[Hier](Spring-data-rest) kann die Beschreibung (aktuellste Version) der Implementierung der REST API eingesehen werden.
 
 ### Überlegung: Mono- vs Multirepository
 Unsere Subdomäne musste die Entscheidung treffen, wie es seine Services aufteilt. Die folgenden Möglichkeiten waren denkbar:
@@ -230,7 +230,7 @@ Der Bounded Context wurde überarbeitet ([Version 2](2.1-Bounded-Context#version
 ### 0. Iteration: Implementierung
 Mit der Implementierung der Mircoservices (Anlaufstelle und UV-Event) wurde begonnen. Auf Basis des Bounded Context wurde eine erste Version des Domain-Layers erstellt. Die Microservices werden in Spring Boot implementiert. Eine Persisitierung der Domänenklassen erfolgt mit JPA Notationen. Implementiert wird in englisch.
 
-[Hier](Implementierung#implementierung-aggregates) kann die Beschreibung (aktuellste Version) der Implementierung der Aggregates eingesehen werden.
+[Hier](Implementierung-aggregates) kann die Beschreibung (aktuellste Version) der Implementierung der Aggregates eingesehen werden.
 ### 0. Iteration: Szenario    
 Das Szenario, für welches unser Team "Ungewöhnliches Verhalten" zuständig ist, haben wir in einer Schritt-für-Schritt Anleitung schriftlich festgehalten:
 - Die MAS drückt den Button auf ihrer Handy-App
