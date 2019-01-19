@@ -9,3 +9,4 @@ Unsere Zusammenfassungen:
 3. [Axel Burghof: Container & Execution Environment](Axel-Burghof-Container-&-Execution-Environment)
 4. [Sebastian Gauder: Transactions between Microservices](Sebastian-Gauder-Transactions-Between-Microservices)
 5. [Schlegel und Hellwig: Micro frontends over UI monoliths](Schlegel-Hellwig-Micro-frontends-over-UI-monoliths)
+6. [Christian Nockemann: Vom Big Ball of Mud zu DDD](Christian-Nockemann-Vom-Big-Ball-of-Mud-zu-DDD)
