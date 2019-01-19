@@ -165,13 +165,13 @@ Fälschlicherweise wurde angenommen, dass die Subdomäne "Draußen-Ortung" die P
 
 Dieser Erkenntnis ergab Änderungen, die unter anderem in den folgenden Iterationen festgehalten werden.
 ### 3. Iteration: Bounded Context
-Der Bounded Context wurde überarbeitet ([Version 4](2.1-Bounded-Context#version-4)):
+Der Bounded Context wurde überarbeitet ([Version 4](Bounded-Context#version-4)):
   - Aggregate zur Speicherung der letzten Positionen aller DVPs hinzugefügt (DVP-Positions-Historie)
   - Service "Hilfebedürftige DVP herausfinden" aufgrund des neuen Aggregates irrelevant. Daher wurde der Service aus dem Bounded Context entfernt.
 ### 1. Iteration: Konzept REST API
   - Neuen Microservice, der eine Historie der DVP Positionen beinhaltet, in REST Konzept integriert
   - Service "Hilfebedürftige DVP herausfinden" aus API Konzept herausgenommen
-  - Zustandsdiagramm basierend auf einem Szenario erstellt ([Zustandsdiagramm einsehen](2.3-Zustandsdiagramm))
+  - Zustandsdiagramm basierend auf einem Szenario erstellt ([Zustandsdiagramm einsehen](Zustandsdiagramm))
 ### 1. Iteration: Implementierung
 **Implementierung Aggregates:**
 
