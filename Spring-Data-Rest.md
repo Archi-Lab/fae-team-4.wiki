@@ -1,20 +1,19 @@
-## Spring Data Rest
 Die bestehenden Microservices wurden um Spring Data Rest erweitert, weshalb den Services die entsprechenden Controller hinzugefügt wurden. Grundlage dazu waren die konzeptuell entwickelten Rest API Definitionen.
 
 Im folgenden wird zunächst das REST Maturity Model und der HAL Browser erläutert, danach wird die Umsetzung von Spring Data Rest in den verschiedenen Projekten erklärt.
 
-### REST Maturity Model
+## REST Maturity Model
 Leonard Richardson analysierte hundert verschiedene Webservice-Designs und unterteilte sie in vier Kategorien. Die Kategorien entschieden, wie sehr die Webservice-Designs REST-konform sind. Dieses Modell der Aufteilung von REST-Diensten zur Identifizierung ihres Reifegrads wird **Richardson Maturity Model** genannt.
 
 Implementiert wird die Subdomäne "Ungewöhnliches Verhalten" nun nach REST Maturity Model Level 3. Um zu verstehen, welche Levels für uns relevant sind und warum, sind hier die Eigenschaften der Level 2 und 3 dargestellt.
 
-#### Level 2 - HTTP verbs
+### Level 2 - HTTP verbs
 Die Dienste der Stufe 2 enthalten zahlreiche URI-adressierbare Ressourcen und nutzen nur URIs und HTTP (nicht HATEOAS). Solche Dienste unterstützen mehrere der HTTP-Verben auf jeder exponierten Ressource - CRUD-Dienste. Hier kann der Zustand der Ressourcen, die typischerweise Geschäftseinheiten darstellen, über das Netzwerk manipuliert werden.
 
-#### Level 3 - Hypermedia controls
+### Level 3 - Hypermedia controls
 Die dritte Stufe nutzt alle drei, d.h. URIs und HTTP und HATEOAS. Dies ist die ausgereifteste Stufe des Richardson-Modells, die eine leichte Auffindbarkeit fördert und es den Antworten mit HATEOAS leicht macht, selbsterklärend zu sein. Der Dienst führt die Verbraucher durch eine Reihe von Ressourcen und verursacht dadurch Übergänge des Anwendungszustands.
 
-### HAL Browser
+## HAL Browser
 Zusätzlich wurde der HAL Browser eingebunden. HAL steht für (JSON) Hypertext Application Language. Es ist ein einfaches Format, das einen konsistenten und einfachen Weg zur Hyperlink-Funktion zwischen den Ressourcen in unserer API bietet. Die Einbindung von HAL in die REST-API macht es für den Benutzer viel besser zugänglich und ist im Wesentlichen selbstdokumentierend.
 Das HAL-Modell beruht auf zwei einfachen Konzepten:
 1. Ressourcen, die
@@ -33,8 +32,7 @@ Der HAL-Browser bietet eine In-Browser-GUI, um die REST-API zu durchlaufen. Eing
 
 Der HAL-Browser gliedert sich in zwei Teile - den Explorer und den Inspektor. Über ihn können neue Teile der API in Bezug auf den aktuellen Endpunkt erkunden werden. Er enthält eine Suchleiste sowie Textfelder, um benutzerdefinierte Auftragsköpfe und Eigenschaften des aktuellen Endpunkts anzuzeigen. </br> Der Inspektor auf der rechten Seite des Browsers enthält die Response Header und Response Body. Diese HAL-Daten stellen die Links und eingebetteten Ressourcen dar. Somit können einfache Anfragen über den HAL-Explorer an die REST-API gesendet werden. Man bekommt den Payload direkt als JSON-Objekt im Inspektor angezeigt und kann daraufhin die Werte überprüfen.
 
-### Implementierung Spring Data Rest
-
+## Implementierung Spring Data Rest
 Springt Data REST generiert automatisch alle HTTP-Methoden zur Umsetzung der CRUD Funktionalität auf Basis der vom Repository genutzten `models`. Wird also keine zusätzliche Logik wie zum Beispiel Zustandsübergänge via REST-API benötigt, können die automatisch generierten Methoden verwendet werden. Dabei ist es auch möglich direkt Beziehungen zwischen verschiedenen Repositories anzugeben. Dazu müssen die `model` Klassen wie im unteren Beispiel miteinander verknüpft werden, z.B. via "one to many"-Beziehung.
 
 ```java
@@ -60,21 +58,21 @@ public class Mitarbeiter {
 Durch die Verknüpfung der Models können für jede Anlaufstelle unter `/anlaufstellen/1/mitarbeiter` die Mitarbeiter abgerufen werden.
 `/mitarbeiter/{mid}/anlaufstelle` liefert die Anlaufstelle zu der ein Mitarbeiter gehört.
 
-#### Projekt DVP
+### Projekt DVP
 Der Service DVP bietet die Möglichkeit über die HTTP-Methode GET mit Filtern (Latitude, Longitude, Radius) alle DVPs zu erhalten, die sich im angegebenen Umkreis um die übergeben Position (GPS-Koordinaten) befinden.
 
-##### Implementierung Filterung  
+#### Implementierung Filterung  
 Für die Filterung werden die gespeicherten Koordinaten einer einzelnen DVP mit den übergebene Koordinaten verglichen. Hierfür wird die [Haversine-Formel](https://en.wikipedia.org/wiki/Haversine_formula) angewandt, mit welcher es möglich ist, den Abstand zwischen zwei Punkten einer Kugel im Hinblick auf ihre Längen- und Breitengrade zu bestimmen. Die Formel wird direkt in der Datenbankabfrage verwendet. Mittels Joins werden alle notwendigen Tabellen verknüpft, um über die gespeicherten Koordinaten der letzten X Minuten die DVP zu ermitteln.
 
-#### Projekt Anlaufstellenservice
+### Projekt Anlaufstellenservice
 
 Der Anlaufstellenservice bietet REST Methoden an, um die bestehenden Anlaufstellen inklusive ihrer Mitarbeiter zu verwalten.
 Da abseits der CRUD-Operationen keine weiteren REST-Methoden benötigt werden, reichen die automatisch Bereitgestellten aus.
 
-#### Projekt UVEreignis
+### Projekt UVEreignis
 Die spezifizierten Methoden können durch die von Spring Data Rest autogenerierten Methoden abgedeckt werden.
 
-##### Implementierung UVEreignis und DvpUve
+#### Implementierung UVEreignis und DvpUve
 
 Um die Ereignisse pro DVP eindeutig zuordnen zu können fand eine fachliche Aufteilung statt. Ein UVE enthält nun eine Liste der DVPs, die UV aufweisen. Für jeden DVP mit UV wird dann ein Event, das DvpUve, gesendet. Hierbei wurde anstatt `@OneToMany` die Annotation `@ElementCollection` verwendet, da es sich um eine  Sammlung von einfachen ValueObjects handelt und keine Sammlung von Entitäten. Das bedeutet auch, dass die Elemente vollständig im Besitz der Entität sind: sie werden geändert, wenn die Entität geändert wird, gelöscht, wenn die Entität gelöscht wird, usw. Sie können keinen eigenen Lebenszyklus haben. <br/>
 UVEreignis/DvpUve mit Sprachnachricht.
@@ -116,5 +114,5 @@ public class Sprachnachricht {
 **Fachliches Problem - Redundanz Sprachnachricht:**
 Momentan wird die Sprachnachricht im UVE und im DVP_UVE gespeichert, da das DVP_UVE die Nachricht enthalten muss, damit diese im Event mitverschickt werden kann. Das ist wichtig für die zu benachrichtigenden Bezugspersonen. Somit wird die Sprachnachricht redundant gehalten. Es gibt auch keine Möglichkeit, die Sprachnachricht nur im DVP_UVE zu speichern, da die Sprachnachricht dann nicht vorhanden wäre, wenn noch kein DVP_UVE existiert. Denn das UVE wird erzeugt sobald die MAS den UVE-Button drückt. Zu diesem Zeitpunkt sind noch keine DVPs ausgewählt, also noch keine DVP_UVEs erstellt, in welchem die Sprachnachricht gespeichert werden könnte. Es müsste also immer vorausgesetzt werden, dass vor dem Aufnehmen der Sprachnachricht die DVPs ausgewählt würden. Dies würde einen zusätzlich "Klick" erfordern und somit Zeit und Geduld kosten. Die Nutzererfahrung wäre also negativ beeinträchtigt.
 
-##### Implementierung des REST-Controllers
+#### Implementierung des REST-Controllers
 TBD: Jann
