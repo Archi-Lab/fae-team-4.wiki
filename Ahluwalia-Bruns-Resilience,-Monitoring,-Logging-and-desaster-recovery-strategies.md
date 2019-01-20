@@ -2,7 +2,7 @@
 
 Die größte Belastung für Software sind Veränderungen. Fehler sind dabei unvermeindlich.
 
-Beim Resilience Engineering wird versucht bestmöglich zu scheitern, d.h. mit so wenigen Auswirkungen für das aktive System wie möglich.
+Beim Resilience Engineering wird versucht, bestmöglich zu scheitern, d.h. mit so wenigen Auswirkungen für das aktive System wie möglich.
 
 ## Failures, safety measures and good practices
 
@@ -66,7 +66,7 @@ Es ist sehr wichtig zu wissen, was in seiner Anwendung passiert. Wenn ein Fehler
     * Telefon
     * ...
   * Wichtig: angemessene Bedingungen und Schwellenwerte definieren
-  <br/> -> bei zu vielen unkritischen Miteilungen, die die Gefahr, dass die Wichtigen schließlich ignoriert werden
+  <br/> -> bei zu vielen unkritischen Miteilungen, besteht die Gefahr, dass die Wichtigen schließlich ignoriert werden
 
 ## Disaster recovery strategies
 
@@ -85,11 +85,11 @@ Nach dem Motto "Stuff happens, deal with it", sollten Maßnahmen definiert sein,
 
 Folgende Strategien sind möglich:
 1. Rollback
-  * zurück zu einer früheren Version, die fehlerfrei gewesen ist
-  <br/> -> Idealerweise ist dies mit nur einem "Klick" umsetzbar
-  * Möglichkeiten: Blue-Green Deployment, Kubernetes Deployment, custom automated Deployment
+   * zurück zu einer früheren Version, die fehlerfrei gewesen ist
+   <br/> -> Idealerweise ist dies mit nur einem "Klick" umsetzbar
+   * Möglichkeiten: Blue-Green Deployment, Kubernetes Deployment, custom automated Deployment
 2. Forward Fix
-  * Wie schnell ist der Weg bis zur Production
+   * Wie schnell ist der Weg bis zur Production
 3. Eskalation
-  * bei zum Beispiel einem Hacker-Angriff muss in dem disaster recovery plan genau festgehalten sein, welche Schritte nach einander durchgeführt werden müssen
-  * = letzter Plan
+   * bei zum Beispiel einem Hacker-Angriff muss in dem disaster recovery plan genau festgehalten sein, welche Schritte nach einander durchgeführt werden müssen
+   * = letzter Plan
