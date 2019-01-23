@@ -114,5 +114,7 @@ public class Sprachnachricht {
 **Fachliches Problem - Redundanz Sprachnachricht:**
 Momentan wird die Sprachnachricht im UVE und im DVP_UVE gespeichert, da das DVP_UVE die Nachricht enthalten muss, damit diese im Event mitverschickt werden kann. Das ist wichtig für die zu benachrichtigenden Bezugspersonen. Somit wird die Sprachnachricht redundant gehalten. Es gibt auch keine Möglichkeit, die Sprachnachricht nur im DVP_UVE zu speichern, da die Sprachnachricht dann nicht vorhanden wäre, wenn noch kein DVP_UVE existiert. Denn das UVE wird erzeugt sobald die MAS den UVE-Button drückt. Zu diesem Zeitpunkt sind noch keine DVPs ausgewählt, also noch keine DVP_UVEs erstellt, in welchem die Sprachnachricht gespeichert werden könnte. Es müsste also immer vorausgesetzt werden, dass vor dem Aufnehmen der Sprachnachricht die DVPs ausgewählt würden. Dies würde einen zusätzlich "Klick" erfordern und somit Zeit und Geduld kosten. Die Nutzererfahrung wäre also negativ beeinträchtigt.
 
+TBD Selina??? Für welche "Lösung" haben wir uns nun entschieden?
+
 #### Implementierung des REST-Controllers
 TBD: Jann
