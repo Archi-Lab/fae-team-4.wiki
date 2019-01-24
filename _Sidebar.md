@@ -2,7 +2,7 @@
 2. [Microservices](Microservices)
     1. [DVP](DVP-(Demenziell-Veränderte-Person))
     2. [Anlaufstellen](AS-(Anlaufstellen))
-    3. [UV-Ereigbnis](UVE-(Ungewöhnliches-Verhalten-Ereignis))
+    3. [UV-Ereignis](UVE-(Ungewöhnliches-Verhalten-Ereignis))
 3. [Gastvorträge](Gastvorträge)
     1. [Oliver Drotbohm](Oliver-Drotbohm-REST-Beyond-the-Obvious)
     2. [Ansgar Brauner](Ansgar-Brauner-Microservice-Migration-in-a-Brownfield)
