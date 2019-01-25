@@ -1,8 +1,22 @@
 ## 01.02.2019
 
-## 26.01.2019
+## 25.01.2019
+### 2. Iteration Konzept UI
+Der Vortrag von Christian Fröhlingadorf hat viele neue Erkenntnisse bzgl. der UI ergeben ([Vortragszusammenfassung einsehen](Christian-Fröhlingsdorf-Challenges-in-the-Field-of-Dynamic-UI-Composition-for-Microservices)).
+<br/> Das Konzept unserer UI bleibt dennoch bestehen.
+ <br/><br/>[Hier](Konzept-UI#das-dual-uv-ui) kann das UI-Konzept unserer Subdomäne eingesehen werden.
 
-## 19.01.2019
+## 18.01.2019
+### 1. Iteration Konzept UI
+Die einzelnen UI-Komponenten wurden anhand von verschiedenen Szenarios herausgestellt.
+<br/>Diese Darstellung ergänzt nun die bereits erstellten Wireframes.    
+<br/>Das UI-Konzept der Subdomäne "Ungewöhnliches Verhalten" kann [hier](Konzept-UI#das-dual-uv-ui) eingesehen werden.
+
+### 5. Iteration: Bounded Context
+TBD
+
+### 2. Iteration: Szenario
+TBD -> Sprachnachricht Änderung
 
 ## 11.01.2019
 ### Überlegung: gut strukturierter Monolith vs Mircoservices
@@ -10,8 +24,9 @@ TBD
 
 ## 21.12.2018
 ### 0. Iteration Konzept UI
-Die Subdomäne "Ungewöhnliches Verhalten" hat sich für den Einsatz von einem Little Ui entschieden.
-Die Begründung für diese Entscheidung kann [hier](Konzept-UI#das-dual-uv-ui) nachgelesen werden.
+Die Subdomäne "Ungewöhnliches Verhalten" hat sich für die Umsetzung der MAS-App für eine von anderen Microservices unabhängige Anwendung entschieden.
+<br/><br/>Die AS-Admin-Anwendung kann in einem Micro-Frontend realisiert werden. Die Microservices der anderen Subdomänen benötigen auch Admin-Funktionen. Zum Beispiel in einer gemeinsamen SPA könnten diese zur Verfügung gestellt werden.
+<br/><br/>Die Begründung für diese Entscheidungen kann [hier](Konzept-UI#das-dual-uv-ui) nachgelesen werden.
 
 ## 14.12.2018
 ### 0. Iteration: Fachliche Änderungen
