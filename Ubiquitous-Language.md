@@ -27,3 +27,8 @@
 * DVP-Service
 * Events?
 * Filterung?
+* MAS-App
+* AS-Admin
+* 
+
+## Aufteilung der Tabelle in Personen, Events...etc.???????

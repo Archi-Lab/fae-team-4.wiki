@@ -66,5 +66,5 @@ Welche Methoden wollen/müssen/sollten wir anbieten?
 7. PUT/PATCH DvpUve in UVE ? Was nun? Put oder Patch?
 8. PUT/PATCH DvpUve status ? Was nun? Put oder Patch?
 9. POST Sprachnachricht hinzufügen
-10. GET Sprachnachricht abrufen
+10. GET Sprachnachricht abrufen ? aus DvpUve?
 11. GET Dankenachricht abrufen &rarr; brauchen wir das? Wenn keine DN, dann leer   
