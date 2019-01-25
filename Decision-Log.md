@@ -1,10 +1,17 @@
-## 21.12.2018
-### 0. Iteration UI
+## 01.02.2019
+
+## 26.01.2019
+
+## 19.01.2019
+
+## 11.01.2019
+### Überlegung: gut strukturierter Monolith vs Mircoservices
 TBD
 
-### 5. Iteration Implementierung
-**Kafka Implementierung**
-TBD
+## 21.12.2018
+### 0. Iteration Konzept UI
+Die Subdomäne "Ungewöhnliches Verhalten" hat sich für den Einsatz von einem Little Ui entschieden.
+Die Begründung für diese Entscheidung kann [hier](Konzept-UI#das-dual-uv-ui) nachgelesen werden.
 
 ## 14.12.2018
 ### 0. Iteration: Fachliche Änderungen
@@ -53,7 +60,7 @@ Fälschlicherweise wurde angenommen, dass die Events der Draußen-Ortung neben d
 
 Dieser Erkenntnis ergab Änderungen, die unter anderem in den folgenden Iterationen festgehalten werden.
 
-### 2. Iteration: Events
+### 2. Iteration: Konzept Events
 **Event: DVP geändert**
 
 Neben den bereits herausgearbeiteten Events, muss die Subdomäne "Ungewöhnliches Verhalten" auch auf das Event "DVP geändert" hören, welches immer dann von der Subdomäne "dementiell veränderte Person" geworfen wird, wenn sich Daten einer DVP geändert haben. Dabei interessiert sich unsere Subdomäne für Änderungen der Attribute TrackerId und BildUrl.
@@ -106,7 +113,7 @@ Das DVP-Model erhält zusätzlich die folgenden zwei Attribute:
 <br/>Das Vorgehen dabei (aktuellste Version) kann [hier](Postgres-Datenbank) eingesehen werden.
 
 
-**Eventing mit Apache Kafka**
+**Kafka Implementierung***
 <br/>Die Umsetzung des Eventings im Code wurde begonnen. Implementiert werden die entsprechenden Comsumer und Producer mithilfe von Apache Kafka.
 <br/>[Hier](Implementierung-eventing) kann die Beschreibung (aktuellste Version) der Implementierung der Event-Schnittstelle eingesehen werden.
 
@@ -119,7 +126,7 @@ Zusätzlich wurde die Umsetzung der API Konzepte vollendet. [Hier](Spring-data-r
 Der Microservice "DVP" benötigt nur die Get-Methode getDVPs (URI: /dvps) mit der Filterung um Latitude, Longitude und Radius. Die GET-Methode getDVP mit Angabe der Id konnte entfernt werden
 
 [Hier](Konzept-REST-APIs) kann die aktuellste Version des REST API Konzepts eingesehen werden.
-### 1. Iteration: Events
+### 1. Iteration: Konzept Events
 Die Event-Schnittstelle zwischen unserer Subdomäne und der Subdomäne "Behebung einer Notlage" wurde mit Anwesenheit beider Teams definiert. Dabei ist eine Customer-Supplier-Beziehung mit starker fachlicher Trennung entstanden.
 
 ![Events](images/Events.png)
@@ -134,12 +141,7 @@ Die Änderungen im Eventing wurden im Szenario eingebaut.
 [Hier](https://github.com/Archi-Lab/fae-team-4/wiki#szenario) kann das aktuellste Szenario eingesehen werden.
 
 ## 16.11.2018
-### 2. Iteration: Implementierung
-Die Umsetzung der API Konzepte im Code wurde für alle Microservices fortgesetzt.
-
-[Hier](spring-data-rest) kann die Beschreibung (aktuellste Version) der Implementierung der REST API eingesehen werden.
-
-### 0. Iteration: Events
+### 0. Iteration: Konzept Events
 Die folgenden Events wurden für unsere Subdomäne erörtert:
 - Subdomäne "UV" hört auf Positions-Events der Draußen-Ortung. Daraufhin wird die Positionsänderung für den entsprechenden DVP in der Historie gespeichert.
 - Subdomäne "UV" schmeißt UVE-Event
