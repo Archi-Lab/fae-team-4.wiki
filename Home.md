@@ -40,7 +40,7 @@ BP möchte nach Empfang des UVEs die SN der MAS abhören, um Informationen zum U
 8. MAS Danke-Nachricht (DN) senden: <br/>
 BP möchte der MAS eine DN an die MAS senden, um sich bei ihr für das melden des UVs zu bedanken.
 9. DN abrufen: <br/>
-MAS möchte Dankenachricht abrufen, um Informationen zum Erfolg Ihrer Meldung zu bekommen. 
+MAS möchte Dankenachricht abrufen, um Informationen zum Erfolg Ihrer Meldung zu bekommen.
 
 ## Szenario:
 
@@ -54,11 +54,12 @@ MAS möchte Dankenachricht abrufen, um Informationen zum Erfolg Ihrer Meldung zu
 ### Technische Sicht
 1. Die MAS drückt den Button auf ihrer Handy-App
 2. Eine Liste aller DVPs, die sich innerhalb der letzten Minute im Umkreis der Anlaufstelle befunden haben, wird zusammengestellt (Potentielle DVPs)
+2. a Wenn die p-DVP Liste leer ist, bekommt die MAS eine Mitteilung angezeigt, dass sich zurzeit keine DVP in der Nähe der AS aufhält.
 3.	Die Bilder der potentiellen DVPs werden von der Subdomäne “DVP” angefordert
 4. 	Der MAS werden die Bilder der potentiellen DVPs wenn vorhanden angezeigt, sonst gibt es ein Standard-Benutzerbild, welches über das Geschlecht der DVP informiert. Die MAS wählt die Bilder (0 bis n) aus, die augenscheinlich die verwirrte DVP darstellen könnte(n)
-5.	Ausgewählte DVPs werden in einer Liste zusammengefasst (hilfsbedürftigen DVPs).
-6.	Für die p-DVPs und die h-DVPs werden DVP_UVEs (ValueObjects) im UVE angelegt bzw wieder gelöscht.
-7.	Eine Sprachnachricht kann optional von der MAS aufgenommen werden. MAS bestätigt die Auswahl und versendet somit das UV-Ereignis.
-8.	Pro hilfsbedürftigen DVPs wird gemeinsam mit der Sprachnachricht ein DVP_UVE (Event) an die Subdomäne “Behebung einer Notlage” versandt.
+5.	Eine Sprachnachricht kann optional von der MAS aufgenommen werden.
+6.	Ausgewählte DVPs werden in einer Liste zusammengefasst (hilfsbedürftigen DVPs). Für die p-DVPs und die h-DVPs werden DVP_UVEs (ValueObjects) im UVE angelegt bzw wieder gelöscht.
+7.	MAS bestätigt die Auswahl und versendet somit das UV-Ereignis.
+8.	Pro hilfsbedürftigen DVP, also pro DVP-UVE, wird gemeinsam mit der Sprachnachricht ein DVP_UVE (Event) an die Subdomäne “Behebung einer Notlage” versandt.
 9.	Die Subdomäne "Behebung einer Notlage" schickt ein Notlage-behoben-Event (NB-Event), sobald die entsprechende(n) Bezugsperson(en) informiert wurde(n).
 10. Daraufhin wird eine generische Danke-Nachricht an die MAS gesendet.
