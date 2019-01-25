@@ -9,7 +9,7 @@ Es gibt mehrere Möglichkeiten das UI zu gestalten. Dabei muss die Entscheidung 
 Es gibt nur ein UI für alle Mircoservices. Decomposed UI: Jeder Microservice nutzt einen Teil des Frontends.
 
 **Micro Frontends**
-Jeder Microservices besitzt seine eigene UI. Die UIs werden durch eine technische Schnittstelle vereint.
+Für jede UI-Komponente gibt es ein Micro-Frontend. Die UI-Komponenten werden dann durch eine technische Schnittstelle vereint. So kann jeder Microservice"zusammengebaut" werden. 
 
 **Little Frontends**
 Es gibt mehrere UIs, aber weniger als es Microservices gibt. Shared UI: Teile der UI einzelner Microservices werden in Gesamt-UI verwendet (Warenkorb-Widget bspw.).
