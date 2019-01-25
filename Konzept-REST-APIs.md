@@ -48,7 +48,6 @@ Zu einem UV-Ereignis müssen zusätzlich die Danke-Nachrichten gepflegt werden. 
 | POST   	| /uvereignisse                   	| Erstelle UV-Ereignis                                	| Anlaufstelle 	|                                                         	|
 | GET    	| /uvereignisse/{eId}             	| Rufe UV-Ereignis ab                                 	|                               	| UVEreignis { Anlaufstelle, Sprachnachricht, Status, List&lt;DvpUve> } 	|
 | PATCH/PUT    	| /uvereignisse/{eId}             	| Bearbeite UV-Ereignis                               	| List&lt;DvpUve>                         	|                                     
-| PUT    	| /uvereignisse/{eId}/senden             	| Markiere UV-Ereignis zum Senden (weg?)                              	| DVPid                         	|                                                         	|
 | PUT    	| /uvereignisse/{eId}/updateStatus             	| Aktualisiere Status                              	| List&lt;DvpUve>                         	|                                                         	|
 | DELETE 	| /uvereignisse/{eId}                   	| Lösche UV-Ereignis                                  	|                               	|                                                         	|
 | POST    	| /uvereignisse/{eId}/sprachnachricht 	| Erstelle Sprachnachricht für UV-Ereignis  | |                                                                  	| GET    	| /uvereignisse/{eId}/sprachnachricht/{sId} 	| Rufe Sprachnachricht ab                             	|                               	|          Sprachnachricht                                	|
@@ -56,15 +55,16 @@ Zu einem UV-Ereignis müssen zusätzlich die Danke-Nachrichten gepflegt werden. 
 | GET    	| /uvereignisse/{eId}/danke/{dId} 	| Rufe Danke-Nachricht ab (sinnvoll?)                           	|                               	| Dankenachricht                                          	|
 | GET    	| /uvereignisse/{eId}/danke       	| Rufe alle Danke-Nachrichten eines UV-Ereignisses ab (gibt nur eine?) 	|   
 
+Welche Methoden wollen/müssen/sollten wir anbieten?
 
 1. GET für UvEreignisse
 2. GET, POST für spezielles UVE
-3. PATCH/PUT für UVE(id) &rarr; Bearbeiten, aber was?
-4. PATCH/PUT für UVE(id) updateStatus für Statusänderung
+3. PATCH/PUT für UVE(id) &rarr; Bearbeiten, aber was? Wieso steht da List-DvpUve?
+4. PATCH/PUT für UVE(id) updateStatus für Statusänderung ? Was nun? Put oder Patch?
 5. GET für UVE(id)status Status abrufen
 6. GET für DvpUves in einem UVE ???
-7. PUT/PATCH DvpUve in UVE
-8. PUT/PATCH DvpUve status ?
+7. PUT/PATCH DvpUve in UVE ? Was nun? Put oder Patch?
+8. PUT/PATCH DvpUve status ? Was nun? Put oder Patch?
 9. POST Sprachnachricht hinzufügen
-10. GET Sprachnachricht abrufen
-11. GET Dankenachricht abrufen  
+10. GET Sprachnachricht abrufen ? aus DvpUve?
+11. GET Dankenachricht abrufen &rarr; brauchen wir das? Wenn keine DN, dann leer   

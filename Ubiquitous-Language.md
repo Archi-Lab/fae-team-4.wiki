@@ -21,3 +21,14 @@
 | UV-DVP | Ungewöhnliches Verhalten DVP | Eine dementiell veränderte Person, die ungewöhnliches Verhalten zeigt.
 | NB-Event | Notlage behoben-Event | Das Event, welches anzeigt, dass eine Notlage (nach einem UVE-Event) behoben wurde.
 |
+
+* UVE-Service
+* AS-Service
+* DVP-Service
+* Events?
+* Filterung?
+* MAS-App
+* AS-Admin
+* 
+
+## Aufteilung der Tabelle in Personen, Events...etc.???????
