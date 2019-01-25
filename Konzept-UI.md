@@ -22,8 +22,8 @@ In unserer Subdomäne müssen wir für den Administrator einer Anlaufstelle (z.B
 &rarr; Fachliche Klärung notwendig!
 
 Das bedeutet, dass wir aufgrund der initialen Anforderungen für die MAS eine Handy-App zur Verfügung stellen müssen, damit sie ein UV melden können. Außerdem brauchen wir ein UI für die AS-Administratoren, damit diese ihre eigene AS mit ihren MAS verwalten können.
-**Ziel A**: Ungewöhnliches Verhalten von DVPs schnellstmöglich der entsprechenden Bezugsperson zu melden.
-**Ziel B**: AS mit MAS verwalten
+* **Ziel A**: Ungewöhnliches Verhalten von DVPs schnellstmöglich der entsprechenden Bezugsperson zu melden.
+* **Ziel B**: AS mit MAS verwalten
 
 ### Umsetzung
 
@@ -31,7 +31,7 @@ Die MAS-App, also die Anwendung für das Melden eines UVs durch eine MAS, steht 
 &rarr; Das heißt die MAS-App hat in erster Instanz ein eigenes UI, jedoch wäre es im Hinblick auf die weitere Entwicklung sinnvoll **Micro-Frontends** (oder je nach Fachlichkeit auch ein Little-Frontend) anzubieten, damit diese für andere Microservices wiederverwendbar wären.
 
 Die AS-Admin-Anwendung, um AS und MAS zu verwalten, könnte durchaus in einem Micro-Frontend realisiert werden, da auch Microservices anderer Subdomänen Admin-Funktionen benötigen. Hier könnte man verschiedene verwaltende UI-Komponenten zur Verfügung stellen. Für die Administrator-Funktionen wäre außerdem eine Web-App z.B. als SPA (Single Page Application) sinnvoll, da Dateneingaben dort einfacher zu realisieren sind. Diese kann jedoch auch responsive für ein Smartphone designed werden und wäre auch für andere Microservices der anderen Subdomänen nutzbar.</br>
-&rarr; Somit ist ein Micro-Frontend hier sinnvoll
+&rarr; Somit ist ein **Micro-Frontend** hier sinnvoll
 
 Wichtig hierbei ist, dass beide Anwendungen eine Login-Funktion benötigen. Hierfür wäre ein übergreifendes Micro-Frontend denkbar. Das bedeutet, dass auch Microservices anderer Subdomänen dieses Login-UI wiederverwenden könnten. Die Funktionen würden dann entsprechend der Rolle des Accounts, mit dem sich der Nutzer einloggt, zur Verfügung gestellt werden. Beispiel: Der Filialleiter einer Bäckerei möchte die Bäckerei (AS) verwalten. Gleichzeitig möchte er aber während seiner Schicht ein UV melden können (als MAS). Entsprechend müssten seinem Account die Rolle des AS-Admins und die einer MAS zugeordnet werden, damit ihm diese Funktionen zur Verfügung gestellt werden könnten. </br>
 Diesen Rollensystem könnte auch für weitere Admin-Rollen oder zB für die Rolle der Bezugsperson sinnvoll sein.
@@ -39,7 +39,7 @@ Diesen Rollensystem könnte auch für weitere Admin-Rollen oder zB für die Roll
 
 ### Funktionen
 
-**MAS**
+#### MAS
 * UV melden
 * DVPs auswählen
 * Sprachnachricht aufnehmen
@@ -49,7 +49,7 @@ Diesen Rollensystem könnte auch für weitere Admin-Rollen oder zB für die Roll
 * Versendetes UVE widerrufen???
 * Dankenachricht empfangen/ansehen
 
-**AS-Admin**
+#### AS-Admin
 * AS Daten bearbeiten
 * MAS hinzufügen
 * MAS bearbeiten
@@ -57,12 +57,12 @@ Diesen Rollensystem könnte auch für weitere Admin-Rollen oder zB für die Roll
 * MAS sperren?
 * Administrator-Rollen zuteilen? (zB bei Übernahme durch Sohn)
 
-AS Daten
+**AS Daten**
 * Name
 * Gewerbeart/Branche (evtl. wichtig für BP, um AS zu finden)
 * Adresse &rarr; bei Umzug schon vorher neue Adresse für das Umzugsdatum definieren
 
-MAS Daten
+**MAS Daten**
 * Vorname
 * Nachname
 * beschäftigt von-bis (um Zugang zur App für diese Zeit zu ermöglichen)
