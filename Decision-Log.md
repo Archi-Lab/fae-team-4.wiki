@@ -2,7 +2,7 @@
 
 ## 25.01.2019
 ### 2. Iteration Konzept UI
-Der Vortrag von Christian Fröhlingadorf hat viele neue Erkenntnisse bzgl. der UI ergeben ([Vortragszusammenfassung einsehen](Christian-Fröhlingsdorf-Challenges-in-the-Field-of-Dynamic-UI-Composition-for-Microservices)).
+Der Vortrag von Christian Fröhlingsdorf hat viele neue Erkenntnisse bzgl. der UI ergeben ([Vortragszusammenfassung einsehen](Christian-Fröhlingsdorf-Challenges-in-the-Field-of-Dynamic-UI-Composition-for-Microservices)).
 <br/> Das Konzept unserer UI bleibt dennoch bestehen.
  <br/><br/>[Hier](Konzept-UI#das-dual-uv-ui) kann das UI-Konzept unserer Subdomäne eingesehen werden.
 
@@ -15,18 +15,19 @@ Die einzelnen UI-Komponenten wurden anhand von verschiedenen Szenarios herausges
 ### 5. Iteration: Bounded Context
 TBD
 
-### 2. Iteration: Szenario
-TBD -> Sprachnachricht Änderung
-
 ## 11.01.2019
 ### Überlegung: gut strukturierter Monolith vs Mircoservices
-TBD
+Die Subdomäne "Ungewöhnliches Verhalten" ist zu dem Ergebnis gekommen, dass der Einsatz von Microservices für das Hochschulmodul besser geeignet ist als ein Monolith.
+<br/> Microservices bieten viele Vorteile. Das Modul "Fachspezifischer Architekturentwurf" bietet eine gute Möglichkeit die Umsetzung von Microservices einmal auszuprobieren, da die Studierenden bis jetzt im Hochschulalltag nur Erfahrungen mit Monolithen sammeln konnten.
+<br/><br/>
+Die Entscheidung, ob das gesamte Projekt "GPS Schuhsohle" als Monotlith implementiert werden soll, ist eine strategische Entscheidung. Alle Teams müssen dies gemeinsam entscheiden.
+<br/> Fällt die strategische Entscheidung auf Mircoservices, kann jedes Team für die eigene Subdomäne entscheiden, ob es diese als Monolithen oder als Microservice umsetzen möchte. Dies ist eine taktische Entscheidung.
+<br/><br/>Die ausführliche Begründung für diese Entscheidungen kann [hier](Christian-Nockemann-Vom-Big-Ball-of-Mud-zu-DDD#strukturierter-monolith-oder-microservices) eingesehen werden.
 
 ## 21.12.2018
 ### 0. Iteration Konzept UI
-Die Subdomäne "Ungewöhnliches Verhalten" hat sich für die Umsetzung der MAS-App für eine von anderen Microservices unabhängige Anwendung entschieden.
-<br/><br/>Die AS-Admin-Anwendung kann in einem Micro-Frontend realisiert werden. Die Microservices der anderen Subdomänen benötigen auch Admin-Funktionen. Zum Beispiel in einer gemeinsamen SPA könnten diese zur Verfügung gestellt werden.
-<br/><br/>Die Begründung für diese Entscheidungen kann [hier](Konzept-UI#das-dual-uv-ui) nachgelesen werden.
+Die Subdomäne "Ungewöhnliches Verhalten" hat sich für den Einsatz von Micro-Frontends entschieden.
+<br/><br/>Die Begründung für diese Entscheidung kann [hier](Konzept-UI#das-dual-uv-ui) nachgelesen werden.
 
 ## 14.12.2018
 ### 0. Iteration: Fachliche Änderungen
@@ -96,6 +97,12 @@ Der Bounded Context wurde überarbeitet ([Version 5](Bounded-Context#version-5))
 * Änderung der Struktur des Aggregates UV-Ereignis: DVP-UVE Liste mit DVP und Sprachnachricht, nicht mehr DVP Liste
 * Schnittstelle zur Subdomäne "Behebung einer Notlage": nun über DVP-UVE und nicht mehr über UVE
 
+### 2. Iteration: Szenario  
+Aufgrund der Anpassungen am UVEreignis musste das Szenario angepasst werden.
+<br/> Die Speicherung der hilfbedürftigen DVPs in DVP_UVEreignisse wurde hinzugefügt.
+<br/>
+[Hier](https://github.com/Archi-Lab/fae-team-4/wiki#technische-sicht) kann die aktuellste Version des Szenarios eingesehen werden.
+
 ### 3. Iteration: Konzept REST API
 Aufgrund der Anpassungen am UVEreignis musste das Konzept der REST API angepasst werden.
 --> TBD
@@ -131,6 +138,7 @@ Das DVP-Model erhält zusätzlich die folgenden zwei Attribute:
 **Kafka Implementierung***
 <br/>Die Umsetzung des Eventings im Code wurde begonnen. Implementiert werden die entsprechenden Comsumer und Producer mithilfe von Apache Kafka.
 <br/>[Hier](Implementierung-eventing) kann die Beschreibung (aktuellste Version) der Implementierung der Event-Schnittstelle eingesehen werden.
+
 
 ## 30.11.2018
 ### 3. Iteration: Implementierung
