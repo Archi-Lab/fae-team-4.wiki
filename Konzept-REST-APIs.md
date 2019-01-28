@@ -42,29 +42,23 @@ Das UVE enthält eine Liste (Potentielle DVP Liste) mit den potentiell hilfsbed�
 
 Zu einem UV-Ereignis müssen zusätzlich die Danke-Nachrichten gepflegt werden. Das bedeutet, dass eine Danke-Nachricht für eine Anlaufstelle zum UV-Ereignis hinzugefügt werden kann. Alle Danke-Nachrichten bzw. eine spezielle Danke-Nachricht eines UV-Ereignisses ist abrufbar.  
 
-| Method 	| URI                             	| Action                                              	| Request                       	| Response                                                	|
-|--------	|---------------------------------	|-----------------------------------------------------	|-------------------------------	|---------------------------------------------------------	|
-| GET    	| /uvereignisse                   	| Rufe UV-Ereignisse ab                               	|                               	| List&lt;UVEreignis>                                        	|
-| POST   	| /uvereignisse                   	| Erstelle UV-Ereignis                                	| Anlaufstelle 	|                                                         	|
-| GET    	| /uvereignisse/{eId}             	| Rufe UV-Ereignis ab                                 	|                               	| UVEreignis { Anlaufstelle, Sprachnachricht, Status, List&lt;DvpUve> } 	|
-| PATCH/PUT    	| /uvereignisse/{eId}             	| Bearbeite UV-Ereignis                               	| List&lt;DvpUve>                         	|                                     
-| PUT    	| /uvereignisse/{eId}/updateStatus             	| Aktualisiere Status                              	| List&lt;DvpUve>                         	|                                                         	|
-| DELETE 	| /uvereignisse/{eId}                   	| Lösche UV-Ereignis                                  	|                               	|                                                         	|
-| POST    	| /uvereignisse/{eId}/sprachnachricht 	| Erstelle Sprachnachricht für UV-Ereignis  | |                                                                  	| GET    	| /uvereignisse/{eId}/sprachnachricht/{sId} 	| Rufe Sprachnachricht ab                             	|                               	|          Sprachnachricht                                	|
-| POST   	| /uvereignisse/{eId}/danke       	| Erstelle Danke-Nachricht (sinnvoll?)                            	|                               	|                                                         	|
-| GET    	| /uvereignisse/{eId}/danke/{dId} 	| Rufe Danke-Nachricht ab (sinnvoll?)                           	|                               	| Dankenachricht                                          	|
-| GET    	| /uvereignisse/{eId}/danke       	| Rufe alle Danke-Nachrichten eines UV-Ereignisses ab (gibt nur eine?) 	|   
+| Method 	| URI                                 	      | Action                                  | Request                       	| Response                                          |
+|--------	|-------------------------------------------	|---------------------------------------	|-------------------------------	|---------------------------------------------------|
+| GET    	| /uvereignisse                             	| Rufe UV-Ereignisse ab                   |                               	| List&lt;UVEreignis>                              	|
+| POST   	| /uvereignisse                             	| Erstelle UV-Ereignis                    | Anlaufstelle 	                  |                                                   |
+| GET    	| /uvereignisse/{eId}                       	| Rufe UV-Ereignis ab                    	|                               	| UVEreignis { Anlaufstelle, Sprachnachricht, Status, List&lt;DvpUve> } 	|
+| PATCH/PUT  | /uvereignisse/{eId}                    	| Bearbeite UV-Ereignis                   | List&lt;DvpUve>                 |                                                   |
+| DELETE 	| /uvereignisse/{eId}                       	| Lösche UV-Ereignis                     	|                               	|                                                  	|
+| PATCH  	| /uvereignisse/{eId}/updateStatus            | Aktualisiere Status (nötig?)           	| List&lt;DvpUve>                 |                                                  	|
+| GET    	| /uvereignisse/{eId}/sprachnachricht/{sId} 	| Rufe Sprachnachricht ab               	|                               	| Sprachnachricht                                 	|
+| POST    | /uvereignisse/{eId}/sprachnachricht       	| Erstelle Sprachnachricht für UV-Ereignis  |                               |                                                   |
+| GET    	| /uvereignisse/{eId}/dvpuve                	| Rufe DvpUves ab                       	|                               	| List&lt;DvpUve>                                 	|
+| POST   	| /uvereignisse/{eId}/dvpuve                	| Erstelle DvpUves                       	|                               	|                                                 	|
+| GET    	| /uvereignisse/{eId}/dvpuve/{dId}            | Rufe DvpUve ab                        	|                               	| DvpUve { dvPerson, Sprachnachricht, Status }     	|
+| PATCH 	| /uvereignisse/{eId}/dvpuve/{dId}            | Füge DvpUve hinzu (nötig?)             	|                               	|                                                 	|
+| PATCH  	| /uvereignisse/{eId}/dvpuve/{dId}/status    	| Aktualisiere Status (nötig?)           	|                               	| List&lt;DvpUve>                                 	|
 
-Welche Methoden wollen/müssen/sollten wir anbieten?
+### Welche Methoden wollen/müssen/sollten wir anbieten? &#x1F34E;
 
-1. GET für UvEreignisse
-2. GET, POST für spezielles UVE
-3. PATCH/PUT für UVE(id) &rarr; Bearbeiten, aber was? Wieso steht da List-DvpUve?
-4. PATCH/PUT für UVE(id) updateStatus für Statusänderung ? Was nun? Put oder Patch?
-5. GET für UVE(id)status Status abrufen
-6. GET für DvpUves in einem UVE ???
-7. PUT/PATCH DvpUve in UVE ? Was nun? Put oder Patch?
-8. PUT/PATCH DvpUve status ? Was nun? Put oder Patch?
-9. POST Sprachnachricht hinzufügen
-10. GET Sprachnachricht abrufen ? aus DvpUve?
-11. GET Dankenachricht abrufen &rarr; brauchen wir das? Wenn keine DN, dann leer   
+* GET für UVE(id)status -- Status abrufen extra oder einfach über ganzen Payload?
+* Wo wird generische Dankenachricht erstellt? Sendet der UVE-Service ein Event, wenn Status "behoben" erreicht, auf welches der AS-Service hört, damit DN für MAS generiert wird?
