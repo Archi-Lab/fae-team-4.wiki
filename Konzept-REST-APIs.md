@@ -36,11 +36,9 @@ Optional kann ein Filter verwendet werden, durch welchen nur DVPs an der überge
 | radius | long | Umkreis |
 
 ## UV-Ereignis
-Die UV-Ereignisse müssen verwaltet werden. Daher muss es möglich sein, ein UV-Ereignis zu erstellen, zu bearbeiten und zu löschen, sowie eine Sprachnachricht hinzuzufügen und das Event zum Senden zu markieren. Alle UV-Ereignisse bzw. ein spezielles UV-Ereignis ist abrufbar.
+Die UV-Ereignisse müssen verwaltet werden. Daher muss es möglich sein, ein UV-Ereignis zu erstellen, zu bearbeiten und zu löschen, sowie eine Sprachnachricht hinzuzufügen und den Status zu aktualisieren. Alle UV-Ereignisse bzw. ein spezielles UV-Ereignis ist abrufbar.
 
-Das UVE enthält eine Liste (Potentielle DVP Liste) mit den potentiell hilfsbedürftigen DVPs. Diese Liste wird durch den MAS gefiltert, indem dieser die Bilder auswählt (0 bis n Bilder), die die hilfsbedürftige Person darstellen könnte. Durch die Filterung wird die Hilfsbeduerftige DVP Liste erstellt. Diese Liste wird mit dem UV-Ereignis an die Subdomäne "Behebung einer Notlage" übergeben, sodass die zuständige(n) Bezugsperson(en) informiert werden können.
-
-Zu einem UV-Ereignis müssen zusätzlich die Danke-Nachrichten gepflegt werden. Das bedeutet, dass eine Danke-Nachricht für eine Anlaufstelle zum UV-Ereignis hinzugefügt werden kann. Alle Danke-Nachrichten bzw. eine spezielle Danke-Nachricht eines UV-Ereignisses ist abrufbar.  
+Eine Liste (potentielle DVPs) wird mithilfe des Umkreises um die AS und den GPS-Daten der DVPs erstellt. Diese wird dann durch den MAS gefiltert (hilfsbedürftige DVPs), indem diese/r die Bilder auswählt (0 bis n Bilder), von denen er/sie denkt, dass es sich um die hilfsbedürftige Person handelt. Für jede h-DVP wird ein DvpUve (DVP-UV-Event) erstellt. Das UVE enthält dann diese DvpUve-Liste.  Für jedes DvpUve wird dann ein Event an die Subdomäne "Behebung einer Notlage" übergeben, sodass die zuständige(n) Bezugsperson(en) informiert werden können.
 
 | Method 	| URI                                 	      | Action                                  | Request                       	| Response                                          |
 |--------	|-------------------------------------------	|---------------------------------------	|-------------------------------	|---------------------------------------------------|
