@@ -10,6 +10,7 @@ Die Abkürzungen wurden in diesem Wiki sowie im Code verwendet - der Einfachheit
 | MAS                                   | Mitarbeiter einer Anlaufstelle   | Mitarbeiter in einer Anlaufstelle                                                                           |
 | AS-Admin | AS Administrator | Ein Administrator einer Anlaufstelle zB der Filialleiter, der die Daten der AS inklusive MAS verwaltet.
 
+
 ### Objekte, Verhalten und Zustände
 | Abkürzung | Begriff | Definition                                                                                                                                                                                      |
 |:---------------------------------------|:------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|:------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -29,14 +30,16 @@ Die Abkürzungen wurden in diesem Wiki sowie im Code verwendet - der Einfachheit
 | DVP-Bild                      |  DVP-Bild | Ein Foto der DVP aus der Datenbank des Systems. (Existiert nur, wenn die DVP eines angegeben und eingewilligt hat, dass dieses Bild Dritten gezeigt werden darf.)|
 | BEN                      |  Subdomäne "Behebung einer Notlage" | Die Subdomäne "Behebung einer Notlage" ist zuständig dafür die Bezugpersonen einer DVP bei einer Notlage (z.B. UVE) zu informieren, damit diese der DVP zur Hilfe kommen können.
 
-#### Events
+
+### Events
 | Abkürzung | Begriff | Definition                                                                                                                                                                                      |
 |:---------------------------------------|:------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|:------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | DO-Event | Draußen-Ortung-Event | Alle x Minuten wird von der Draußen-Ortung der Standort (GPS-Daten) einer DVP abgefragt und dann als Event gesendet.
 | UV-Event | Ungewöhnliches-Verhalten-Event | Das Event, das ausgelöst wird sobald die MAS ihre Auswahl von einer oder mehrerer UV-DVPs bestätigt hat. UVE wird quasi abgesendet, indem alle DVP-UVEs an BEN weitergegeben werden und der Status des UVEs auf "versendet" gesetzt wird.
 | NB-Event | Notlage behoben-Event | Das Event, welches anzeigt, dass eine Notlage (nach einem UVE-Event) behoben wurde.
 
-#### Services
+
+### Services
 | Abkürzung | Begriff | Definition                                                                                                                                                                                      |
 |:---------------------------------------|:------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|:------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | UVE-Service | UVE Microservice | Der Microservice, der für die UVEs und UV-Events zuständig ist.
