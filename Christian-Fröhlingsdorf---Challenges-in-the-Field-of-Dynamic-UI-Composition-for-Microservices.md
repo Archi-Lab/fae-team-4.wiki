@@ -1,5 +1,3 @@
-# Challenges in the Field of Dynamic UI Composition for Microservices - Christian Fröhlingsdorf
-
 ## Monolith zu Microservices bei REWE Digital
   - Tribes aufgeteilt in Teams
   - Teams mit T Shape Entwicklern, jedes Team kann so möglichst viel abdecken
