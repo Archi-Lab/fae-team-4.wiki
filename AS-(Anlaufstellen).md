@@ -10,6 +10,8 @@
 
 _Grafik wird noch erstellt_
 
+- CRUD für MS und MAS
+
 ### Eingehend
  - UV_Ereignis wird auf Statusänderung "Abgeschlossen" überwacht um Dankenachricht zu verschicken (Änderungen werden über Kafka abonniert)
 
