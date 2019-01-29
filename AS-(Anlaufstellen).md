@@ -5,6 +5,7 @@
 - Verwaltet die Mitareiter der Anlaufstellen (MAS), z.B. Bäckereifachangestellte
   - Hat ein techisches Gerät um ein Ungewöhnliches Verhalten zu melden
   - Bekommen nach dem Beheben der Notlage eine Dankenachricht
+- Postgres DB
 
 ## Kommunikation
 
