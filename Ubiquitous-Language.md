@@ -3,7 +3,7 @@ Die Ubiquitous Language wurde am 29.01.2019 zuletzt aktualisiert.
 Die Abkürzungen wurden in diesem Wiki sowie im Code verwendet - der Einfachheit wegen.
 
 ### Personen
-| Abkürzung | Begriff | Definition                                                                                                                                                                                      |
+|Abkürzung |Begriff |Definition                                                                                                                                                                                      |
 |---------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | DVP                                   | Dementiell veränderte Person      |  Person, bei der Demenz diagnostiziert wurde.                                                                                                                                                   |
 | BP                     | Bezugsperson | Stakeholder, der sich explizit mit der DVP auseinandersetzt. Eine nahestehende Person oder PflegerIn der DVP.                                                                                                                                                |
