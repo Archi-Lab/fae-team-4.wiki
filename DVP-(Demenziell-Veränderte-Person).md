@@ -1,4 +1,3 @@
-TBD
 **Aktuell nur die kurze Zusammenfassung in Stichpuntken, wird noch ausformuliert**
 
 - Dient zur Unterstützung des UVE Microservices
