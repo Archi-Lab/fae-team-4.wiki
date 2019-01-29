@@ -4,6 +4,8 @@
   - Anlaufstellen sind Teil des Systems und ermöglichen es ihren Mitarbeitern auffällie Personen, bei denen es sich um DVPs handeln könnte, zu melden.
 - Verwaltet die Mitareiter der Anlaufstellen (MAS), z.B. Bäckereifachangestellte
   - Hat ein techisches Gerät um ein Ungewöhnliches Verhalten zu melden
+  - MAS kann anhand von Bildern (falls vorhanden) DVP auswählen
+  - MAS kann Sprachnachricht aufnehmen
   - Bekommen nach dem Beheben der Notlage eine Dankenachricht
 - Postgres DB
 
