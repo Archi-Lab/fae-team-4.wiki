@@ -3,8 +3,8 @@ Das Diagramm zeigt den Status des UV-Ereignisses in den verschiedenen Phasen an,
 
 | Aktion | Zu Zustand | Beschreibung |
 |---|---|---|
-| MAS drückt Button | UVE erstellt | Wenn der MAS den Button in der App klickt, um ein UV zu melden, wird ein UVE erstellt. Das UVE fragt nun die PDVP-L an. |
-| PDVP-Liste wurde erstellt | PDVP-Liste  aufgenommen | Sobald die PDVP-L vom UVE empfangen wird, wird diese im UVE gespeichert, damit diese im weiteren Verlauf gefiltert werden kann. Die PDVPs werden nun dem MAS auf dem Smartphone angezeigt |
+| MAS drückt Button | UVE erstellt | Wenn der MAS den Button in der App klickt, um ein UV zu melden, wird ein UVE erstellt. Das UVE fragt nun die PDVP-Liste an. |
+| PDVP-Liste wurde erstellt | PDVP-Liste  aufgenommen | Sobald die PDVP-Liste vom UVE empfangen wird, wird diese im UVE gespeichert, damit diese im weiteren Verlauf gefiltert werden kann. Die PDVPs werden nun dem MAS auf dem Smartphone angezeigt |
 | MAS wählt 0..n Bilder aus | HDVP-L herausgefiltert | Der MAS wählt 0 bis n Bilder der DVPs aus, welche sich möglicherweise ungewöhnlich Verhalten. Dadurch wird die PDVP-L zur HDVP-L gefiltert.  |
 | *Optional:* Sprachnachricht aufnehmen | Sprachnachricht aufgenommen | Der MAS kann optional eine Sprachnachricht aufnehmen, die an die Angehörigen der HDVPs mitgesendet werden soll. |
 | UVE senden | UVE versendet | Der MAS sendet das UVE ab, dieses wird an den Microservice zur *Behebung einer Notlage* zugestellt. |

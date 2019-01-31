@@ -22,6 +22,8 @@ _Daten:_ <br/>
 
 ![DVP - Event](images/event-dn.svg)
 
+TODO: Payload JSON
+
 
 _Subdomäne:_ <br/> Behebung einer Notlage
 
@@ -38,7 +40,7 @@ _Daten:_ <br/>
 
 ### Event "Tracker tracked"
 
-![Tracker - Event](images/event-tracker.svg)
+![Tracker - Event](images/event-tracker.svg?)
 
 
 _Subdomäne:_ <br/> Draußen Ortung
@@ -60,6 +62,8 @@ _Daten:_ <br/>
 <br/>
 
 ![DVP - Event](images/event-dvp.svg)
+
+TODO: Payload JSON
 
 
 _Subdomäne:_ <br/> Dementiell veränderte Person

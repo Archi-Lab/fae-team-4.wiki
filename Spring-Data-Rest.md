@@ -1,17 +1,101 @@
 Die bestehenden Microservices wurden um Spring Data Rest erweitert, weshalb den Services die entsprechenden Controller hinzugefügt wurden. Grundlage dazu waren die konzeptuell entwickelten Rest API Definitionen.
 
-Im folgenden wird zunächst das REST Maturity Model und der HAL Browser erläutert, danach wird die Umsetzung von Spring Data Rest in den verschiedenen Projekten erklärt.
+Im folgenden wird zunächst das REST Maturity Model (RMM) und der HAL Browser erläutert, danach wird die Umsetzung von Spring Data Rest in den verschiedenen Projekten erklärt.
 
 ## REST Maturity Model
 Leonard Richardson analysierte hundert verschiedene Webservice-Designs und unterteilte sie in vier Kategorien. Die Kategorien entschieden, wie sehr die Webservice-Designs REST-konform sind. Dieses Modell der Aufteilung von REST-Diensten zur Identifizierung ihres Reifegrads wird **Richardson Maturity Model** genannt.
 
-Implementiert wird die Subdomäne "Ungewöhnliches Verhalten" nun nach REST Maturity Model Level 3. Um zu verstehen, welche Levels für uns relevant sind und warum, sind hier die Eigenschaften der Level 2 und 3 dargestellt.
+Implementiert wird die Subdomäne "Ungewöhnliches Verhalten" nach REST Maturity Model Level 2. Die dritte Stufe (HATEOAS) bietet den Vorteil eine flexiblere Implementation zu ermöglichen, setzt dafür jedoch auch eine komplexere Integration der API voraus. Da unsere Schnittstellen lediglich von der eigenen Subdomäne verwendet werden und daher mögliche Änderungen schnell und unkompliziert auch in den Client übertragen werden können, ist die Nutzung von RMM Level 2 für uns ausreichend, sodass wir auf eine Integration nach Level 3 verzichten.
+
+Im nachfolgenden werden die einzelnen Levels des Maturity Models kurz vorgestellt.
+
+### Level 0 - Using HTTP 1.1
+Level 0 des REST Maturity Models beschreibt, dass das HTTP-Protokoll als Transport-System für Remote-Interaktionen nutzt. Es existiert nur ein einziger Endpunkte für alle Aktionen. Die Anfragen haben entsprechend unterschiedlichen Payload.
+
+Beispiel:
+```
+CREATE : POST /api/user
+READ :   POST /api/user
+UPDATE : POST /api/user
+DELETE : POST /api/user
+```
+
+### Level 1 - Resources
+Der erste Schritt im REST Maturity Model ist die Verwendung von Ressourcen. Es existieren verschiedene Endpunkte für verschiedene Anfragen/Interaktionen. Jede Ressource besitzt weiterhin keinen Status (ist also _Stateless_).  
+
+Beispiel:
+```
+CREATE : POST /api/users/create
+READ   : GET /api/users, GET /api/user/read
+UPDATE : POST /api/users/update
+DELETE : POST /api/users/delete
+````
 
 ### Level 2 - HTTP verbs
-Die Dienste der Stufe 2 enthalten zahlreiche URI-adressierbare Ressourcen und nutzen nur URIs und HTTP (nicht HATEOAS). Solche Dienste unterstützen mehrere der HTTP-Verben auf jeder exponierten Ressource - CRUD-Dienste. Hier kann der Zustand der Ressourcen, die typischerweise Geschäftseinheiten darstellen, über das Netzwerk manipuliert werden.
+Die Dienste der Stufe 2 enthalten zahlreiche URI-adressierbare Ressourcen und nutzen nur URIs und HTTP (nicht HATEOAS). Solche Dienste unterstützen mehrere der HTTP-Verben auf jeder exponierten Ressource - CRUD-Dienste. Hier kann der Zustand der Ressourcen, die typischerweise Geschäftseinheiten darstellen, über das Netzwerk manipuliert werden.  
+
+Beispiel Anfragen:
+```
+CREATE : PUT /api/users
+READ   : GET /api/users/42
+UPDATE : POST /api/users/42
+DELETE : DEL /api/users/42
+```
+
+Beispiel Antworten:
+```
+GET /api/users
+{
+  "users": [
+    {
+      "id": 42,
+      "name": "Max Mustermann"
+    },
+    {
+      "id": 43,
+      "name": "Peter Müller"
+    }
+  ]
+}
+```
 
 ### Level 3 - Hypermedia controls
-Die dritte Stufe nutzt alle drei, d.h. URIs und HTTP und HATEOAS. Dies ist die ausgereifteste Stufe des Richardson-Modells, die eine leichte Auffindbarkeit fördert und es den Antworten mit HATEOAS leicht macht, selbsterklärend zu sein. Der Dienst führt die Verbraucher durch eine Reihe von Ressourcen und verursacht dadurch Übergänge des Anwendungszustands.
+Die dritte Stufe nutzt alle drei, d.h. URIs und HTTP und HATEOAS. Dieses Level bietet eine leichte Auffindbarkeit fördert und es den Antworten mit HATEOAS leicht macht, selbsterklärend zu sein. Der Dienst führt die Verbraucher durch eine Reihe von Ressourcen und verursacht dadurch Übergänge des Anwendungszustands. Antworten enthalten also die direkten Links zu den entsprechenden Ressourcen, was eine Implementation der API sehr viel flexibler macht. Der Client muss nicht spezifische Ressourcen implementieren, sondern muss lediglich die Ressourcen bzw. deren übergebene Verweise analysieren und diesen folgen um die entsprechende Ressource aufzurufen oder zu manipulieren. Änderungen an der API müssen bei einer strikten Implementation von RMM Level 3 nur an der Schnittstelle selbst - nicht jedoch am Client - durchgeführt werden.
+
+Beispiel Anfragen:
+```
+CREATE : PUT /api/users
+READ   : GET /api/users/42
+UPDATE : POST /api/users/42
+DELETE : DEL /api/users/42
+```
+
+Beispiel Antworten:
+```
+GET /api/users
+{
+  "_embedded" : {
+    "users": [
+      {
+        "id": 42,
+        "name": "Max Mustermann",
+        "_links" : {
+          "self" : { "href" : "http://example.com/api/users/42" },
+          "user" : { "href" : "http://example.com/api/users/42" }
+        }
+      },
+      {
+        "id": 43,
+        "name": "Peter Müller",
+        "_links" : {
+          "self" : { "href" : "http://example.com/api/users/43" },
+          "user" : { "href" : "http://example.com/api/users/43" }
+        }
+      }
+    ]
+  }
+}
+```
 
 ## HAL Browser
 Zusätzlich wurde der HAL Browser eingebunden. HAL steht für (JSON) Hypertext Application Language. Es ist ein einfaches Format, das einen konsistenten und einfachen Weg zur Hyperlink-Funktion zwischen den Ressourcen in unserer API bietet. Die Einbindung von HAL in die REST-API macht es für den Benutzer viel besser zugänglich und ist im Wesentlichen selbstdokumentierend.
