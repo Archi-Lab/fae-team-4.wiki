@@ -43,7 +43,7 @@ _Daten:_ <br/>
 
 ### Event "Tracker tracked"
 
-![Tracker - Event](images/event-tracker.svg?)
+![Tracker - Event](images/event-tracker.svg)
 
 
 _Subdomäne:_ <br/> Draußen Ortung
