@@ -20,7 +20,7 @@ _Daten:_ <br/>
 
 ### Event "Notlage geändert"
 
-![DVP - Event](images/event-dn.svg?)
+![DVP - Event](images/event-dn.svg)
 
 _Subdomäne:_ <br/> Behebung einer Notlage
 
