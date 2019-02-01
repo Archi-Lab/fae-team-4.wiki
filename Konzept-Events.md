@@ -20,10 +20,7 @@ _Daten:_ <br/>
 
 ### Event "Notlage geändert"
 
-![DVP - Event](images/event-dn.svg)
-
-TODO: Payload JSON
-
+![DVP - Event](images/event-dn.svg?)
 
 _Subdomäne:_ <br/> Behebung einer Notlage
 
@@ -35,8 +32,14 @@ _Daten:_ <br/>
 
 | Name | Typ  | Beschreibung |
 |---|---|---|
-| UVEventId | int | ID des UV-Ereignisses |
-| status | TBD  | Status der Notlage (open, pending, closed, rejected, ...) |
+| notlageId | int | ID der Notlage (Fremde Subdomäne) |
+| dvp | DVP | Informationen über DVP (id etc.) |
+| status | String  | Status der Notlage (IN_BEARBEITUNG, BEHOBEN etc.) |
+| origin | String | Name der ursprünglichen Subdomäne |
+| *idOrigin* | String | Enthält ID des UV-Ereignisses |
+| geloest | boolean | Notlage behoben |
+| bestaetigt | boolean | Notlage bestätigt |
+| offen | boolean | Notlage offen |
 
 ### Event "Tracker tracked"
 
