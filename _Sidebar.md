@@ -12,6 +12,7 @@
     6. [Christian Nockemann](Christian-Nockemann-Vom-Big-Ball-of-Mud-zu-DDD)
     7. [Ahluwalia & Bruns](Ahluwalia-Bruns-Resilience,-Monitoring,-Logging-and-desaster-recovery-strategies)
     8. [Fröhlingsdorf](Christian-Fröhlingsdorf---Challenges-in-the-Field-of-Dynamic-UI-Composition-for-Microservices)
+    9. [Schlegel & Ionescus &Hammerls](Schlegel-&-Ionescus-&-Hammerls)
 4. [Workshop](Workshop)
 5. [Design Entscheidungen](Decision-Log)
     1. [Bounded Context](Bounded-Context)
