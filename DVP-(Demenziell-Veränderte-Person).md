@@ -3,7 +3,8 @@
 - Dient zur Unterstützung des UVE Microservices
   - Damit für uns relevante Daten direkt verfügbar sind
 - Sammelt die Trackerdaten von Draußen Ortung
-- Speichert die letzten x Minuten zur jeder DVP
+- Speichert die letzten x (TBD) Minuten zur jeder DVP
+- Speichert die zur Vearbeitung und Anzeige benötigten Daten zu jeder DVP
 - Postgres DB
 
 ## Kommunikation
