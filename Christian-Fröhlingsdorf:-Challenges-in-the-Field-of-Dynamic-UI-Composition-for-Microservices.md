@@ -73,7 +73,7 @@ Services do not share databases
 
 ## Key results
 
-  - Gute Entkopplung kann erreicht werden
+  - Gute Entkopplung kann erreicht werden.
   - Skaliert gut
   - Gateway erlaubt zentrales Tracking, Logging, etc.
   
