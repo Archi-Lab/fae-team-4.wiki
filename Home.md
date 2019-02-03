@@ -15,7 +15,7 @@ Unser Team ist für die Subdomäne "Ungewöhnliches Verhalten" verantwortlich. U
 
 ### Diese Subdomäne hat folgende Mission:
 
-Die DVP scheint sich ungewöhnlich zu verhalten. Dies wird als Event versandt, so dass die zuständigen Bezugspersonen handeln können.
+Eine DVP scheint sich ungewöhnlich zu verhalten. Dies wird als Event versandt, so dass die zuständigen Bezugspersonen handeln können.
 Der Fokus liegt darauf, durch ein Stadtteil-Netzwerk (z.B. Bäckerei-Verkäuferin) eine schnelle Meldung zu ermöglichen.
 
 ### Leitfragen:
@@ -40,12 +40,12 @@ BP möchte nach Empfang des UVEs die SN der MAS abhören, um Informationen zum U
 8. MAS Danke-Nachricht (DN) senden: <br/>
 BP möchte der MAS eine DN an die MAS senden, um sich bei ihr für das melden des UVs zu bedanken.
 9. DN abrufen: <br/>
-MAS möchte Dankenachricht abrufen, um Informationen zum Erfolg Ihrer Meldung zu bekommen.
+MAS möchte Dankenachricht abrufen, um Informationen zum Erfolg ihrer Meldung zu bekommen.
 
 ## Szenario:
 
 ### Fachliche Sicht
-* MAS drückt Button in einer Handy-App, weil sich eine ältere Person in der Nähe der AS merkwürdig verhält. System prüft anhand der von „Draußen-Ortung“ empfangenen Location-Events und der Position der AS, ob sich eine DVP in den letzten Minuten in der Nähe der AS aufgehalten hat. Wenn das auf eine oder mehrere DVPs zutrifft, dann werden Bilder oder Standard-MW-Bilder auf der Handy-App darstellt.
+* MAS drückt Button in einer Handy-App, weil sich eine ältere Person in der Nähe der AS merkwürdig verhält. System prüft anhand der von „Draußen-Ortung“ empfangenen Location-Events und der Position der AS, ob sich eine DVP in den letzten Minuten in der Nähe der AS aufgehalten hat. Wenn das auf eine oder mehrere DVPs zutrifft, dann werden Bilder oder Standard-Bilder (männlich/weiblich) auf der Handy-App darstellt.
 * Die MAS wählt die Bilder (ein oder mehrere) der DVPs aus, um welche es sich nach Meinung der MAS halten kann
 * Die MAS kann zusätzlich (optional) noch eine Sprachnachricht mit relevanten Informationen aufnehmen.
 * Bestätigt die MAS die Eingaben, wird vom System ein Ereignis „Ungewöhnliches Verhalten“ mit den/der DVPs ausgelöst.
