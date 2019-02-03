@@ -11,5 +11,5 @@ Unsere Zusammenfassungen:
 5. [Schlegel und Hellwig: Micro frontends over UI monoliths](Schlegel-Hellwig-Micro-frontends-over-UI-monoliths)
 6. [Christian Nockemann: Vom Big Ball of Mud zu DDD](Christian-Nockemann-Vom-Big-Ball-of-Mud-zu-DDD)
 7. [Ahluwalia und Bruns: Resilience, Monitoring, Logging and Desaster Recovery Strategies](Ahluwalia-Bruns-Resilience,-Monitoring,-Logging-and-desaster-recovery-strategies)
-8. [Christian Fröhlingsdorf: Challenges in the Field of Dynamic UI Composition for Microservices](Christian-Fröhlingsdorf:-Challenges-in-the-Field-of-Dynamic-UI-Composition-for-Microservices)
-9. [Schlegel, Ionescus, Hammerls: 8 Things a Developer should know about Microservices](Schlegel,-Ionescus,-Hammerls:-8-Things-a-Developer-should-know-about-Microservices)
+8. [Christian Fröhlingsdorf: Challenges in the Field of Dynamic UI Composition for Microservices](Christian-Fröhlingsdorf-Challenges-in-the-Field-of-Dynamic-UI-Composition-for-Microservices)
+9. [Schlegel, Ionescus, Hammerls: 8 Things a Developer should know about Microservices](Schlegel,-Ionescus,-Hammerls-8-Things-a-Developer-should-know-about-Microservices)
