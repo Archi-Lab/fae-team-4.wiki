@@ -37,8 +37,7 @@ Wie die Umgebungen immer schneller verfügbar wurden <br />
 2)	Virtual Machines: Mehr Flexibilität, aber noch sehr aufwändig
 3)	IaaS, PaaS, SaaS: Cloud Migration immer noch aufwändig
 4)	(Virtual) private/hybrid Cloud: Vollautomatisierung! 1. Sofort verfügbar 2. Pay as you go
-5)	Container: Virtualisierungstechnik, die sich wie eine Anwendung verhält <br />
-<br /> &rarr; schnelle Start- und Stoppbarkeit + wie VM, weil Abgeschlossenheit
+5)	Container: Virtualisierungstechnik, die sich wie eine Anwendung verhält <br /> &rarr; schnelle Start- und Stoppbarkeit + wie VM, weil Abgeschlossenheit
 6)	Orchestrated Clusters: System aus mehreren Containern
 ### Beispiel
 (Empfindliche) Daten nicht in der Cloud, sondern redundant lokal gespeichert (Zugriffskontrollen)
