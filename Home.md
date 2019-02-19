@@ -1,8 +1,8 @@
 # Willkommen im FAE-Team-4-WIKI!
 
-Unser Team ist für die Subdomäne "Ungewöhnliches Verhalten" verantwortlich. Unsere Aufgabe ist es, eine Möglichkeit zu schaffen, ungewöhnliches Verhalten von DVPs schnellstmöglich der entsprechenden Bezugsperson zu melden. Um diese schnelle Meldung möglich zu machen, wird ein Stadtteil-Netzwerk aus Anlaufstellen (z.B. Bäckereien oder Supermärkten) und deren Mitarbeitern aufgebaut. Wenn ein Mitarbeiter ein ungewöhnliches Verhalten einer DVP bemerkt, kann dieses entsprechend gemeldet werden.
+Unser Team ist für die Subdomäne "Ungewöhnliches Verhalten" verantwortlich. Unsere Aufgabe ist es, eine Möglichkeit zu schaffen, ungewöhnliches Verhalten von DVPs schnellstmöglich der dazugehörigen Bezugsperson zu melden. Um diese schnelle Meldung möglich zu machen, wird ein Stadtteil-Netzwerk aus Anlaufstellen (z.B. Bäckereien oder Supermärkten) und deren Mitarbeitern aufgebaut. Wenn ein Mitarbeiter ein ungewöhnliches Verhalten einer DVP bemerkt, kann dieses über eine mobile Anwendung gemeldet werden.
 
-**Mitglieder der Gruppe UV “Ungewöhnliches Verhalten”**
+**Mitglieder der Subdomäne “Ungewöhnliches Verhalten”**
 
 * David
 * Florian
@@ -15,8 +15,8 @@ Unser Team ist für die Subdomäne "Ungewöhnliches Verhalten" verantwortlich. U
 
 ### Diese Subdomäne hat folgende Mission:
 
-Eine DVP scheint sich ungewöhnlich zu verhalten. Dies wird als Event versandt, so dass die zuständigen Bezugspersonen handeln können.
-Der Fokus liegt darauf, durch ein Stadtteil-Netzwerk (z.B. Bäckerei-Verkäuferin) eine schnelle Meldung zu ermöglichen.
+Die Subdomäne "Ungewöhnliches Verhalten" möchte dementiell veränderten Personen schnellstmöglich bei ungewöhnlichem Verhalten helfen.
+Durch ein Stadtteil-Netzwerk (zum Beispiel bestehend aus Bäckereien oder Supermärkten) soll ungewöhnliches Verhalten entdeckt und entsprechend gemeldet werden. Die Meldung leitet unsere Subdomäne an die Subdomäne "Behebung einer Notlage" weiter, sodass eine Bezugsperson schnellstmöglich helfen kann.
 
 ### Leitfragen:
 * Wirkt eine Person verwirrt und hilfsbedürftig? (Ich kann gerade selbst nicht helfen, aber ich kann mit kurzer Sprachnachricht Bescheid geben.)
@@ -40,26 +40,29 @@ BP möchte nach Empfang des UVEs die SN der MAS abhören, um Informationen zum U
 8. MAS Danke-Nachricht (DN) senden: <br/>
 BP möchte der MAS eine DN an die MAS senden, um sich bei ihr für das melden des UVs zu bedanken.
 9. DN abrufen: <br/>
-MAS möchte Dankenachricht abrufen, um Informationen zum Erfolg ihrer Meldung zu bekommen.
+MAS möchte Dankenachricht abrufen, um Informationen zum Erfolg Ihrer Meldung zu bekommen.
 
 ## Szenario:
 
 ### Fachliche Sicht
-* MAS drückt Button in einer Handy-App, weil sich eine ältere Person in der Nähe der AS merkwürdig verhält. System prüft anhand der von „Draußen-Ortung“ empfangenen Location-Events und der Position der AS, ob sich eine DVP in den letzten Minuten in der Nähe der AS aufgehalten hat. Wenn das auf eine oder mehrere DVPs zutrifft, dann werden Bilder oder Standard-Bilder (männlich/weiblich) auf der Handy-App darstellt.
+* MAS drückt einen Button in seiner mobilen Anwendung, weil sich eine ältere Person in der Nähe der AS merkwürdig verhält. System prüft anhand der von „Draußen-Ortung“ empfangenen Location-Events und der Position der AS, ob sich eine DVP in den letzten Minuten in der Nähe der AS aufgehalten hat.
+Wenn das auf eine oder mehrere DVPs zutrifft, werden Bilder oder Standard-Bilder (männlich/weiblich) auf der Handy-App darstellt.
+
 * Die MAS wählt die Bilder (ein oder mehrere) der DVPs aus, um welche es sich nach Meinung der MAS halten kann
 * Die MAS kann zusätzlich (optional) noch eine Sprachnachricht mit relevanten Informationen aufnehmen.
-* Bestätigt die MAS die Eingaben, wird vom System ein Ereignis „Ungewöhnliches Verhalten“ mit den/der DVPs ausgelöst.
-* Nach Behebung der Notlage wird auf dem Handy eine generische Dankenachricht an die MAS angezeigt.
+* Bestätigt die MAS die Eingaben, wird vom System ein Ereignis „Ungewöhnliches Verhalten“ mit der/den DVPs ausgelöst.
+* Nach Behebung der Notlage wird in der mobilen Anwendung eine generische Dankenachricht der MAS angezeigt.
 
 ### Technische Sicht
-1. Die MAS drückt den Button auf ihrer Handy-App
-2. Eine Liste aller DVPs, die sich innerhalb der letzten Minute im Umkreis der Anlaufstelle befunden haben, wird zusammengestellt (Potentielle DVPs)
-2. a Wenn die p-DVP Liste leer ist, bekommt die MAS eine Mitteilung angezeigt, dass sich zurzeit keine DVP in der Nähe der AS aufhält.
-3.	Die Bilder der potentiellen DVPs werden von der Subdomäne “DVP” angefordert
-4. 	Der MAS werden die Bilder der potentiellen DVPs wenn vorhanden angezeigt, sonst gibt es ein Standard-Benutzerbild, welches über das Geschlecht der DVP informiert. Die MAS wählt die Bilder (0 bis n) aus, die augenscheinlich die verwirrte DVP darstellen könnte(n)
+1. Die MAS drückt den Button in der mobilen Anwendung
+2. Eine Liste aller DVPs, die sich innerhalb der letzten Minute im Umkreis der Anlaufstelle befunden haben, wird zusammengestellt (Potentielle DVPs). Für die potentielle DVPs werden DVP_UVEs (ValueObjects) im UVE angelegt.
+
+Wenn die p-DVP Liste leer ist, bekommt die MAS eine Mitteilung angezeigt, dass sich zurzeit keine DVP in der Nähe der AS aufhält.
+3.	Die Bilder der potentiellen DVPs werden anhand der gespeicherten Bild-Urls ausgelesen.
+4. 	Der MAS werden die Bilder der potentiellen DVPs angezeigt. Wurde von einer DVP kein Bild gespeichert, wird ein Standard-Benutzerbild mit Geschlechtserkennung stattdessen verwendet. Die MAS wählt die Bilder (0 bis n) aus, die augenscheinlich die verwirrte DVP darstellen könnte(n)
 5.	Eine Sprachnachricht kann optional von der MAS aufgenommen werden.
-6.	Ausgewählte DVPs werden in einer Liste zusammengefasst (hilfsbedürftigen DVPs). Für die p-DVPs und die h-DVPs werden DVP_UVEs (ValueObjects) im UVE angelegt bzw wieder gelöscht.
+6.	Ausgewählte DVPs werden in einer Liste zusammengefasst (hilfsbedürftigen DVPs). Die DVP_UVEs der p-DVPs, die nicht in der Liste der h-DVPs sind, werden im UVE wieder gelöscht.
 7.	MAS bestätigt die Auswahl und versendet somit das UV-Ereignis.
-8.	Pro hilfsbedürftigen DVP, also pro DVP-UVE, wird gemeinsam mit der Sprachnachricht ein DVP_UVE (Event) an die Subdomäne “Behebung einer Notlage” versandt.
-9.	Die Subdomäne "Behebung einer Notlage" schickt ein Notlage-behoben-Event (NB-Event), sobald die entsprechende(n) Bezugsperson(en) informiert wurde(n).
+8.	Pro hilfsbedürftigen DVP, also pro DVP-UVE, wird gemeinsam mit der Sprachnachricht ein Event (DVP_UVE) versandt, auf das die Subdomäne “Behebung einer Notlage” hört.
+9.	Die Subdomäne "Behebung einer Notlage" schickt ein Notlagen-Event vom Typ "Behoben" (NB-Event), sobald die Notlage behoben wurde.
 10. Daraufhin wird eine generische Danke-Nachricht an die MAS gesendet.
