@@ -6,7 +6,7 @@ Generell: Microservices müssen gut skalierbar sein.
 
 &rarr; Man muss sie nach Bedarf einsetzen können.
 
-&rarr; Benötigt entsprechende Technologien
+&rarr; Benötigt entsprechende Technologien<br />
 Infrastruktur in:
 1)	Development (Entwicklung)
 2)	Run (Betrieb): Leistung nach Bedarf
@@ -17,7 +17,7 @@ Infrastruktur in:
 3)	Network: Internetverbindung, Bandwidth
 4)	Storage: Festplattenspeicher
 5)	Energie + Kühlung
-6)	Physical Hosting + Testumgebung (?)
+6)	Physical Hosting + Testumgebung
 ### Software
 1)	Software Stacks
 2)	Konfiguration
@@ -31,14 +31,14 @@ Infrastruktur in:
 4)	(Patch) Management: Einspielen etc.
 5)	Support (ggf. 24/7)
 ## Geschichte der Infrastruktur
-Wie die Umgebungen immer schneller verfügbar wurden
+Wie die Umgebungen immer schneller verfügbar wurden <br />
 1-3: on-premise 4-6: on-demand
 1)	Bare metal
 2)	Virtual Machines: Mehr Flexibilität, aber noch sehr aufwändig
 3)	IaaS, PaaS, SaaS: Cloud Migration immer noch aufwändig
 4)	(Virtual) private/hybrid Cloud: Vollautomatisierung! 1. Sofort verfügbar 2. Pay as you go
-5)	Container: Virtualisierungstechnik, die sich wie eine Anwendung verhält
-&rarr; schnelle Start- und Stoppbarkeit + wie VM, weil Abgeschlossenheit
+5)	Container: Virtualisierungstechnik, die sich wie eine Anwendung verhält <br />
+<br /> &rarr; schnelle Start- und Stoppbarkeit + wie VM, weil Abgeschlossenheit
 6)	Orchestrated Clusters: System aus mehreren Containern
 ### Beispiel
 (Empfindliche) Daten nicht in der Cloud, sondern redundant lokal gespeichert (Zugriffskontrollen)
@@ -47,7 +47,7 @@ Wie die Umgebungen immer schneller verfügbar wurden
 Container „funktioniert“ (nur) ohne Hypervisor
 -	Verhält sich vielmehr wie eine Anwendung auf einem Host-System
 -	Startet schneller, weil kein OS (wie bei VM) hochgefahren werden muss
--	Namespaces: Prozesse bekommen unterschiedliche Sicht aufs System &rarr; Layer für Dateisystem: Union File System
+-	Namespaces: Prozesse bekommen unterschiedliche Sicht aufs System  <br /> &rarr; Layer für Dateisystem: Union File System
 -	Controlgroups: Speicher + Rechenleistung begrenzen: Ressourcen an einzelne Prozesse vergeben + beschränken
 ### How?
 1)	Docker Hubs: Images
