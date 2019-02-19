@@ -75,7 +75,20 @@ _Zeitpunkt des Auftretens:_ <br/> Die Daten einer dementiell veränderten Person
 
 _Auswirkung auf Subdomäne UV:_ <br/> Beziehen sich die Datenänderung auf die Tracker-Id oder die BildUrl muss die in der Subdomäne UV vorgehaltene DVP Instanz dementsprechend angepasst werden.
 
-_Daten:_ <br/> TBD Franzi
+_Payload:_ <br/>
+
+| Name | Typ  | Beschreibung |
+|---|---|---|
+| vorname | vorname | Vorname der DVP |
+| nachname | nachname | Nachname der DVP |
+| alter | alter | Alter der DVP |
+| geschlecht | string | Geschlecht der DVP |
+| id | string | ID der DVP |
+| version | int | Version |
+| einwilligung | einwilligung | Einwilligung der DVP |
+| bild | bild | Bild der DVP |
+| tracker | tracker | Tracker der DVP |
+| aggregateName | string | Name des Aggregates |
 
 
 ### Datenmodelle
@@ -86,3 +99,41 @@ _Daten:_ <br/> TBD Franzi
 | --- | --- | --- |
 | latitude | double | Längengrad der GPS-Koordinaten |
 | longitude | double | Breitengrad der GPS-Koordinaten |
+
+#### Vorname
+
+| Name | Typ | Beschreibung |
+| --- | --- | --- |
+| vorname | string | Vorname der DVP |
+
+#### Nachname
+
+| Name | Typ | Beschreibung |
+| --- | --- | --- |
+| vorname | string | Vorname der DVP |
+
+#### Alter
+
+| Name | Typ | Beschreibung |
+| --- | --- | --- |
+| alter | int | Alter der DVP |
+
+#### Einwilligung
+
+| Name | Typ | Beschreibung |
+| --- | --- | --- |
+| text | string | Einwilligungstext der DVP |
+
+#### Bild
+
+| Name | Typ | Beschreibung |
+| --- | --- | --- |
+| pfad | string | Pfad zum Bild der DVP |
+
+#### Tracker
+
+| Name | Typ | Beschreibung |
+| --- | --- | --- |
+| key | string | Tracker-Id der DVP |
+
+
