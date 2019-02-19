@@ -61,13 +61,13 @@ Events enthalten bestenfalls in ihrer Payload die komplette Instanz. Dabei unter
 
 Das UVEreignis enthält eine Liste mit allen möglicherweise hilfsbedürftigen DVPS. Das dazugehörige UVE-Event soll jedoch für jeden enthaltenen DVP einzeln versendet werden. Das UVEreignis müsste also, um in der Payload mitgeschickt werden zu können, in seiner Struktur angepasst werden. Die versendete Instanz und die in der Datenbank gespeicherte Instanz wären in diesem Fall nicht identisch.
 
-Außerdem erweist sich diese Struktur für das Reagieren auf das "Notlage behoben"-Event von der Subdomäne "Behebung einer Notlage" als problematisch. Wenn ein UVEreignis mehrere DVPs beinhaltet, kann der Status des Ereignisses nicht auf "behoben" gesetzt werden, wenn nicht bereits für alle versendeten UVE-Events ein "Notlage behoben"-Event gefangen wurde. Dem DVP kann jedoch kein Status zugewiesen werden, da ein DVP fachlich nicht "behoben" sein kann.
+Außerdem erweist sich diese Struktur für das Reagieren auf das Notlage-Event von der Subdomäne "Behebung einer Notlage" als problematisch. Wenn ein UVEreignis mehrere DVPs beinhaltet, kann der Status des Ereignisses nicht auf "behoben" gesetzt werden, wenn nicht bereits für alle versendeten UVE-Events ein Notlage-Event gefangen wurde. Dem DVP kann jedoch kein Status zugewiesen werden, da ein DVP fachlich nicht "behoben" sein kann.
 
 Aus diesen Gründen wurde die Änderung der Struktur des UVEreignisses beschlossen. Neben dem UVEreignis wird es ein DVP_UVEreignis geben.
 
 Mit dem Drücken des Button durch einen Mitarbeiter einer Anlaufstelle wird ein UVEreignis erstellt. Aus den berechneten potentiellen DVPs werden für jeden DVP DVP_UVEreignisse erstellt. Nachdem der MAS die Bildauswahl getätigt hat, werden die DVP_UVEreignisse gelöscht, deren DVP nicht unter den hilfsbedürftigen DVPs ist. Mit Bestätigung des Absende-Buttons wird für jedes DVP_UVEreignis ein Event versendet.
 
-Das DVP_UVEreignis besitzt einen Status, der auf behoben gesetzt wird, wenn das dazugehörige "Notlage behoben"-Event gefangen wird. Der Status UV-Ereignis wird erst auf "behoben" gesetzt, wenn alle DVP_UVEreignisse den Status "behoben" angenommen haben.
+Das DVP_UVEreignis besitzt einen Status, der auf behoben gesetzt wird, wenn das dazugehörige Notlage-Event gefangen wird. Der Status UV-Ereignis wird erst auf "behoben" gesetzt, wenn alle DVP_UVEreignisse den Status "behoben" angenommen haben.
 
 Dieser Entscheidung ergab Änderungen, die unter anderem in den folgenden Iterationen festgehalten werden.
 
@@ -77,18 +77,17 @@ Fälschlicherweise wurde angenommen, dass die Events der Draußen-Ortung neben d
 Dieser Erkenntnis ergab Änderungen, die unter anderem in den folgenden Iterationen festgehalten werden.
 
 ### 2. Iteration: Konzept Events
-**Event: DVP geändert**
+**Event: DVP**
 
-Neben den bereits herausgearbeiteten Events, muss die Subdomäne "Ungewöhnliches Verhalten" auch auf das Event "DVP geändert" hören, welches immer dann von der Subdomäne "dementiell veränderte Person" geworfen wird, wenn sich Daten einer DVP geändert haben. Dabei interessiert sich unsere Subdomäne für Änderungen der Attribute TrackerId und BildUrl.
+Neben den bereits herausgearbeiteten Events, muss die Subdomäne "Ungewöhnliches Verhalten" auch auf das Event "DVP" hören, welches immer dann von der Subdomäne "dementiell veränderte Person" geworfen wird, wenn sich Daten einer DVP geändert haben bzw. eine DVP hinzugefügt oder gelöscht wird. Dabei interessiert sich unsere Subdomäne für das Hinzufügen und Löschen einer DVP, sowie für Änderungen der Attribute TrackerId und BildUrl.
 
 **Event: Ungewöhnliches Verhalten**
 
 Das Event "UV entdeckt" wurde in "Ungewöhnliches Verhalten" umbenannt. Die Payload des UVEreignis-Events beinhaltet eine Instanz von DVP_UVEreignis und nicht mehr von UVEreignis.
 
+**Event: Notlage**
 
-**Event: Notlage geändert**
-
-Die Events "Notlage angelegt" und "Notlage behoben" werden nun mit im "Notlage geändert" Event behandelt. Dieses Event wird immer dann geworfen, sobald sich der Status der Notlage verändert.
+Die Events "Notlage angelegt" und "Notlage behoben" werden nun mit im Notlage-Event behandelt. Dieses Event wird immer dann geworfen, sobald sich der Status der Notlage verändert.
 
 [Hier](Konzept-Events) kann die aktuellste Version der Events eingesehen werden.
 
