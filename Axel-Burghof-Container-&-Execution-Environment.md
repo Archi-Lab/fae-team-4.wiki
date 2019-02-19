@@ -4,12 +4,12 @@ Fokus auf Infrastruktur (bei Microservices-Architecture bzw. Verteilte Systeme)
 
 Generell: Microservices müssen gut skalierbar sein.
 
-&rarr; Man muss sie nach Bedarf einsetzen können.
-
+&rarr; Man muss sie nach Bedarf einsetzen können.<br />
 &rarr; Benötigt entsprechende Technologien<br />
+
 Infrastruktur in:
-1)	Development (Entwicklung)
-2)	Run (Betrieb): Leistung nach Bedarf
+1) Development (Entwicklung)
+2) Run (Betrieb): Leistung nach Bedarf
 ## Infrastruktur für Microservices
 ### Hardware
 1)	Rechenleistung: CPU/Speicher
