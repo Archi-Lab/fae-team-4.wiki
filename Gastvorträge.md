@@ -4,7 +4,7 @@ In das Modul Fachspezifischer Architekturentwurf ist im WS18/19 externe Expertis
 Jedes Subteam hat die Aufgabe die aus ihrer Sicht zentralen Erkenntnisse zusammenzufassen.
 
 Unsere Zusammenfassungen:
-1. [Oliver Gierke: REST Beyond the Obvious](Oliver-Drotbohm-REST-Beyond-the-Obvious)
+1. [Oliver Gierke: REST Beyond the Obvious](Oliver-Gierke-REST-Beyond-the-Obvious)
 2. [Ansgar Brauner: Microservice Migration in a Brownfield Project](Ansgar-Brauner-Microservice-Migration-in-a-Brownfield)
 3. [Axel Burghof: Container & Execution Environment](Axel-Burghof-Container-&-Execution-Environment)
 4. [Sebastian Gauder: Transactions between Microservices](Sebastian-Gauder-Transactions-Between-Microservices)
