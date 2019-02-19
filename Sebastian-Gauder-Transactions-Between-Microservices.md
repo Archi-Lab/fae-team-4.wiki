@@ -31,7 +31,7 @@
 1) Events müssen self-contained sein:
   * jedes Event stellt allein einen konsistenten Zustand dar
   * Transaktionale Vollständigkeit
-  * teilweise umdenken beim Event-Design erforderlich, um transaktionale Vollständigkeit zu gewährleisten (Zip-Code Beispiel?)
+  * teilweise umdenken beim Event-Design erforderlich, um transaktionale Vollständigkeit zu gewährleisten
 2) only publish facts
   * Reihenfolge einhalten: Es passiert etwas, speichern, publishen
 3) Events sind immer mit einer root entity assoziiert.
