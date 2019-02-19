@@ -9,8 +9,8 @@
 
 ## Was wollen wir erreichen?
 
-* Robustheit + Änderbarkeit &rarr; Software wird **immer** geändert, ist nie "fertig"!
-  &rarr; Wettbewerbsvorteil!
+* Robustheit + Änderbarkeit <br />&rarr; Software wird **immer** geändert, ist nie "fertig"!
+  <br />&rarr; Wettbewerbsvorteil!
   * Open-Closed-Prinzip: geschlossen gegenüber Modifikationen, aber offen gegenüber Erweiterungen
 * Unabhängige cross-functional Teams
   * Agile Methoden &rarr; Unternehmenskultur!
