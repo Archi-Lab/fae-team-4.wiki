@@ -8,7 +8,7 @@ _abonnierende Subdomäne:_ <br/> Behebung einer Notlage
 
 _Zeitpunkt des Auftretens:_ <br/> Sobald ein MAS ein Ereignis meldet (optional Bilder ausgewählt und eine Sprachnachricht aufgenommen hat), wird das Event versendet. Es wird dabei ein Event pro potentieller DVP erstellt.
 
-_Daten:_ <br/>
+_Payload:_ <br/>
 
 | Name | Typ  | Beschreibung |
 |---|---|---|
@@ -18,7 +18,7 @@ _Daten:_ <br/>
 
 ## Events anderer Subdomänen, die die Subdomäne UV abonniert
 
-### Event "Notlage geändert"
+### Event "Notlage"
 
 ![DVP - Event](images/event-dn.svg)
 
@@ -28,7 +28,7 @@ _Zeitpunkt des Auftretens:_ <br/> Sobald sich der Status der Notlage verändert 
 
 _Auswirkung auf Subdomäne UV:_ <br/> Wurde die Notlage behoben, wir dem MAS der AS mittels einer generischen Danke-Nachricht mitgeteilt, dass die Notlage behoben ist. Zudem wird der Zustand des UV-Ereignisses auf "geschlossen" gesetzt.
 
-_Daten:_ <br/>
+_Payload:_ <br/>
 
 | Name | Typ  | Beschreibung |
 |---|---|---|
@@ -41,18 +41,20 @@ _Daten:_ <br/>
 | bestaetigt | boolean | Notlage bestätigt |
 | offen | boolean | Notlage offen |
 
-### Event "Tracker tracked"
+### Event "Tracker"
 
 ![Tracker - Event](images/event-tracker.svg)
 
 
 _Subdomäne:_ <br/> Draußen Ortung
 
-_Zeitpunkt des Auftretens:_ <br/> In regelmäßigen Abständen übermittelt die Subdomäne _Draußen-Ortung_  GPS-Koordinaten, welche den aktuellen Standort einer DVP angeben.
+_Zeitpunkt des Auftretens:_ <br/>
+Event-Typ "tracker-tracked": In regelmäßigen Abständen übermittelt die Subdomäne _Draußen-Ortung_  GPS-Koordinaten, welche den aktuellen Standort einer DVP angeben.
 
-_Auswirkung auf Subdomäne UV:_ <br/> Die GPS-Koordinaten werden für einen definierten Zeitraum (t = 300s) in einer Datenbank gespeichert, damit im Falle eines UV-Ereignisses auf diese Zugegriffen werden kann und gefiltert werden kann, welche DVP betroffen sein könnte.  
+_Auswirkung auf Subdomäne UV:_ <br/>
+Event-Typ "tracker-tracked": Die GPS-Koordinaten werden für einen definierten Zeitraum (t = 300s) in einer Datenbank gespeichert, damit im Falle eines UV-Ereignisses auf diese Zugegriffen werden kann und gefiltert werden kann, welche DVP betroffen sein könnte.  
 
-_Daten:_ <br/>
+_Payload:_ <br/>
 
 | Name | Typ  | Beschreibung |
 |---|---|---|
@@ -61,19 +63,22 @@ _Daten:_ <br/>
 
 
 
-### Event "DVP geändert"
+### Event "DVP"
 <br/>
 
 ![DVP - Event](images/event-dvp.svg)
 
-TODO: Payload JSON
-
-
 _Subdomäne:_ <br/> Dementiell veränderte Person
 
-_Zeitpunkt des Auftretens:_ <br/> Die Daten einer dementiell veränderten Personen haben sich geändert.
+_Zeitpunkt des Auftretens:_ <br/>
+Event-Typ "dvp-created": Eine neue dementiell veränderte Person wurde hinzugefügt. <br/>
+Event-Typ "dvp-updated": Die Daten einer dementiell veränderten Person haben sich geändert. <br/>
+Event-Typ "dvp-deleted": Eine dementiell veränderte Person wurde entfernt. <br/>
 
-_Auswirkung auf Subdomäne UV:_ <br/> Beziehen sich die Datenänderung auf die Tracker-Id oder die BildUrl muss die in der Subdomäne UV vorgehaltene DVP Instanz dementsprechend angepasst werden.
+_Auswirkung auf Subdomäne UV:_
+Event-Typ "dvp-created": Die neue dementiell veränderte Person wird mit ihren Daten hinzugefügt. <br/>
+Event-Typ "dvp-updated": Beziehen sich die Datenänderung auf die Tracker-Id oder die BildUrl wird die in der Subdomäne UV vorgehaltene DVP Instanz dementsprechend angepasst. <br/>
+Event-Typ "dvp-deleted": Die in der Subdomäne UV vorgehaltene DVP Instanz wird gelöscht.  <br/>
 
 _Payload:_ <br/>
 
@@ -135,5 +140,3 @@ _Payload:_ <br/>
 | Name | Typ | Beschreibung |
 | --- | --- | --- |
 | key | string | Tracker-Id der DVP |
-
-
