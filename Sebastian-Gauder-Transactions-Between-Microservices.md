@@ -29,14 +29,14 @@
 ## Regeln für das Eventing
 
 1) Events müssen self-contained sein:
-  * jedes Event stellt allein einen konsistenten Zustand dar
-  * Transaktionale Vollständigkeit
-  * teilweise umdenken beim Event-Design erforderlich, um transaktionale Vollständigkeit zu gewährleisten
+   * jedes Event stellt allein einen konsistenten Zustand dar
+   * Transaktionale Vollständigkeit
+   * teilweise umdenken beim Event-Design erforderlich, um transaktionale Vollständigkeit zu gewährleisten
 2) only publish facts
-  * Reihenfolge einhalten: Es passiert etwas, speichern, publishen
+   * Reihenfolge einhalten: Es passiert etwas, speichern, publishen
 3) Events sind immer mit einer root entity assoziiert.
-  * Events enthalten die vollständige Aggregate
-  * Hilft bei Log Compaction
+   * Events enthalten die vollständige Aggregate
+   * Hilft bei Log Compaction
 
 ## Gründe gegen Eventing
 
