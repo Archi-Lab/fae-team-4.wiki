@@ -1,3 +1,29 @@
+## Version 6
+In vorherigen Versionen war der Tracker einer DVP, welcher dazu genutzt wird, eine DVP zu orten nicht im Bounded Context enthalten. Aus diesem Grund wurde dieser in Form eines Value Objects zu einer DVP hinzugefügt.
+
+**Entities:**
+* Anlaufstelle
+* MAS
+* UV-Ereignis
+* DVP
+
+**Value Objects:**
+* DVP-UVE-Liste
+* DVP-Position
+* AS-Position
+* DVP-Bild
+* Sprachnachricht
+* Danke-Nachricht
+* Positionsliste
+* Tracker
+
+**Aggregates:** (_root_)
+* _Anlaufstelle (AS)_ mit MAS, AS-Position
+* _UV-Ereignis_ mit Sprachnachricht, Danke-Nachricht, DVP-UVE-Liste, DVP, DVP-Position, DVP-Bild
+* _DVP_ mit Positionsliste
+
+![Context Map](images/ContextMap_200219.png)
+
 ## Version 5
 Bei den vorherigen Versionen wurde angenommen, dass ein UV-Ereignis 1..n DVPs beinhaltet und mitsamt diesen auch verschickt wird, da nicht immer eindeutig bestimmbar ist, welche DVP genau Hilfe benötigt. Schlussendlich soll für jede DVP, welche eventuell Hilfe benötigt, ein gesondertes Ereignis erstellt werden. Diese Ereignis wird "DVP-UVE" genannt und beinhaltet unter anderem die hilfsbedürftige DVP. Jedes UV-Ereignis enthält für jede potenziell hilfsbedürftige DVP ein DVP-UVE. Dieses kann im weiteren Verlauf wieder verworfen werden, wenn sich herausstellen sollte, dass eine DVP doch keine Hilfe benötigt. Infolgedessen wird ein DVP-UVE als Value Object betrachtet. Auch die Subdomäne "Behebung einer Notlage" erhält im Event kein UV-Ereignis, sondern ein DVP-UVE für jede hilfsbedürftige DVP. Zugleich enthält nun das DVP-UVE die benötigte Sprachnachricht, welche schlussendlich von der Subdomäne "Behebung einer Notlage" den Bezugspersonen zugestellt werden soll.
 
