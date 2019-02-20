@@ -6,17 +6,17 @@ Es ist nicht immer einfach, die Größe eines Microservices festzulegen. Wenn er
 ## Kommunikation zwischen Services
 ### Pull vor push bevorzugen
 Pulling macht es für den Producer einfacher als Pushing, sich zu merken 
-	- welcher Consumer neu ist
-	- welcher Consumer welches Event konsumiert hat
-	- welcher Consumer nicht verfügbar ist
-	- welcher Consumer welches Feedback zurückgegeben hat
-###Zerlegung von Event und Resource
+- welcher Consumer neu ist
+- welcher Consumer welches Event konsumiert hat
+- welcher Consumer nicht verfügbar ist
+- welcher Consumer welches Feedback zurückgegeben hat
+### Zerlegung von Event und Resource
 Bei der Zerlegung von Event und Resource beinhaltet das Event eine id und Referenz zur Resource. Daraus resultieren folgende Vorteile:
-	- Beim Verändern der Struktur der Resource ändert sich nicht die Form des Events, sodass diese zu jeder Zeit interpretiert werden können, auch wenn sich die Resource ändert.
-	- Ein Status Attribut im Event kann unter anderem dazu genutzt werden, um zu entscheiden, ob die Resource neu gelesen werden muss oder nicht.
-	- Wenn der Consumer offline war und alle verlorenen Events empfängt, kann er lediglich das neuste lesen. Somit wird Kommunikationsoverhead eingespart
-###Pushing kann auch gerechtfertigt sein
-	- bspw. Logging
+- Beim Verändern der Struktur der Resource ändert sich nicht die Form des Events, sodass diese zu jeder Zeit interpretiert werden können, auch wenn sich die Resource ändert.
+- Ein Status Attribut im Event kann unter anderem dazu genutzt werden, um zu entscheiden, ob die Resource neu gelesen werden muss oder nicht.
+- Wenn der Consumer offline war und alle verlorenen Events empfängt, kann er lediglich das neuste lesen. Somit wird Kommunikationsoverhead eingespart
+### Pushing kann auch gerechtfertigt sein
+- bspw. Logging
 
 ## No Big Bang Releases
 Inkrementale Releases sollten bevorzugt werden, sodass der Impact eines Releases sofort evaluiert werden kann.
