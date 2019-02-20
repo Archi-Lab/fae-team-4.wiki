@@ -201,4 +201,54 @@ Momentan wird die Sprachnachricht im UVE und im DVP_UVE gespeichert, da das DVP_
 TBD Selina??? Für welche "Lösung" haben wir uns nun entschieden?
 
 #### Implementierung des REST-Controllers
-TBD: Jann
+Einige Methoden, welche dazu dienen UV-Ereignisse anzulegen und zu bearbeiten, werden automatisch von dem Spring-Framework erzeugt. Dies geschieht über die Annotation @RepositoryRestController:
+```java
+@RepositoryRestController
+public class UVEreignisController {
+    private final UVEreignisRepository uvEreignisRepository;
+	...
+}
+```
+Nachdem ein UV-Ereignis über den Prozess der Meldung eines ungewöhnlichen Verhaltens erstellt wurde, muss dieses über eine Message-Queue zu anderen Subdomänen geladen. Um diesen Prozess anzustoßen, wurde eine Methode implementiert, welche das UV-Ereignis über einen Service verschickt:
+```java
+@RepositoryRestController
+public class UVEreignisController {
+
+    private static final Logger LOGGER = LoggerFactory.getLogger(UVEreignisController.class);
+    private final UVEreignisRepository uvEreignisRepository;
+
+    @Autowired
+    private final DvpUvePublisher dvpUvePublisher;
+
+
+    @Autowired
+    public UVEreignisController(UVEreignisRepository uvEreignisRepository, DvpUvePublisher dvpUvePublisher){
+        this.uvEreignisRepository = uvEreignisRepository;
+        this.dvpUvePublisher = dvpUvePublisher;
+    }
+
+    @PutMapping("/uvereignisse/{id}/senden")
+    ResponseEntity<?> setUVEreignisSenden(@PathVariable Long id) {
+
+        final Optional<UVEreignis> optUVEreignis = this.uvEreignisRepository.findById(id);
+
+        if(optUVEreignis.isPresent())
+        {
+            UVEreignis uvEreignis = optUVEreignis.get();
+
+            if(uvEreignis.getStatus() == Status.ERSTELLT)
+            {
+                Resource<UVEreignis> resource = new Resource<>(uvEreignis);
+                resource.add(linkTo(methodOn(UVEreignisController.class).setUVEreignisSenden(id)).withSelfRel());
+                dvpUvePublisher.sendeUVEreignis(uvEreignis);
+                return ResponseEntity.ok(resource);
+            }
+            LOGGER.info("UVEreignis wurde schon versendet.");
+            return new ResponseEntity<>(HttpStatus.CONFLICT);
+        } else {
+            LOGGER.info("UVEreignis<+"+ id+"> wurde nicht gefunden");
+            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+        }
+    }
+}
+```
