@@ -18,13 +18,13 @@ Beim Resilience Engineering wird versucht, bestmöglich zu scheitern, d.h. mit s
 ### Maßnahmen
 
 #### first class citizens
--> Schlüssel zum Gewährleisten der Belastbarkeit
+-> Grundvoraussetzung für die Gewährleistung von Belastbarkeit
 * continous delivery pipeline aufsetzen
 * Monitoring, Logging und Tracing
 * Testen: Unit tests, integration tests, functional tests, performance test
 * alles im Code einschließen (auch infrastructure und continous delivery pipelines)
 
-#### Möglichkeiten Fehler zu behandeln
+#### Methoden zur Steigerung der Resilience
 * Skalierung von Services
 * feature toggle
 * circuit breaker
@@ -49,9 +49,9 @@ Es ist sehr wichtig zu wissen, was in seiner Anwendung passiert. Wenn ein Fehler
   * Logging von Errors, Events, etc.
   * Namenskonventionen verwenden
   * Log Daten auf einem zentralen Dashboard sichtbar machen (z.B. auf einem Monitor im Teamraum)
-  * Tools: ELK stack, Splunk, etc.
+  * Tools: ELK Stack, Splunk, etc.
 * Monitoring
-  * basic Monitoring: überprüfen, ob die Anwendung "is up and running"
+  * Basic Monitoring: überprüfen, ob die Anwendung "is up and running"
   * System-, Anwendungs- und Datenbankmetriken definieren
     <br/> -> Achtung: Metriken beinhalten keine genauen Daten, da die Daten über einen längeren Zeitraum aggregiert werden.
   * Daten auf einem zentralen Dashboard sichtbar machen
@@ -70,7 +70,7 @@ Es ist sehr wichtig zu wissen, was in seiner Anwendung passiert. Wenn ein Fehler
 
 ## Disaster recovery strategies
 
-### Informiert sein über Aktivsystem
+### 1. Informiert sein über Aktivsystem
 * Monitoring
   * real-time Monitoring von Anwendungs- und Systemlogs
   * Metriken
