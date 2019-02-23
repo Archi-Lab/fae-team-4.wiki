@@ -112,3 +112,6 @@ In der Consumer-Methode (siehe 2. Consuming Messages) wird ein Object dieser Kla
 ### Producer
 
 Nachdem ungewöhnliches Verhalten festgestellt und die Menge an hilfsbedürftigen DVPs ermittelt wurde, werden die individuellen DvpUves (Ungewöhnliches Verhalten bezogen auf eine DVP) in Events umgewandelt. Sowohl für die ID, als auch für den Key des Events wird dabei eine zufällige UUID erzeugt. Dies reicht aus, da ein DvpUve nur einmal erstellt wird und danach nicht mehr geupdated werden soll. Somit müssen also auch keine Events verschickt werden, nachdem CRUD Operationen auf einem DvpUve ausgeführt wurden. Schlussendlich werden diese DvpUveEvents unter dem Topic "dvpuve" über die Kafka Queue verteilt. Ein verschicktes Event weist folgende Struktur auf:
+-> Todo Jann: Anpassen 
+--> Text gehört unter Konzept Events
+--> hier wirklich Implementierung beschreiben
