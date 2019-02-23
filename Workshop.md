@@ -1,6 +1,6 @@
 # Fach-Workshop zur Fallstudie
 Am 14.12.2018 fand ein Workshop zusammen mit einer Lehrveranstaltung aus der Sozialarbeit (mit Prof. Dr. Isabel Zorn) statt. Im gemeinsamen Austausch mit den Studierenden des Bachelorstudiengangs "Soziale Arbeit" wurden Anmerkungen zur Fachlichkeit der Fallstudie gesammelt.
-Diese gesammelten Anmerkungen werden gemeinsam mit potenziellen Lösungsvorschlägen bzw. Fragen an die AOK im folgenden dargelegt.  
+Diese gesammelten Anmerkungen werden gemeinsam mit potenziellen Lösungsvorschlägen bzw. Fragen an die AOK im Folgenden dargelegt.  
 
 ## Anmerkungen für Subdomäne „Ungewöhnliches Verhalten“
 ### 1. Bilder in App von Anlaufstellen
@@ -82,7 +82,7 @@ Für die MAS kann es schwierig sein, festzustellen, ob es sich gerade um UV hand
 * Soll die App einen Leitfaden beinhalten, die die MAS im Umgang schult bzw. Tipps gibt?
 
 ## Anmerkung für Subdomäne "DVP" und "Ungewöhnliche Route Draußen":
-* Festlegung wer wann die Position einer DVP einsehen darf
+* Festlegung ,wer wann die Position einer DVP einsehen darf
 <br/>Anmerkung:
 <br/>Wenn die Position nur eingesehen werden darf, wenn eine Notlage vorliegt, wird der Vorteil des Systems für Altenheime genommen. In diesem Falle kann eine vermisste DVP nicht geortet werden. Eine Verbesserung der derzeitigen Situation liegt also nur vor, wenn eine Notlage gemeldet wurde.
 * DVP soll einsehen können, wer wann seine Positionsdaten eingesehen hat. Wenn eine Bezugsperson zu oft die Daten eingesehen hat, kann so darauf reagiert werden, indem der Zugang auf die Positionsdaten für diese Bezugsperson gesperrt wird.
