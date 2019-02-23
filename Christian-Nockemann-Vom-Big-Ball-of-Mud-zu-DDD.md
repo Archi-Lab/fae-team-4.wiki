@@ -104,16 +104,18 @@ _Wenn wir Ihnen den MS-Architekturstil nicht vorgegeben hätten, was wäre dann 
 
 ### Für Microservices:
 *	Unabhängige Teams: Viele kleine Teams können unabhängig voneinander arbeiten und deployen. (MS können technische Basis bilden, um agil zu arbeiten.)
-*	Wahrscheinlichkeit, dass der Monolith so gut strukturiert bleibt, ist relativ gering.
+*	Microservices müssen nicht alle denselben Technologiestack nutzen &rarr; Entwickler müssen nicht alle dasselbe Knowhow besitzen
+*	Technische Schulden: Die Wahrscheinlichkeit, dass der Monolith so gut strukturiert bleibt und technische Schulden nicht wieder entstehen, ist relativ gering.
 * Änderbar- und Erweiterbarkeit: Microservices sind einfacher und schneller änderbar und können leicht erweitert werden. Beim Monolithen kann jede Änderung ein Risiko bedeuten (fragil vs. stabil). <br/>
 &rarr; Wettbewerbsvorteil!
 * Schnelle Builds: Durch die "Spaltung" ist jeder MS (in unserem Fall) klein gehalten und kann schneller kompiliert werden.
-*	Skalierbarkeit: System muss mit Lastspitzen gut umgehen können &rarr; beim Monolithen 1. schwieriger 2. teuer  
-*	Microservices müssen nicht alle denselben Technologiestack nutzen &rarr; Entwickler müssen nicht alle dasselbe Knowhow besitzen
+*	Skalierbarkeit und Verteilbarkeit: System muss mit Lastspitzen gut umgehen können &rarr; beim Monolithen 1. schwieriger 2. teuer  
+
 
 ### gegen Microservices:
 * Transaktionen: fehlende Transaktionalität von Microservices ist ein Risiko
 * Kommunikationsherausforderung: Durch Aufteilung des Teams ist eine "Abkapslung" möglich &rarr; Erhöhter Kommunikationsaufwand! Teams müssen sich gegenseitig austauschen. (Problem bei Monolith ebenfalls vorhanden, jedoch ist hier eine ständige Absprache notwendig, wegen der Abhängigkeiten.)
+* Tests: Es entsteht ein erheblicher Mehraufwand durch die Koordination von Tests zwischen den Mircoservices. 
 
 Gesetz des Falles, dass wir nicht die Aufgabe bekommen hätten Microservices zu bauen, hätten wir vermutlich einen Monolithen gebaut. Dies jedoch nicht, weil wir überzeugt davon sind, dass dies die bessere Lösung ist, sondern vielmehr, weil wir es so kennen, es also "gewohnt sind".
 Wenn wir uns bereits mit Microservices ausgekannt hätten, hätten wir Microservices implementiert, da wir den Ablauf und die Vorteile erkannt und gekannt hätten.
@@ -130,6 +132,7 @@ Fällt die strategische Entscheidung auf Mircoservices, kann jedes Team für die
 
 Generell kann also jede Subdomäne für sich selbst entscheiden (taktisch). Allerdings kann es bei Überschneidungspunkten komplizierter werden Daten, Schnittstellen usw. entsprechend zur Verfügung zu stellen, wenn ein oder mehrere Teams auf Basis eines Monolithen arbeiten. Auf dem heutigen Stand des Projektes sollte dies allerdings noch kein Problem darstellen . <br/>
 &rarr; Ja, jede Subdomäne kann rein theoretisch für sich selbst entscheiden. Sinnvoll ist jedoch eine gemeinsame Entscheidung für Microservices, um deren Vorteile voll ausschöpfen zu können. <br/>
-&rarr; Ein gemeinsamer Monolith wäre extrem schwer umsetzbar gewesen, da Abhängikeiten und Transaktionalität sehr viel Abstimmung und Kommunikation erfordert hätten (was vor allem im Kontext der Hochschule kaum möglich gewesen wäre).
-&rarr; Auf lange Sicht (strategisch) ist ein Monolith (innerhalb einer Subdomäne) weniger geeignet, da durch das Hinzukommen neuer Anforderungen und Funktionen immer mehr Abhängigkeiten entstehen. Dadurch läuft der Monolith Gefahr unübersichtlicher zu werden. Die Erweiterbarkeit und Änderbarkeit wäre dadurch gefährdet. <br/>
+&rarr; Ein gemeinsamer Monolith wäre extrem schwer umsetzbar gewesen, da Abhängikeiten und Transaktionalität sehr viel Abstimmung und Kommunikation erfordert hätten (was vor allem im Kontext der Hochschule kaum möglich gewesen wäre).<br/>
+&rarr; Auf lange Sicht (strategisch) ist ein Monolith (innerhalb einer Subdomäne) weniger geeignet, da durch das Hinzukommen neuer Anforderungen und Funktionen immer mehr Abhängigkeiten entstehen. Dadurch läuft der Monolith Gefahr unübersichtlicher zu werden. Die Erweiterbarkeit und Änderbarkeit wäre dadurch gefährdet.
+<br/>
 Für das gesamte Projekt bieten Microservices daher eindeutig mehr Vorteile (siehe oben) als ein "gut strukturierter" Software-Monolith. Generell gilt, je komplexer die Anforderungen und je mehr hinzu kommen, desto schwieriger wird es die "gute Strukturiertheit" des Monolithen zu erhalten. Das bedeutet: desto eher lohnen sich Microservices bzw. ist eine Aufteilung in Microservices sinnvoll.
