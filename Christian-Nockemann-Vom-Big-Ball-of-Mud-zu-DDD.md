@@ -127,7 +127,7 @@ Subdomäne ihre Entscheidung unabhängig für sich selbst treffen (taktisch)?_
 * Strategie = langfristige und grundsätzliche Ausrichtung: Das große Ganze, der Big Plan
 * Taktik = Mittel, um strategische Ziele zu erreichen: mittelfristig, weniger detailliert
 
-Die Entscheidung, ob das gesamte Projekt "GPS Schuhsohle" als Monotlith implementiert werden soll, ist eine strategische Entscheidung. Alle Teams müssen dies gemeinsam entscheiden.
+Die Entscheidung, ob das gesamte Projekt "GPS Schuhsohle" als gemeinsamer Monotlith implementiert werden soll, ist eine strategische Entscheidung. Alle Teams müssen diese Entscheidung gemeinsam für die gesamte Applikationsdomäne treffen.
 Fällt die strategische Entscheidung auf Mircoservices, kann jedes Team für die eigene Subdomäne entscheiden, ob es diese als Monolithen oder als Microservice umsetzen möchte. Dies ist eine taktische Entscheidung.
 
 Generell kann also jede Subdomäne für sich selbst entscheiden (taktisch). Allerdings kann es bei Überschneidungspunkten komplizierter werden Daten, Schnittstellen usw. entsprechend zur Verfügung zu stellen, wenn ein oder mehrere Teams auf Basis eines Monolithen arbeiten. Auf dem heutigen Stand des Projektes sollte dies allerdings noch kein Problem darstellen . <br/>
