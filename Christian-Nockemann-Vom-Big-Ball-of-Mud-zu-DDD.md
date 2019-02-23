@@ -66,7 +66,7 @@ Es gibt einzelne Maven Artefakte, die aber immer noch gemeinsam deployed werden 
 ### Onion-Pattern
 1) Domain Model: Keine Frameworks! &rarr; Vendor Lock-In
 2) Domain Services: Bestenfalls auch frei von technischen Details &rarr; Fachliche Business Logik in Value Objects (zustandslos!)
-3) Application Services: Keine Business Logik, sonder Verschaltung, um Use Cases abzubilden (auch frei von techn. Details)
+3) Application Services: Keine Business Logik, sondern Verschaltung, um Use Cases abzubilden (auch frei von techn. Details)
 4) Letzte Schicht: UI, ... greifen alle von außen drauf zu
 
 ### Inversion of Control (IoC)
@@ -77,13 +77,13 @@ Es gibt einzelne Maven Artefakte, die aber immer noch gemeinsam deployed werden 
 ### API & Impl
 
 Zirkuläre Abhängigkeiten entstehen aus Unwissenheit und Ignoranz
-&rarr; DRY (Don't repeat yourself) vs "WET" (Write everything twice) Aber nur innerhalb der Domäne!
+</br> &rarr; DRY (Don't repeat yourself) vs "WET" (Write everything twice) Aber nur innerhalb der Domäne!
 
 ## Wie? - Zwischenziel #2
 NEUE LAUFZEITUMGEBUNG UND GETRENNTE DOMÄNEN
 
 Big Picture - die strategische Sicht: </br>
-Was ist unser neuer Technologie-Stack? (Betrieb weiterhin nicht beeinträgtigt!)
+Was ist unser neuer Technologie-Stack? (Betrieb weiterhin nicht beeinträchtigt!)
 * Domänenexperten befragen
 * Builds unabhängig voneinander machen <br/>
 &rarr; Bounded Context wird nicht ganz erreicht, lediglich Annäherung
@@ -113,7 +113,7 @@ _Wenn wir Ihnen den MS-Architekturstil nicht vorgegeben hätten, was wäre dann 
 
 ### gegen Microservices:
 * Transaktionen: fehlende Transaktionalität von Microservices ist ein Risiko
-* Kommunikationsherausforderung: Durch Aufteilung des Teams ist eine "Abkapslung" möglich &rarr; Erhöhter Kommunikationsaufwand! Teams müssen sich gegenseitig austauschen. (Problem bei Monolith ebenfalls vorhanden, jedoch ist hier eine ständige Absprache notwenig, wegen der (zirkulären) Abhängigkeiten.)
+* Kommunikationsherausforderung: Durch Aufteilung des Teams ist eine "Abkapslung" möglich &rarr; Erhöhter Kommunikationsaufwand! Teams müssen sich gegenseitig austauschen. (Problem bei Monolith ebenfalls vorhanden, jedoch ist hier eine ständige Absprache notwendig, wegen der Abhängigkeiten.)
 
 Gesetz des Falles, dass wir nicht die Aufgabe bekommen hätten Microservices zu bauen, hätten wir vermutlich einen Monolithen gebaut. Dies jedoch nicht, weil wir überzeugt davon sind, dass dies die bessere Lösung ist, sondern vielmehr, weil wir es so kennen, es also "gewohnt sind".
 Wenn wir uns bereits mit Microservices ausgekannt hätten, hätten wir Microservices implementiert, da wir den Ablauf und die Vorteile erkannt und gekannt hätten.
@@ -125,9 +125,11 @@ Subdomäne ihre Entscheidung unabhängig für sich selbst treffen (taktisch)?_
 * Strategie = langfristige und grundsätzliche Ausrichtung: Das große Ganze, der Big Plan
 * Taktik = Mittel, um strategische Ziele zu erreichen: mittelfristig, weniger detailliert
 
-Generell kann das jede Subdomäne für sich selbst entscheiden. Allerdings kann es bei Überschneidungspunkten komplizierter werden Daten, Schnittstellen und dergleichen entsprechend zur Verfügung zu stellen, wenn ein oder mehrere Teams auf Basis eines Monolithen arbeiten. Auf dem Stand, auf dem sich das Projekt im Moment befindet, sollte das allerdings kein größeres Problem darstellen und jede Subdomäne könnte für sich selbst entscheiden (taktisch). <br/>
-&rarr; Ja, jede Subdomäne kann rein theoretisch für sich selbst entscheiden, sinnvoll wäre allerdings eine gemeinsame Entscheidung für Microservices, um deren Vorteile voll ausschöpfen zu können. <br/>
-&rarr; Ein gemeinsamer Monolith wäre extrem schwer umsetzbar gewesen, da Abhängikeiten und Transaktionalität sehr viel Abstimmung und Kommunikation erfordert hätten (was vor allem im Kontext der Hochschule kaum möglich gewesen wäre).
+Die Entscheidung, ob das gesamte Projekt "GPS Schuhsohle" als Monotlith implementiert werden soll, ist eine strategische Entscheidung. Alle Teams müssen dies gemeinsam entscheiden.
+Fällt die strategische Entscheidung auf Mircoservices, kann jedes Team für die eigene Subdomäne entscheiden, ob es diese als Monolithen oder als Microservice umsetzen möchte. Dies ist eine taktische Entscheidung.
 
-Auf lange Sicht (strategisch) ist ein Monolith weniger geeignet, da durch das Hinzukommen neuer Anforderungen und Funktionen immer mehr Abhängigkeiten entstehen könnten und der Monolith (einer Subdomäne) dadurch Gefahr läuft unübersichtlicher zu werden. Die Erweiterbarkeit und Änderbarkeit wäre dadurch gefährdet. <br/>
-Auf lange Sicht und für das gesamte Projekt bieten Microservices daher eindeutig mehr Vorteile (siehe oben) als ein "gut strukturierter" Software-Monolith. Generell gilt, je komplexer die Anforderungen und je mehr hinzu kommen, desto schwieriger wird es die "gute Strukturiertheit" des Monolithen zu erhalten. Ergo: desto eher lohnen sich Microservices bzw. ist eine Aufteilung in Microservices sinnvoll.
+Generell kann also jede Subdomäne für sich selbst entscheiden (taktisch). Allerdings kann es bei Überschneidungspunkten komplizierter werden Daten, Schnittstellen usw. entsprechend zur Verfügung zu stellen, wenn ein oder mehrere Teams auf Basis eines Monolithen arbeiten. Auf dem heutigen Stand des Projektes sollte dies allerdings noch kein Problem darstellen . <br/>
+&rarr; Ja, jede Subdomäne kann rein theoretisch für sich selbst entscheiden. Sinnvoll ist jedoch eine gemeinsame Entscheidung für Microservices, um deren Vorteile voll ausschöpfen zu können. <br/>
+&rarr; Ein gemeinsamer Monolith wäre extrem schwer umsetzbar gewesen, da Abhängikeiten und Transaktionalität sehr viel Abstimmung und Kommunikation erfordert hätten (was vor allem im Kontext der Hochschule kaum möglich gewesen wäre).
+&rarr; Auf lange Sicht (strategisch) ist ein Monolith (innerhalb einer Subdomäne) weniger geeignet, da durch das Hinzukommen neuer Anforderungen und Funktionen immer mehr Abhängigkeiten entstehen. Dadurch läuft der Monolith Gefahr unübersichtlicher zu werden. Die Erweiterbarkeit und Änderbarkeit wäre dadurch gefährdet. <br/>
+Für das gesamte Projekt bieten Microservices daher eindeutig mehr Vorteile (siehe oben) als ein "gut strukturierter" Software-Monolith. Generell gilt, je komplexer die Anforderungen und je mehr hinzu kommen, desto schwieriger wird es die "gute Strukturiertheit" des Monolithen zu erhalten. Das bedeutet: desto eher lohnen sich Microservices bzw. ist eine Aufteilung in Microservices sinnvoll.
