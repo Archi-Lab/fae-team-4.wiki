@@ -24,8 +24,6 @@ Services do not share databases
 
 -> Lösung: Frontend besteht aus Templates (Grundrezept) und dynamischem Content (Fragments)
 
-## Challenges bei UI Composition
-
 ## Dynamic UI Composition
 
 ![REWE DUC](images/REWE_DUC.jpg)
