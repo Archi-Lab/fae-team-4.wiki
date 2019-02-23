@@ -16,6 +16,38 @@ _Payload:_ <br/>
 | DVP | DVP  | potentielle DVP, die sich ungewöhnlich verhält |
 | GPS | GPS | [GPS-Koordinaten](#gps-koordinaten) unter welchen das Ereignis gemeldet wurde (AS GPS) |
 
+Beispiel:
+```json
+{
+   "payload":{
+      "dvPerson":{
+         "dvpId":5,
+         "bild":{
+            "bild":"DVP1ImageURL.png"
+         },
+         "position":{
+            "latitude":{
+               "latitude":10.0
+            },
+            "longitude":{
+               "longitude":20.0
+            }
+         }
+      },
+      "sprachnachricht":{
+         "sprachnachricht":"AAAAAAA="
+      },
+      "status":"ABGESCHICKT",
+      "dvpUveId":"86a3a675-e4da-42de-8b6f-7dbe21feeaeb"
+   },
+   "id":"f8375b48-6d14-4286-a4e7-bc82d5993da2",
+   "time":"2019-01-14T14:11:48.716Z",
+   "type":"dvpuve",
+   "version":0,
+   "key":"86a3a675-e4da-42de-8b6f-7dbe21feeaeb"
+}
+```
+
 ## Events anderer Subdomänen, die die Subdomäne UV abonniert
 
 ### Event "Notlage"
