@@ -4,7 +4,7 @@
 
 ### Problem
   - Wie kann man das Frontend skalieren?
-  - Monolith mit vielen Entwicklern funktioniet nicht gut
+  - Frontend-Monolith mit vielen Entwicklern funktioniert nicht gut
   - Microservices funktionieren gut im Backend
   - Kann man Frontend genauso skalieren?
 
@@ -41,7 +41,7 @@ Services do not share databases
   - Ein Team stellt alle ihre Funktionen bereit (z.B. Warenkorb und zugehörige Buttons)
 
 
-## Herausforderungen 
+## Herausforderungen
 ### Simplicity & Maintainability
   - von Grund auf Entkoppeln und dies mit allen Services unterstützen
   - Soweit wie möglich an HTML Standards halten, nicht alles neu erfinden
@@ -53,12 +53,12 @@ Services do not share databases
   - immer volle URLs (Performance, URLs müssen nicht zusammengebaut werden,
     müssen nicht mehr interpretiert werden)
   - Parameter in dynamischen Routen
-  - parraleles Auflösen von includes, rendern muss aber seriell sein
+  - paralleles Auflösen von Includes, rendern muss aber seriell sein
 
 ### Templates & Includes
 
   - CSS und JS müssen scoped werden, um ungewünschte Vermischung beim Design zu vermeiden
-  - mit HTTP2 ist es gut möglich viele assets effizient zu liefern
+  - mit HTTP2 ist es gut möglich, viele Assets effizient zu liefern
 
 ## Migration
   - Alten Monolithen so lange wie nötig als Fallback behalten
@@ -66,7 +66,7 @@ Services do not share databases
 
 ## Performance
   - "Time to first bite" ist wichtigste Metric
-  - Leidet unter dynamischem Zusammenbau, gerade bei hohem Load
+  - Leidet unter dynamischem Zusammenbau, gerade bei hoher Load
   - Event Lag in NodeJS
   - Fragments einzeln cachen (sub fragments können sich ändern)
 
@@ -76,7 +76,7 @@ Services do not share databases
   - Gute Entkopplung kann erreicht werden.
   - Skaliert gut
   - Gateway erlaubt zentrales Tracking, Logging, etc.
-  
+
   - Granularität entscheidet über Aufwand
   - Teams sind extrem autonom
   - Ausliefern wird etwas schwerer
