@@ -111,8 +111,43 @@ In der Consumer-Methode (siehe 2. Consuming Messages) wird ein Object dieser Kla
 
 ### Producer
 
-Nachdem ungewöhnliches Verhalten festgestellt und die Menge an hilfsbedürftigen DVPs ermittelt wurde, werden die individuellen DvpUves (Ungewöhnliches Verhalten bezogen auf eine DVP) in Events umgewandelt. Sowohl für die ID, als auch für den Key des Events wird dabei eine zufällige UUID erzeugt. Dies reicht aus, da ein DvpUve nur einmal erstellt wird und danach nicht mehr geupdated werden soll. Somit müssen also auch keine Events verschickt werden, nachdem CRUD Operationen auf einem DvpUve ausgeführt wurden. Schlussendlich werden diese DvpUveEvents unter dem Topic "dvpuve" über die Kafka Queue verteilt. Ein verschicktes Event weist folgende Struktur auf:
+*1. Producer Configuration*
 
--> Todo Jann: Anpassen 
---> Text gehört unter Konzept Events
---> hier wirklich Implementierung beschreiben
+Damit Nachrichten verschickt werden können, muss genau wie vorher bei den Consumern eine Konfigurationsklasse erstellt werden, in welcher sämtliche Konfiguration vorgenommen wird. Hier wird unter anderem definiert, unter welcher URL der Kafka Broker zu erreichen ist.
+
+Die Konfigurationsklasse muss dabei mit der ```@Configuration```-Annotation gekennzeichnet werden.
+
+Beispiel: Konfiguration des DvpUve-Producers
+```
+@Configuration
+public class KafkaProducerConfiguration {
+
+    private final String servers;
+
+    public KafkaProducerConfiguration(@Value("${eventing.brokers}") final String servers) {
+        this.servers = servers;
+    }
+
+    @Bean
+    public KafkaTemplate<String, String> kafkaTemplate() {
+        return new KafkaTemplate<>(producerFactory());
+    }
+
+    private ProducerFactory<String, String> producerFactory() {
+        return new DefaultKafkaProducerFactory<>(producerConfigs());
+    }
+
+    private Map<String, Object> producerConfigs() {
+        final Map<String, Object> props = new HashMap<>();
+
+        props.put(ProducerConfig.BOOTSTRAP_SERVERS_CONFIG, servers);
+        props.put(ProducerConfig.KEY_SERIALIZER_CLASS_CONFIG, StringSerializer.class);
+        props.put(ProducerConfig.VALUE_SERIALIZER_CLASS_CONFIG, StringSerializer.class);
+        props.put(ProducerConfig.REQUEST_TIMEOUT_MS_CONFIG, 500);
+        props.put(ProducerConfig.RETRIES_CONFIG, 2);
+
+        return props;
+    }
+}
+```
+
