@@ -151,7 +151,7 @@ public class KafkaProducerConfiguration {
 }
 ```
 
-*2. Event Model
+*2. Event Model*
 
 Um ein Event verschicken zu können, muss ein Model existieren, welches Meta-Informationen zu diesem Event enthält. Dazu gehören beispielsweise die Version und ein Identifier.
 
@@ -197,6 +197,55 @@ public class DvpUveEvent implements DomainEvent {
     public String getType()
     {
         return "dvpuve";
+    }
+}
+```
+
+*3. Kafka-Gateway*
+
+Um ein Event nun schlussendlich verschicken zu können, muss eine Komponente namens KafkaGateway das zu verschickende Event serialisieren und über den Kafka Broker verteilen.
+
+Das KafkaGateway stellt also den letzten Schritt dar, welcher nötig ist, um ein Event zu verschicken:
+
+```
+@Component
+public class KafkaGateway {
+    private static final Logger LOGGER = LoggerFactory.getLogger(KafkaGateway.class);
+
+    private final KafkaTemplate<String, String> kafkaTemplate;
+    private final ObjectMapper objectMapper;
+    private final String topic;
+
+    @Autowired
+    public KafkaGateway(final KafkaTemplate<String, String> kafkaTemplate, final ObjectMapper objectMapper,
+        @Value("${eventing.topic}") final String topic) {
+        this.kafkaTemplate = kafkaTemplate;
+        this.objectMapper = objectMapper;
+        this.topic = topic;
+    }
+
+    public ListenableFuture<SendResult<String, String>> publish(final DomainEvent event) {
+        LOGGER.info("publishing event {} to topic {}", event.getId(), topic);
+        return kafkaTemplate.send(topic, event.getKey(), toEventMessage(event));
+    }
+
+    private String toEventMessage(final DomainEvent event) {
+        try {
+            final Map<String, Object> message = new HashMap<String, Object>();
+            message.put("id", event.getId());
+            message.put("key", event.getKey());
+            message.put("time", event.getTime());
+            message.put("type", event.getType());
+            message.put("version", event.getVersion());
+            message.put("payload", objectMapper.readValue(event.getPayload(objectMapper), event.getEntityType()));
+            return objectMapper.writeValueAsString(message);
+        } catch (final JsonProcessingException e) {
+            LOGGER.error("Could not serialize event with id {}", event.getId(), e);
+            return "";
+        } catch (IOException e) {
+            LOGGER.error("Could not read payload for event with id {}", event.getId(), e);
+            return "";
+        }
     }
 }
 ```
