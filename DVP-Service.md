@@ -7,6 +7,8 @@
 - Speichert die zur Vearbeitung und Anzeige benötigten Daten zu jeder DVP
 - Postgres DB
 
+![DVP Microservice](images/DVP-Microservice.png)
+
 ## Kommunikation
 
 _Grafik wird noch erstellt_
