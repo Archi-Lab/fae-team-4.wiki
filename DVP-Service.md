@@ -8,7 +8,7 @@
 - Postgres DB
 
 
-![DVP Microservice](images/DVP-Microservice.png)
+![DVP Microservice](images/DVP_Microservice.png)
 
 ## Kommunikation
 
