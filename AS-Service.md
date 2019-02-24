@@ -1,21 +1,18 @@
-**Aktuell nur die kurze Zusammenfassung in Stichpuntken, wird noch ausformuliert**
+# AS Microservice
+Bei dem Anlaufstellen Microservice handelt es sich um einen CRUD Microservice für Anlaufstellen (AS) und die Mitarbeiter einer Anlaufstelle (MAS). Die Mitarbeiter sollen das ungewöhnliche Verhalten einer DVP melden.
 
-- Verwaltet alle Anlaufstellen (AS) wie z.B lokale Bäckerein.
-  - Anlaufstellen sind Teil des Systems und ermöglichen es ihren Mitarbeitern auffällie Personen, bei denen es sich um DVPs handeln könnte, zu melden.
-- Verwaltet die Mitareiter der Anlaufstellen (MAS), z.B. Bäckereifachangestellte
-  - Hat ein techisches Gerät um ein Ungewöhnliches Verhalten zu melden
-  - MAS kann anhand von Bildern (falls vorhanden) DVP auswählen
-  - MAS kann Sprachnachricht aufnehmen
-  - Bekommen nach dem Beheben der Notlage eine Dankenachricht
-- Postgres DB
+<br/>
+
+![AS Microservice](images/AS-Microservice.png)
+
+## Daten
+### AS
+Jede Anlaufstelle hat einen Namen, eine Adresse (Straße, Hausnummer, PLZ, Ort und GPS Position) und eine Liste von Mitarbeitern.
+
+## MAS
+Jeder Mitarbeiter einer Anlaufstelle hat einen Vornamen und Nachnamen.
 
 ## Kommunikation
+- Rest Controller zur Abbildung der CRUD Funktionen für AS und MAS
 
-_Grafik wird noch erstellt_
-
-- CRUD für AS und MAS
-
-### Eingehend
-
-### Ausgehend
 
