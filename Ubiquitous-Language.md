@@ -1,4 +1,4 @@
-Die Ubiquitous Language wurde am 29.01.2019 zuletzt aktualisiert.
+Die Ubiquitous Language wurde am 25.02.2019 zuletzt aktualisiert.
 
 Die Abkürzungen wurden in diesem Wiki sowie im Code verwendet - der Einfachheit wegen.
 
@@ -16,7 +16,7 @@ Die Abkürzungen wurden in diesem Wiki sowie im Code verwendet - der Einfachheit
 |:---------------------------------------|:------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|:------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | UV                                    | Ungewöhnliches Verhalten  | Eine DVP zeigt ungewöhnliches Verhalten, wenn sie verwirrt umher läuft, sich auffällig verhält (wirr spricht, herumschreit, laut ist), sich ihrem/seinem eigenen Verhalten nicht bewusst ist und Hilfe braucht, es sich dabei aber nicht um einen Notfall handelt.                                                                                                                                                            |
 | UV-DVP | UV DVP | Eine dementiell veränderte Person, die ungewöhnliches Verhalten zeigt.
-| STN                                    | Stadtteil-Netzwerk | Ein Netzwerk von Geschäften in einer Stadt/einem Stadtteil, die als Anlaufstelle für DVPs und deren Bezugspersonen fungieren.                                                                                                                                                                       |
+| ST-N                                    | Stadtteil-Netzwerk | Ein Netzwerk von Geschäften in einer Stadt/einem Stadtteil, die als Anlaufstelle für DVPs und deren Bezugspersonen fungieren.                                                                                                                                                                       |
 | AS                                    | Anlaufstelle   | Ein fester Bestandteil des Stadtteil-Netzwerks. Ein Geschäft, das sich bereit erklärt hat ungewöhnliches Verhalten von DVPs zu melden, wenn diese von den MAS beobachtet werden.                                                                                                                                                                       |
 | SN                                    | Sprachnachricht                  | Eine Audioaufnahme, die von der MAS aufgenommen und mit einem UV-Ereignis mitgesendet werden kann. Diese sollte nähere Informationen zu den Beobachtungen der MAS bezüglich des UVs der DVP enthalten.                                                                                                                                                     |
 | DN                                    | Danke-Nachricht      | Eine automatisch generierte Nachricht, die in Schriftform an die MAS gesendet wird, die das UV gemeldet hat. Als Dankeschön für die Mithilfe.                                                                                                                                                                  |
@@ -28,7 +28,7 @@ Die Abkürzungen wurden in diesem Wiki sowie im Code verwendet - der Einfachheit
 | UVE                           | UV-Ereignis | Wird ausgelöst, sobald ein(e) MAS einen bestimmten Knopf in der MAS-App drückt, um anzuzeigen, dass eine DVP in der Nähe der AS UV aufweist.                                                                                      |
 | DVP-UVE | DVP-UVEvent | Das Event mit der betroffenen (h-)DVP, welches an "Behebung einer Notlage" gesendet wird. (Ein UVE enthält pro h-DVP ein DVP-UVE.)
 | DVP-Bild                      |  DVP-Bild | Ein Foto der DVP aus der Datenbank des Systems. (Existiert nur, wenn die DVP eines angegeben und eingewilligt hat, dass dieses Bild Dritten gezeigt werden darf.)|
-| BEN                      |  Subdomäne "Behebung einer Notlage" | Die Subdomäne "Behebung einer Notlage" ist zuständig dafür die Bezugpersonen einer DVP bei einer Notlage (z.B. UVE) zu informieren, damit diese der DVP zur Hilfe kommen können.
+| Beh. NL                      |  Subdomäne "Behebung einer Notlage" | Die Subdomäne "Behebung einer Notlage" ist zuständig dafür die Bezugpersonen einer DVP bei einer Notlage (z.B. UVE) zu informieren, damit diese der DVP zur Hilfe kommen können.
 
 
 ### Events
@@ -48,6 +48,3 @@ Die Abkürzungen wurden in diesem Wiki sowie im Code verwendet - der Einfachheit
 | AS-Service | AS Microservice | Der Microservice, der für die Verwaltung der AS zuständig ist.
 | MAS-App | MAS-Anwendung | Die Handy-App, mit der eine MAS ein UV melden kann.
 | AS-Admin-Service | AS-Admin-Service | Die Web-Anwendung (evtl. responsive und auch für Smartphone geeignet), mit der ein AS-Admin die AS mit ihren MAS verwalten kann.
-
-* Events?
-* Filterung?
