@@ -34,9 +34,10 @@ Die Abkürzungen wurden in diesem Wiki sowie im Code verwendet - der Einfachheit
 ### Events
 | Abkürzung | Begriff | Definition                                                                                                                                                                                      |
 |:---------------------------------------|:------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|:------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| DO-Event | Draußen-Ortung-Event | Alle x Minuten wird von der Draußen-Ortung der Standort (GPS-Daten) einer DVP abgefragt und dann als Event gesendet.
+| Tracker-Event | Tracker-Event | Alle x Minuten wird von der Draußen-Ortung der Standort (GPS-Daten) einer DVP über deren GPS-Tracker abgefragt und dann als Event gesendet.
+| DVP-Event | DVP-Event | Immer, wenn eine Änderung der DVP-Daten vorgenommen wurde, d.h. eine DVP angelegt, gelöscht oder deren Daten verändert wurden, sendet der DVP-Service der Subdomäne DVP ein DVP-Event mit den entsprechenden Daten.
 | UV-Event | Ungewöhnliches-Verhalten-Event | Das Event, das ausgelöst wird sobald die MAS ihre Auswahl von einer oder mehrerer UV-DVPs bestätigt hat. UVE wird quasi abgesendet, indem alle DVP-UVEs an BEN weitergegeben werden und der Status des UVEs auf "versendet" gesetzt wird.
-| NB-Event | Notlage behoben-Event | Das Event, welches anzeigt, dass eine Notlage (nach einem UVE-Event) behoben wurde.
+| Notlage-Event | Notlage-Event | Das Event, welches anzeigt, ob eine Notlage (nach einem UVE-Event) behoben wurde.
 
 
 ### Services
