@@ -36,9 +36,12 @@ Optional kann ein Filter verwendet werden, durch welchen nur DVPs an der überge
 | radius | long | Umkreis |
 
 ## UV-Ereignis
-Die UV-Ereignisse müssen verwaltet werden. Daher muss es möglich sein, ein UV-Ereignis zu erstellen, zu bearbeiten und zu löschen, sowie eine Sprachnachricht hinzuzufügen und den Status zu aktualisieren. Alle UV-Ereignisse bzw. ein spezielles UV-Ereignis ist abrufbar.
+Die UV-Ereignisse müssen verwaltet werden. Daher muss es möglich sein, ein UV-Ereignis zu erstellen, zu bearbeiten und zu löschen und den Status zu aktualisieren. Alle UV-Ereignisse bzw. ein spezielles UV-Ereignis ist abrufbar.
 
-Eine Liste (potentielle DVPs) wird mithilfe des Umkreises um die AS und den GPS-Daten der DVPs erstellt. Diese wird dann durch den MAS gefiltert (hilfsbedürftige DVPs), indem diese/r die Bilder auswählt (0 bis n Bilder), von denen er/sie denkt, dass es sich um die hilfsbedürftige Person handelt. Für jede h-DVP wird ein DvpUve (DVP-UV-Event) erstellt. Das UVE enthält dann diese DvpUve-Liste.  Für jedes DvpUve wird dann ein Event an die Subdomäne "Behebung einer Notlage" übergeben, sodass die zuständige(n) Bezugsperson(en) informiert werden können.
+Eine Liste (potentielle DVPs) wird mithilfe des Umkreises um die AS und den GPS-Daten der DVPs erstellt. Diese wird dann durch den MAS gefiltert (hilfsbedürftige DVPs), indem diese/r die Bilder auswählt (0 bis n Bilder), von denen er/sie denkt, dass es sich um die hilfsbedürftige Person handelt. Zusätzlich kann eine Sprachnachricht aufgenommen werden. Wird im Client (App) das Ereignis abgesendet, wird für jede h-DVP ein DvpUve (DVP-UV-Event) erstellt. Das DvpUve enthält die UVE-Id, die DVP-Id und optional eine Sprachnachricht. Für jedes DvpUve wird dann ein Event an die Subdomäne "Behebung einer Notlage" übergeben, sodass die zuständige(n) Bezugsperson(en) informiert werden können.
+
+Werden Informationen zu einer Statusänderung eines DvpUves erhalten, wird diese Änderung im DvpUve gespeichert. Sind alle DvpUve eines UV-Ereignisses als _gelöst_ markiert, wird der Client über eine generische Nachricht über den neuen Status informiert. Das senden der Dankenachricht wird über eine Push-Mitteilung wie beispielsweise Firebase Cloud Messaging durchgeführt (entweder enthält die Nachricht bereits die relevanten Informationen, oder diese informiert den Client darüber, dass neue Informationen zur Verfügung steht und dieser ruft dann aktiv die neuen Daten ab).
+
 
 | Method 	| URI                                 	      | Action                                  | Request                       	| Response                                          |
 |--------	|-------------------------------------------	|---------------------------------------	|-------------------------------	|---------------------------------------------------|
@@ -47,16 +50,6 @@ Eine Liste (potentielle DVPs) wird mithilfe des Umkreises um die AS und den GPS-
 | GET    	| /uvereignisse/{eId}                       	| Rufe UV-Ereignis ab                    	|                               	| UVEreignis { Anlaufstelle, Sprachnachricht, Status, List&lt;DvpUve> } 	|
 | PATCH/PUT  | /uvereignisse/{eId}                    	| Bearbeite UV-Ereignis                   | List&lt;DvpUve>                 |                                                   |
 | DELETE 	| /uvereignisse/{eId}                       	| Lösche UV-Ereignis                     	|                               	|                                                  	|
-| PATCH  	| /uvereignisse/{eId}/updateStatus            | Aktualisiere Status (nötig?)           	| List&lt;DvpUve>                 |                                                  	|
-| GET    	| /uvereignisse/{eId}/sprachnachricht/{sId} 	| Rufe Sprachnachricht ab               	|                               	| Sprachnachricht                                 	|
-| POST    | /uvereignisse/{eId}/sprachnachricht       	| Erstelle Sprachnachricht für UV-Ereignis  |                               |                                                   |
 | GET    	| /uvereignisse/{eId}/dvpuve                	| Rufe DvpUves ab                       	|                               	| List&lt;DvpUve>                                 	|
-| POST   	| /uvereignisse/{eId}/dvpuve                	| Erstelle DvpUves                       	|                               	|                                                 	|
+| POST   	| /uvereignisse/{eId}/dvpuve                	| Erstelle DvpUves                       	| DVPId, Sprachnachricht (Optional)                              	|                                                 	|
 | GET    	| /uvereignisse/{eId}/dvpuve/{dId}            | Rufe DvpUve ab                        	|                               	| DvpUve { dvPerson, Sprachnachricht, Status }     	|
-| PATCH 	| /uvereignisse/{eId}/dvpuve/{dId}            | Füge DvpUve hinzu (nötig?)             	|                               	|                                                 	|
-| PATCH  	| /uvereignisse/{eId}/dvpuve/{dId}/status    	| Aktualisiere Status (nötig?)           	|                               	| List&lt;DvpUve>                                 	|
-
-### Welche Methoden wollen/müssen/sollten wir anbieten? &#x1F34E;
-
-* GET für UVE(id)status -- Status abrufen extra oder einfach über ganzen Payload?
-* Wo wird generische Dankenachricht erstellt? Sendet der UVE-Service ein Event, wenn Status "behoben" erreicht, auf welches der AS-Service hört, damit DN für MAS generiert wird?
