@@ -93,6 +93,24 @@ _Payload:_ <br/>
 | GPS | GPS | [GPS-Koordinaten](#gps-koordinaten) der DVP |
 | dvpId | int | ID der zugehörigen DVP  |
 
+Beispiel:
+```json
+{
+"payload":{
+    "trackerId":"1df2d81d-c7d0-3981-9049-45af8f76fb6a",
+    "currentPosition":{
+        "longitude":6.95576,
+        "latitude":50.94522,
+        "altitude":0.0
+        }
+    },
+    "id":"9ebdc9b8-20a9-469e-be92-e92819e4e004",
+    "time":"2019-02-25T19:40:05.978Z",
+    "type":"tracker-tracked",
+    "version":0,
+    "key":"1df2d81d-c7d0-3981-9049-45af8f76fb6a"
+}
+```
 
 
 ### Event "DVP"
@@ -123,9 +141,44 @@ _Payload:_ <br/>
 | id | string | ID der DVP |
 | version | int | Version |
 | einwilligung | einwilligung | Einwilligung der DVP |
-| bild | bild | Bild der DVP |
+| bild | bild | Pfad zum Bild der DVP |
 | tracker | tracker | Tracker der DVP |
 | aggregateName | string | Name des Aggregates |
+
+Beispiel (entnommen aus [DVP Event Dokumentation](https://github.com/Archi-Lab/fae-team-2-dementiell-veraenderte-person/wiki/Events)):
+```json
+  {
+    "payload": {
+      "vorname": {
+        "vorname": "Karla"
+      },
+      "nachname": {
+        "nachname": "Kolumna"
+      },
+      "alter": {
+        "alter": 65
+      },
+      "geschlecht": "F",
+      "id": "d7351d9a-9965-4335-a324-77aaf0a8af41",
+      "version": 0,
+      "einwilligung": {
+        "text": "Brauchte ich nie!"
+      },
+      "bild": {
+        "pfad": "Pfad"
+      },
+      "tracker": {
+        "key": "1df2d81d-c7d0-3981-9049-45af8f76fb6a"
+      },
+      "aggregateName": "dvp"
+    },
+    "id": "f2a1be6e-abd3-4b15-9aed-1ec246076272",
+    "time": "2019-01-08T19:33:27.133209Z",
+    "type": "dvp-created",
+    "version": 0,
+    "key": "d7351d9a-9965-4335-a324-77aaf0a8af41"
+  }
+```
 
 
 ### Datenmodelle
@@ -136,6 +189,7 @@ _Payload:_ <br/>
 | --- | --- | --- |
 | latitude | double | Längengrad der GPS-Koordinaten |
 | longitude | double | Breitengrad der GPS-Koordinaten |
+| altitude | double | Höhe der GPS-Koordinaten |
 
 #### Vorname
 
