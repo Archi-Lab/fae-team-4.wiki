@@ -12,7 +12,7 @@ Nach Veröffentlichung wird auf eine Statusänderung des Ereignisses geachtet, u
 Jedes _Ungewöhnlichs Verhalten Ereignis_ besteht aus einer Liste von DVP_UVEs, einer Sprachnachricht, dem Zeitstempel, dem Mitarbeiter einer Anlaufstelle, der das Ereignis ausgelöst hat und dem aktuellen Status des Ereignisses.
 
 ### DVP_UVE
-Jedes DVP_UVE beinhaltet jeweils eine DVP und den Status des UVEs für diese DVP. Damit abgebildet werden kann, wenn mehrere DVPs für ein Ungewöhnliches Verhalten infrage kommen.
+Jedes _DVP_UVE_ beinhaltet jeweils eine DVP und den Status des UVEs für diese DVP. Damit abgebildet werden kann, wenn mehrere DVPs für ein Ungewöhnliches Verhalten infrage kommen.
 
 ## Kommunikation
 
