@@ -1,5 +1,5 @@
 # AS Microservice
-Bei dem Anlaufstellen Microservice handelt es sich um einen CRUD Microservice für Anlaufstellen (AS) und die Mitarbeiter einer Anlaufstelle (MAS). Die Mitarbeiter sollen das ungewöhnliche Verhalten einer DVP melden.
+Bei dem Microservice "Anlaufstellen" handelt es sich um einen CRUD Microservice für Anlaufstellen (AS) und die Mitarbeiter einer Anlaufstelle (MAS). Die Mitarbeiter sollen das ungewöhnliche Verhalten einer DVP melden.
 
 <br/>
 
@@ -14,5 +14,3 @@ Jeder Mitarbeiter einer Anlaufstelle hat einen Vornamen und Nachnamen.
 
 ## Kommunikation
 - Rest Controller zur Abbildung der CRUD Funktionen für AS und MAS
-
-
