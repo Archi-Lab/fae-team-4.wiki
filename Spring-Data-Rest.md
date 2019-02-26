@@ -196,7 +196,7 @@ public class Sprachnachricht {
     private byte[] sprachnachricht;
 }
 ```
-**Fachliches Problem - Redundanz Sprachnachricht:** <br/>
+##### Fachliches Problem - Redundanz Sprachnachricht: 
 Momentan wird die Sprachnachricht sowohl im UVE als auch im DVP_UVE gespeichert. Das DVP_UVE muss die Nachricht enthalten, damit diese im Event mitverschickt werden kann. Das ist für die zu benachrichtigenden Bezugspersonen wichtig. Somit wird die Sprachnachricht redundant gehalten.
 <br/>
 Es gibt nicht die Möglichkeit, die Sprachnachricht direkt nach dem Aufnehmen nur im DVP_UVE zu speichern. Die Sprachnachricht wäre dann nicht vorhanden, wenn noch kein DVP_UVE existiert. Das UVE wird erzeugt, sobald die MAS den UVE-Button drückt. Zu diesem Zeitpunkt sind noch keine DVPs ausgewählt, also noch keine DVP_UVEs erstellt, in welchem die Sprachnachricht gespeichert werden könnte. Es müsste also immer vorausgesetzt werden, dass vor dem Aufnehmen der Sprachnachricht die DVPs ausgewählt würden. Dies würde einen zusätzlich "Klick" erfordern und somit Zeit und Geduld kosten. Die Nutzererfahrung wäre also negativ beeinträchtigt.
