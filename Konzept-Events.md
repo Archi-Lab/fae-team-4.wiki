@@ -6,7 +6,7 @@
 
 _abonnierende Subdomäne:_ <br/> Behebung einer Notlage
 
-_Zeitpunkt des Auftretens:_ <br/> Sobald ein MAS ein Ereignis meldet (optional Bilder ausgewählt und eine Sprachnachricht aufgenommen hat), wird das Event versendet. Es wird dabei ein Event pro potentieller DVP erstellt.
+_Zeitpunkt des Auftretens:_ <br/> Sobald ein MAS ein Ereignis meldet (Bilder ausgewählt und optional eine Sprachnachricht aufgenommen hat), wird das Event versendet. Es wird dabei ein Event pro potentieller DVP erstellt.
 
 _Payload:_ <br/>
 
@@ -58,7 +58,7 @@ _Subdomäne:_ <br/> Behebung einer Notlage
 
 _Zeitpunkt des Auftretens:_ <br/> Sobald sich der Status der Notlage verändert (Notlage wird bearbeitet, Notlage wurde behoben etc.), wird dieses Event versendet.
 
-_Auswirkung auf Subdomäne UV:_ <br/> Wurde die Notlage behoben, wir dem MAS der AS mittels einer generischen Danke-Nachricht mitgeteilt, dass die Notlage behoben ist. Zudem wird der Zustand des UV-Ereignisses auf "geschlossen" gesetzt.
+_Auswirkung auf Subdomäne UV:_ <br/> Wurde die Notlage behoben, wird der MAS der AS mittels einer generischen Danke-Nachricht mitgeteilt, dass die Notlage behoben ist. Zudem wird der Zustand des UV-Ereignisses auf "geschlossen" gesetzt.
 
 _Payload:_ <br/>
 
@@ -125,9 +125,9 @@ Event-Typ "dvp-created": Eine neue dementiell veränderte Person wurde hinzugef�
 Event-Typ "dvp-updated": Die Daten einer dementiell veränderten Person haben sich geändert. <br/>
 Event-Typ "dvp-deleted": Eine dementiell veränderte Person wurde entfernt. <br/>
 
-_Auswirkung auf Subdomäne UV:_
+_Auswirkung auf Subdomäne UV:_<br/>
 Event-Typ "dvp-created": Die neue dementiell veränderte Person wird mit ihren Daten hinzugefügt. <br/>
-Event-Typ "dvp-updated": Beziehen sich die Datenänderung auf die Tracker-Id oder die BildUrl wird die in der Subdomäne UV vorgehaltene DVP Instanz dementsprechend angepasst. <br/>
+Event-Typ "dvp-updated": Beziehen sich die Datenänderung auf die Tracker-Id oder die , wird die in der Subdomäne UV vorgehaltene DVP Instanz dementsprechend angepasst. <br/>
 Event-Typ "dvp-deleted": Die in der Subdomäne UV vorgehaltene DVP Instanz wird gelöscht.  <br/>
 
 _Payload:_ <br/>
