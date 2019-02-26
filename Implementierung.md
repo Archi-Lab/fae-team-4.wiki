@@ -1,5 +1,6 @@
 Die Implementierungsdetails der Subdomäne "Ungewöhnliches Verhalten" wurden in die folgenden Kapitel untergliedert:
 <br/>
+<br/>
 a. [Implementierung Aggregates](Implementierung-Aggregates)
 <br/>
 b. [Spring Data Rest](Spring-Data-Rest)
