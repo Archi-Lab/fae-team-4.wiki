@@ -18,16 +18,19 @@ Es gibt mehrere UIs, aber weniger als es Microservices gibt. Shared UI: Teile de
 
 ## Das DUAL-UV-UI
 
-In unserer Subdomäne müssen wir für den Administrator einer Anlaufstelle (z.B. Filialleiter) verwaltende Funktionen zur Verfügung stellen, während wir für die MAS lediglich problemspezifische Funktionen anbieten müssen (Problem = UV tritt auf). Allerdings könnten Menüstruktur und Login Verfahren wiederverwendet werden. Dabei wäre ein Rollensystem denkbar, welches durchaus auch für die anderen Subdomänen funktionieren würde. Dabei könnten sich eine MAS, ein Admin oder eine BP mit Nutzerkennung und Passwort einloggen und je nach "Rolle" würden unterschiedliche Funktionalitäten zur Verfügung gestellt werden. <br/>
-&rarr; Fachliche Klärung notwendig!
-
+In unserer Subdomäne müssen wir für den Administrator einer Anlaufstelle (z.B. Filialleiter) verwaltende Funktionen zur Verfügung stellen, während wir für die MAS lediglich problemspezifische Funktionen anbieten müssen (Problem = UV tritt auf).
+<br/>
 Das bedeutet, dass wir aufgrund der initialen Anforderungen für die MAS eine Handy-App zur Verfügung stellen müssen, damit sie ein UV melden können. Außerdem brauchen wir ein UI für die AS-Administratoren, damit diese ihre eigene AS mit ihren MAS verwalten können.
-* **Ziel A**: Ungewöhnliches Verhalten von DVPs schnellstmöglich der entsprechenden Bezugsperson zu melden.
+* **Ziel A**: Ungewöhnliches Verhalten von DVPs schnellstmöglich der entsprechenden Bezugsperson melden.
 * **Ziel B**: AS mit MAS verwalten
+<br/>
+Eine Menüstruktur und Login Verfahren könnten in beiden Fällen wiederverwendet werden. Ein Rollensystem ist denkbar, welches durchaus auch für die anderen Subdomänen funktionieren würde. Dabei könnten sich eine MAS, ein Admin oder eine BP mit Nutzerkennung und Passwort einloggen und je nach "Rolle" würden unterschiedliche Funktionalitäten zur Verfügung gestellt werden. <br/>
+&rarr; Fachliche Klärung notwendig!
 
 ### Umsetzung
 
-Die MAS-App, also die Anwendung für das Melden eines UVs durch eine MAS, steht mit ihren Funktionen (siehe unten) für sich alleine und hat weder in unserer Subdomäne noch in den anderen Subdomänen Überschneidungen was das UI betrifft. Lediglich das Login Verfahren könnte für andere Microservices wiederverwendet werden. Somit müsste für diesen Microservice eigentlich eine eigene UI gebaut werden. Allerdings könnten UI-Komponenten durchaus in der späteren Entwicklung von DUAL weiterverwendet und ausgebaut werden, wenn zB auch Anwohner/Nachbarn o.Ä. in das Stadtteil-Netzwerk aufgenommen werden würden. <br/>
+Die MAS-App, also die Anwendung für das Melden eines UVs durch eine MAS, steht mit ihren Funktionen (siehe unten) für sich alleine und hat weder in unserer Subdomäne noch in den anderen Subdomänen Überschneidungen bzgl. des UIs. Lediglich das Login Verfahren könnte für andere Microservices wiederverwendet werden.
+<br/>Somit muss für diesen Microservice eine eigene UI gebaut werden. UI-Komponenten könnten in der späteren Entwicklung von DUAL weiterverwendet und ausgebaut werden, wenn z.B. auch Anwohner/Nachbarn o.Ä. in das Stadtteil-Netzwerk aufgenommen werden würden. <br/>
 &rarr; Das heißt die MAS-App hat in erster Instanz ein eigenes UI, jedoch wäre es im Hinblick auf die weitere Entwicklung sinnvoll **Micro-Frontends** (oder je nach Fachlichkeit auch ein Little-Frontend) anzubieten, damit diese für andere Microservices wiederverwendbar wären.
 
 Die AS-Admin-Anwendung, um AS und MAS zu verwalten, könnte durchaus in einem Micro-Frontend realisiert werden, da auch Microservices anderer Subdomänen Admin-Funktionen benötigen. Hier könnte man verschiedene verwaltende UI-Komponenten zur Verfügung stellen. Für die Administrator-Funktionen wäre außerdem eine Web-App z.B. als SPA (Single Page Application) sinnvoll, da Dateneingaben dort einfacher zu realisieren sind. Diese kann jedoch auch responsive für ein Smartphone designed werden und wäre auch für andere Microservices der anderen Subdomänen nutzbar.<br/>
@@ -46,7 +49,7 @@ Diesen Rollensystem könnte auch für weitere Admin-Rollen oder zB für die Roll
 * Abbrechen bzw. Zurück-Funktion
 * Verschicktes UVE/Sendungsbestätigung ansehen (ähnlich wie Bestellbestätigung)
 * Empfangsbestätigung ansehen
-* Versendetes UVE widerrufen???
+* ggf. versendetes UVE widerrufen
 * Dankenachricht empfangen/ansehen
 
 #### AS-Admin
@@ -54,8 +57,8 @@ Diesen Rollensystem könnte auch für weitere Admin-Rollen oder zB für die Roll
 * MAS hinzufügen
 * MAS bearbeiten
 * MAS löschen
-* MAS sperren?
-* Administrator-Rollen zuteilen? (zB bei Übernahme durch Sohn)
+* ggf. MAS sperren
+* ggf. Administrator-Rollen zuteilen (zB bei Übernahme durch Sohn)
 
 **AS Daten**
 * Name
@@ -79,16 +82,17 @@ Der Filialleiter der Bäckerei XY möchte die Adresse der AS ändern, da sie (am
 
 
 ### Szenario - MAS meldet UV
-MAS drückt Button in einer Handy-App, weil sich eine ältere Person merkwürdig verhält. System prüft anhand der von „Draußen-Ortung“ empfangenen Location-Events und der Position der AS, ob das eine DVP sein kann. Wenn sich eine oder mehrere DVPs finden, auf die das zutrifft, dann werden diese Bilder auf der Handy-App darstellt.
-Die MAS bestätigt durch Auswählen eines oder mehrerer Bilder, dass es sich um diese DVP(s) handeln kann, und kann zusätzlich noch eine Sprachnachricht mit relevanten Informationen aufnehmen. Daraufhin wird vom System ein Ereignis „Ungewöhnliches Verhalten“ mit den/der DVP-ID ausgelöst.<br/>
-Nach Behebung der Notlage wird auf dem Handy eine generische Dankenachricht an die MAS angezeigt.
+MAS drückt Button in einer Handy-App, weil sich eine ältere Person merkwürdig verhält. System prüft anhand der von „Draußen-Ortung“ empfangenen Location-Events und der Position der AS, ob es sich bei der verwirrten Person um eine registrierte DVP handelt. Wenn sich eine oder mehrere DVPs im Umkreis der Anlaufstelle befinden, werden die Bilder dieser DVPs auf der Handy-App dargestellt.
+
+Die MAS bestätigt durch Auswählen eines oder mehrerer Bilder, dass es sich um diese DVP(s) handeln kann. Zusätzlich kann eine Sprachnachricht mit relevanten Informationen aufgenommen werden. Daraufhin wird vom System ein Ereignis „Ungewöhnliches Verhalten“ mit den/der DVP ausgelöst.<br/>
+Nach Behebung der Notlage wird auf dem Handy der MAS eine generische Dankenachricht angezeigt.
 
 #### MAS-"App" UI-Komponenten
 * Menü, Login/Logout
 * Infobereich/Bedienungsanleitung
 * Button = UV melden
 * Auswahlkästchen für DVPs
-* Button = SprachnachrichtAufnahme
+* Button = Sprachnachricht-Aufnahme
 * Button = Sprachnachricht löschen/Neuer Versuch
 * Abbrechen Button/Zurück-Button
 * Button = bestätigen/absenden
