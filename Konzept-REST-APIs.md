@@ -20,7 +20,7 @@ Zu einer Anlaufstelle müssen zusätzlich die Mitarbeiter gepflegt werden. Das b
 | DELETE | /anlaufstellen/{aId}/mitarbeiter/{mId} | Lösche Mitarbeiter einer Anlaufstelle       | Status 204         |
 
 ## Mircoservice "DVP"
-Die Aufgabe des Microservice "DVP" ist es, die GPS-Positionen der DVPs von der Draussen-Ortung entgegenzunehmen und daraus pro DVP eine Queue der x letzten Positionen aller DVPs zu erstellen.
+Die Aufgabe des Microservice "DVP" ist es, die GPS-Positionen der DVPs von der Draußen-Ortung entgegenzunehmen und daraus pro DVP eine Queue der x letzten Positionen aller DVPs zu erstellen.
 
 Außerdem generiert er bei einem UV-Ereignis eine Liste von potentiellen DVPs (,die sich in den letzten x Minuten im Umkreis von x Meter um die AS bewegt haben).
 
@@ -40,12 +40,7 @@ Optional kann ein Filter verwendet werden. Dieser schränkt die zurückgegebenen
 ## Microservice "UV-Ereignis"
 Die UV-Ereignisse müssen verwaltet werden. Daher muss es möglich sein, ein UV-Ereignis zu erstellen, zu bearbeiten und zu löschen sowie den Status zu aktualisieren. Alle UV-Ereignisse bzw. ein spezielles UV-Ereignis ist abrufbar.
 
-Eine Liste (potentielle DVPs) wird mithilfe des Umkreises um die AS und den GPS-Daten der DVPs erstellt. Diese wird durch die MAS gefiltert (hilfsbedürftige DVPs), indem diese Bilder auswählt (0 bis n Bilder), von denen er/sie denkt, dass es sich um die hilfsbedürftige Person handelt. Zusätzlich kann eine Sprachnachricht aufgenommen werden.
-
-Wird im Client (App) das Ereignis abgesendet, wird für jede h-DVP ein DvpUve (DVP-UV-Event) erstellt. Das DvpUve enthält die UVE-Id, die DVP-Id und optional eine Sprachnachricht.
-
-Werden Informationen zu einer Statusänderung eines DvpUves erhalten, wird diese Änderung im DvpUve gespeichert. Sind alle DvpUve eines UV-Ereignisses als _gelöst_ markiert, wird der Client über eine generische Nachricht über den neuen Status informiert. Das Senden der Dankenachricht wird über eine Push-Mitteilung wie beispielsweise Firebase Cloud Messaging durchgeführt (entweder enthält die Nachricht bereits die relevanten Informationen, oder diese informiert den Client darüber, dass neue Informationen zur Verfügung steht und dieser ruft dann aktiv die neuen Daten ab).
-
+Die zu einem UVE zugehörigen DVPs werden jeweils in einem DvpUve gespeichert. Es ist möglich zu einem UVE ein neues DvpUve hinzuzufügen sowie Bestehende zu löschen. Alle DvpUve eines UV-Ereignisse bzw. ein DvpUve eines UVEs ist abrufbar.
 
 | Method 	| URI                                 	      | Action                                  | Request                       	| Response                                          |
 |--------	|-------------------------------------------	|---------------------------------------	|-------------------------------	|---------------------------------------------------|
