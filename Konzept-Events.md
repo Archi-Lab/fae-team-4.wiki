@@ -12,16 +12,17 @@ _Payload:_ <br/>
 
 | Name | Typ  | Beschreibung |
 |---|---|---|
-| UVEventId | int | ID des UV-Ereignisses |
-| DVP | DVP  | potentielle DVP, die sich ungewöhnlich verhält |
-| GPS | GPS | [GPS-Koordinaten](#gps-koordinaten) unter welchen das Ereignis gemeldet wurde (AS GPS) |
+| dvPerson | [dvPerson](#dvPerson) | hilfsbedürftige DVP mit GPS-Koordinaten, unter welchen das Ereignis gemeldet wurde (AS GPS)|
+| sprachnachricht | [sprachnachricht](#sprachnachricht) | Pfad zur aufgenommenen Sprachnachricht|
+| status | string | Status des DvpUves|
+| dvpUveId | string | Id des DvpUves|
 
 Beispiel:
 ```json
 {
    "payload":{
       "dvPerson":{
-         "dvpId":5,
+         "dvpId":"d7351d9a-9965-4335-a324-77aaf0a8af41",
          "bild":{
             "bild":"DVP1ImageURL.png"
          },
@@ -100,8 +101,7 @@ Beispiel: (entnommen aus [Notlage Event Dokumentation](https://github.com/Archi-
       "istGeloest":false,
       "notlageLoesungid":null
     }  
-  },
-  ...
+  }
 }
 ```
 
@@ -215,6 +215,33 @@ Beispiel (entnommen aus [DVP Event Dokumentation](https://github.com/Archi-Lab/f
 
 ### Datenmodelle
 
+#### dvPerson
+
+| Name | Typ | Beschreibung |
+| --- | --- | --- |
+| dvpID | string | Id der DVP |
+| bild | [bild](#bild) | Bild der DVP |
+| position | [position](#position) | Position der DVP |
+
+#### Position
+
+| Name | Typ | Beschreibung |
+| --- | --- | --- |
+| latitude | double | Längengrad der GPS-Koordinaten |
+| longitude | double | Breitengrad der GPS-Koordinaten |
+
+#### Bild
+
+| Name | Typ | Beschreibung |
+| --- | --- | --- |
+| bild | string | Pfad zum Bild der DVP |
+
+#### Sprachnachricht
+
+| Name | Typ | Beschreibung |
+| --- | --- | --- |
+| sprachnachricht | string | Pfad zur Sprachnachricht |
+
 #### GPS Koordinaten
 
 | Name | Typ | Beschreibung |
@@ -272,12 +299,6 @@ Beispiel (entnommen aus [DVP Event Dokumentation](https://github.com/Archi-Lab/f
 | Name | Typ | Beschreibung |
 | --- | --- | --- |
 | text | string | Einwilligungstext der DVP |
-
-#### Bild
-
-| Name | Typ | Beschreibung |
-| --- | --- | --- |
-| pfad | string | Pfad zum Bild der DVP |
 
 #### Tracker
 
