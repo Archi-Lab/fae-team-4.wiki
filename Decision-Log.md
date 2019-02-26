@@ -1,11 +1,11 @@
 ## 01.02.2019
 ### Überlegung: Umsetzung Danke-Nachricht
-Sind alle DvpUve eines UV-Ereignisses als _gelöst_ markiert, soll der Client über eine generische Nachricht über den neuen Status informiert werden.
+Sind alle DvpUves eines UV-Ereignisses als _gelöst_ markiert, soll der Client über eine generische Nachricht über den neuen Status informiert werden.
 
 Das Senden der Dankenachricht wird über eine Push-Mitteilung wie beispielsweise Firebase Cloud Messaging durchgeführt. Entweder enthält die Nachricht bereits die relevanten Informationen, oder diese informiert den Client darüber, dass neue Informationen zur Verfügung steht und dieser ruft dann aktiv die neuen Daten ab.
 
 ### Entscheidung: Speicherung Sprachnachricht
-Um eine gute Usabilty zu gewährleisten, ist die Entscheidung darauf gefallen die Sprachnachricht lokal auf dem Gerät zu speichern bis die MAS das UVE letztendlich absendet. So wird die SN dann in jedem DvpUve gespeichert und im Event mitgesendet, sodass die BP diese anhören kann.
+Um eine gute Usabilty zu gewährleisten, wird die Sprachnachricht lokal auf dem Gerät gespeichert, bis die MAS das UVE absendet. Die Sprachnachricht wird dann in jedem DvpUve gespeichert und im Event mitgesendet, sodass die BP diese anhören kann.
 
 Die Überlegungen zu dieser Entscheidungen können [hier](https://github.com/Archi-Lab/fae-team-4/wiki/Spring-Data-Rest#fachliches-problem---redundanz-sprachnachricht) eingesehen werden.
 
@@ -13,13 +13,13 @@ Die Überlegungen zu dieser Entscheidungen können [hier](https://github.com/Arc
 ### 2. Iteration Konzept UI
 Der Vortrag von Christian Fröhlingsdorf hat viele neue Erkenntnisse bzgl. der UI ergeben ([Vortragszusammenfassung einsehen](Christian-Fröhlingsdorf-Challenges-in-the-Field-of-Dynamic-UI-Composition-for-Microservices)).
 <br/> Das Konzept unserer UI bleibt dennoch bestehen.
- <br/><br/>[Hier](Konzept-UI#das-dual-uv-ui) kann das UI-Konzept unserer Subdomäne eingesehen werden.
+ <br/><br/>[Hier](Konzept-UI#das-dual-uv-ui) kann das aktuelle UI-Konzept unserer Subdomäne eingesehen werden.
 
 ## 18.01.2019
 ### 1. Iteration Konzept UI
 Die einzelnen UI-Komponenten wurden anhand von verschiedenen Szenarios herausgestellt.
 <br/>Diese Darstellung ergänzt nun die bereits erstellten Wireframes.    
-<br/>Das UI-Konzept der Subdomäne "Ungewöhnliches Verhalten" kann [hier](Konzept-UI#das-dual-uv-ui) eingesehen werden.
+<br/>Das aktuelle UI-Konzept der Subdomäne "Ungewöhnliches Verhalten" kann [hier](Konzept-UI#das-dual-uv-ui) eingesehen werden.
 
 ### 5. Iteration: Bounded Context
 Der Bounded Context wurde überarbeitet ([Version 6](Bounded-Context#version-6)):
@@ -113,7 +113,7 @@ Der Bounded Context wurde überarbeitet ([Version 5](Bounded-Context#version-5))
 ### 2. Iteration: Szenario  
 Aufgrund der Anpassungen am UVEreignis musste das Szenario angepasst werden.
 <br/> Die Speicherung der hilfbedürftigen DVPs in DVP_UVEreignisse wurde hinzugefügt.
-<br/>
+<br/><br/>
 [Hier](https://github.com/Archi-Lab/fae-team-4/wiki#technische-sicht) kann die aktuellste Version des Szenarios eingesehen werden.
 
 ### 3. Iteration: Konzept REST API
@@ -125,33 +125,22 @@ Die zu einem UVE zugehörigen DVPs werden jeweils in einem DvpUve gespeichert. E
 
 [Hier](Konzept-REST-APIs) kann die aktuellste Version des REST API Konzepts eingesehen werden.
 
+Zusätzlich wurde das Zustandsdiagramm überarbeitet ([aktuelles Zustandsdiagramm einsehen](Zustandsdiagramm)).
+
 ### 4. Iteration: Implementierung
-**Änderung an Model "UVEreignis" und Erweiterung um Model "DVP_ UVEreignis":**
+**Änderung Implementierung Models**
+* Model "UVEreignis" wurde an "DVP_UVEreignis" angepasst
+* Erweiterung um Model "DVP_ UVEreignis"
+* Model "DVP" wurde um den Tracker und ein Bild erweitert.
 
-Das Model "UVEreignis" muss angepasst werden. Zusätzlich wird das Model "DVP_ UVEreignis" erstellt. Im folgenden werden die beiden Modelle mit ihren Attributen aufgelistet:
-1. Model "UVEreignis"
-     * Id
-     * Liste DVP_UVEreignis
-     * Sprachnachricht
-     * Zeitstempel
-     * Status (erstellt, abgeschickt, behoben)
-2. Model "DVP_UVEreignis"
-     * DVP
-     * Status (existiert, behoben)
-     * Sprachnachricht
-
-**Änderung an Model "DVP":**
-
-Das DVP-Model erhält zusätzlich die folgenden zwei Attribute:
-* TrackerId
-* BildUrl
+<br/>Die aktuelle Version der Models kann [hier](https://github.com/Archi-Lab/fae-team-4/wiki/Implementierung-Aggregates) eingesehen werden.
 
 **Wechsel der Datenbank: Von H2 zu Postgres**
 <br/>Jeder Microservice wurde um einen Postgres Container erweitert, um von H2 (In-Memory) auf eine persistente Datenbank zu wechseln.
 <br/>Das Vorgehen dabei (aktuellste Version) kann [hier](Postgres-Datenbank) eingesehen werden.
 
 
-**Kafka Implementierung***
+**Kafka Implementierung**
 <br/>Die Umsetzung des Eventings im Code wurde begonnen. Implementiert werden die entsprechenden Comsumer und Producer mithilfe von Apache Kafka.
 <br/>[Hier](Implementierung-eventing) kann die Beschreibung (aktuellste Version) der Implementierung der Event-Schnittstelle eingesehen werden.
 
