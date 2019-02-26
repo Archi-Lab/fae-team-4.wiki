@@ -196,11 +196,11 @@ public class Sprachnachricht {
     private byte[] sprachnachricht;
 }
 ```
-##### Fachliches Problem - Redundanz Sprachnachricht: 
-Momentan wird die Sprachnachricht sowohl im UVE als auch im DVP_UVE gespeichert. Das DVP_UVE muss die Nachricht enthalten, damit diese im Event mitverschickt werden kann. Das ist für die zu benachrichtigenden Bezugspersonen wichtig. Somit wird die Sprachnachricht redundant gehalten.
+##### Fachliches Problem - Redundanz Sprachnachricht:
+Zunächst wurde die Sprachnachricht sowohl im UVE als auch im DVP_UVE gespeichert. Denn das DVP_UVE muss die SN enthalten, damit diese im Event mitverschickt werden kann und die zu entsprechenden Bezugspersonen sie anhören können. Somit wurde die Sprachnachricht redundant gehalten.
 <br/>
-Es gibt nicht die Möglichkeit, die Sprachnachricht direkt nach dem Aufnehmen nur im DVP_UVE zu speichern. Die Sprachnachricht wäre dann nicht vorhanden, wenn noch kein DVP_UVE existiert. Das UVE wird erzeugt, sobald die MAS den UVE-Button drückt. Zu diesem Zeitpunkt sind noch keine DVPs ausgewählt, also noch keine DVP_UVEs erstellt, in welchem die Sprachnachricht gespeichert werden könnte. Es müsste also immer vorausgesetzt werden, dass vor dem Aufnehmen der Sprachnachricht die DVPs ausgewählt würden. Dies würde einen zusätzlich "Klick" erfordern und somit Zeit und Geduld kosten. Die Nutzererfahrung wäre also negativ beeinträchtigt.
-<br/>**&rarr;Lösung**
+Es gibt außerdem keine Möglichkeit, die Sprachnachricht direkt nach dem Aufnehmen nur im DVP_UVE zu speichern. Denn zu diesem Zeitpunkt existiert noch kein DVP_UVE. Wenn die MAS den UVE-Melden-Button drückt, wird zunächst nur das UVE erzeugt. Zu diesem Zeitpunkt sind noch keine DVPs ausgewählt, also noch keine DVP_UVEs erstellt, in welchem die Sprachnachricht gespeichert werden könnte. Es müsste also immer vorausgesetzt werden, dass vor dem Aufnehmen der Sprachnachricht die DVPs ausgewählt würden. Dies würde einen zusätzlich "Klick" erfordern und somit Zeit und Geduld kosten. Die Nutzererfahrung wäre also negativ beeinträchtigt.
+<br/>**&rarr; Finale Lösung**
 <br/>Um eine gute Usabilty zu gewährleisten (wichtig, weil MAS möglichst schnell und einfach ein UV melden können soll), ist die Entscheidung darauf gefallen die Sprachnachricht lokal auf dem Gerät zu speichern bis die MAS das UVE letztendlich absendet. So wird die SN dann in jedem DvpUve gespeichert und im Event mitgesendet, sodass die BP diese anhören kann.
 
 #### Implementierung des REST-Controllers
