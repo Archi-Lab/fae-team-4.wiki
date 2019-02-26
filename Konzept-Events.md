@@ -74,8 +74,8 @@ _Payload:_ <br/>
 | bestaetigt | boolean | Notlage bestätigt |
 | offen | boolean | Notlage offen |
 | extraData | [extraData](#extradata) | extra Daten |
-| notlageBestaetigung | [notlageBestaetigung](#notlageBestaetigung) | Bestätigung der Notlage |
-| notlageLoesung | [notlageLoesung](#notlageLoesung) | Lösung der Notlage |
+| notlageBestaetigung | [notlageBestaetigung](#notlage-bestätigung) | Bestätigung der Notlage |
+| notlageLoesung | [notlageLoesung](#notlage-lösung) | Lösung der Notlage |
 
 Beispiel: (entnommen aus [Notlage Event Dokumentation](https://github.com/Archi-Lab/fae-team-3/wiki/events_main))
 ```json
