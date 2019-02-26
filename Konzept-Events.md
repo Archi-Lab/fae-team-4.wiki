@@ -68,15 +68,15 @@ _Payload:_ <br/>
 | dvp | [DVP](#dvp) | Informationen über DVP (id etc.) |
 | status | String  | Status der Notlage (IN_BEARBEITUNG, BEHOBEN etc.) |
 | origin | String | Name der ursprünglichen Subdomäne |
-| *idOrigin* | String | Enthält ID des UV-Ereignisses |
+| idOrigin | String | Enthält ID des UV-Ereignisses |
 | geloest | boolean | Notlage behoben |
 | bestaetigt | boolean | Notlage bestätigt |
 | offen | boolean | Notlage offen |
-| extraData | [extraData](#extradata) | Notlage offen |
-| notlageBestaetigung | [notlageBestaetigung](#notlageBestaetigung) | Notlage offen |
-| notlageLoesung | [notlageLoesung](#notlageLoesung) | Notlage offen |
+| extraData | [extraData](#extradata) | extra Daten |
+| notlageBestaetigung | [notlageBestaetigung](#notlageBestaetigung) | Bestätigung der Notlage |
+| notlageLoesung | [notlageLoesung](#notlageLoesung) | Lösung der Notlage |
 
-Beispiel:
+Beispiel: (entnommen aus [Notlage Event Dokumentation](https://github.com/Archi-Lab/fae-team-3/wiki/events_main))
 ```json
 {
   "payload":{
@@ -101,11 +101,7 @@ Beispiel:
       "notlageLoesungid":null
     }  
   },
-  "id":"9ebdc9b8-20a9-469e-be92-e92819e4e004",
-  "time":"2019-02-25T19:40:05.978Z",
-  "type":"tracker-tracked",
-  "version":0,
-  "key":"1df2d81d-c7d0-3981-9049-45af8f76fb6a"
+  ...
 }
 ```
 
