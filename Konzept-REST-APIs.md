@@ -40,7 +40,7 @@ Optional kann ein Filter verwendet werden. Dieser schränkt die zurückgegebenen
 ## Microservice "UV-Ereignis"
 Die UV-Ereignisse müssen verwaltet werden. Daher muss es möglich sein, ein UV-Ereignis zu erstellen, zu bearbeiten und zu löschen. Alle UV-Ereignisse bzw. ein spezielles UV-Ereignis ist abrufbar.
 
-Die zu einem UVE zugehörigen DVPs werden jeweils in einem DvpUve gespeichert. Es ist möglich zu einem UVE ein neues DvpUve hinzuzufügen sowie Bestehende zu löschen. Alle DvpUve eines UV-Ereignisse bzw. ein DvpUve eines UVEs ist abrufbar.
+Die zu einem UVE zugehörigen DVPs werden jeweils in einem DvpUve gespeichert. Es ist möglich zu einem UVE ein neues DvpUve hinzuzufügen sowie Bestehende zu löschen. Alle DvpUves eines UVEs bzw. ein spezielles DvpUve eines UVEs ist abrufbar.
 
 | Method 	| URI                                 	      | Action                                  | Request                       	| Response                                          |
 |--------	|-------------------------------------------	|---------------------------------------	|-------------------------------	|---------------------------------------------------|
