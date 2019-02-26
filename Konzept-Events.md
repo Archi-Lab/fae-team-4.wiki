@@ -215,7 +215,7 @@ Beispiel (entnommen aus [DVP Event Dokumentation](https://github.com/Archi-Lab/f
 
 ### Datenmodelle
 
-#### dvPerson
+#### DVPerson
 
 | Name | Typ | Beschreibung |
 | --- | --- | --- |
@@ -256,20 +256,20 @@ Beispiel (entnommen aus [DVP Event Dokumentation](https://github.com/Archi-Lab/f
 | --- | --- | --- |
 | dvpId | int | Id der DVP |
 
-#### extraData
+#### ExtraData
 
 | Name | Typ | Beschreibung |
 | --- | --- | --- |
 | data | string | zusätzliche Informationen |
 
-#### notlageBestaetigung
+#### Notlage-Bestätigung
 
 | Name | Typ | Beschreibung |
 | --- | --- | --- |
 | istBestaetigt | boolean | Notlage bestätigt |
 | notlageBestaetigungid | string | Id der Bestätigung der Notlage |
 
-#### notlageLoesung
+#### Notlage-Lösung
 
 | Name | Typ | Beschreibung |
 | --- | --- | --- |
