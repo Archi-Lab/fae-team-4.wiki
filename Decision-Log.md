@@ -1,4 +1,7 @@
 ## 01.02.2019
+### 6. Iteration: Implementierung
+Es wurde ein HAProxy für das Loadbalancing integriert. 
+
 ### Überlegung: Umsetzung Danke-Nachricht
 Sind alle DvpUves eines UV-Ereignisses als _gelöst_ markiert, soll der Client über eine generische Nachricht über den neuen Status informiert werden.
 
