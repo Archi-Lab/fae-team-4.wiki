@@ -1,6 +1,6 @@
 Die Implementierungsdetails der Subdomäne "Ungewöhnliches Verhalten" wurden in die folgenden Kapitel untergliedert:
-1. [Implementierung Aggregates](Implementierung-Aggregates)
-2. [Spring Data Rest](Spring-Data-Rest)
-3. [Docker Container](Docker-Container)  
-4. [Postgres Datenbank](Postgres-Datenbank)  
-5. [Implementierung Eventing](Implementierung-Eventing)
+a. [Implementierung Aggregates](Implementierung-Aggregates)
+b. [Spring Data Rest](Spring-Data-Rest)
+c. [Docker Container](Docker-Container)  
+d. [Postgres Datenbank](Postgres-Datenbank)  
+e. [Implementierung Eventing](Implementierung-Eventing)
