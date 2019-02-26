@@ -90,8 +90,8 @@ _Payload:_ <br/>
 
 | Name | Typ  | Beschreibung |
 |---|---|---|
-| GPS | GPS | [GPS-Koordinaten](#gps-koordinaten) der DVP |
-| dvpId | int | ID der zugehörigen DVP  |
+| currentPosition | GPS | [GPS-Koordinaten](#gps-koordinaten) der DVP |
+| trackerId | string | ID des dazugehörigen Trackers  |
 
 Beispiel:
 ```json
