@@ -13,7 +13,8 @@ Die einzelnen UI-Komponenten wurden anhand von verschiedenen Szenarios herausges
 <br/>Das UI-Konzept der Subdomäne "Ungewöhnliches Verhalten" kann [hier](Konzept-UI#das-dual-uv-ui) eingesehen werden.
 
 ### 5. Iteration: Bounded Context
-TBD
+Der Bounded Context wurde überarbeitet ([Version 6](Bounded-Context#version-6)):
+* Value Object "Tracker" wurde hinzugefügt
 
 ## 11.01.2019
 ### Überlegung: gut strukturierter Monolith vs Mircoservices
@@ -190,8 +191,9 @@ Fälschlicherweise wurde angenommen, dass die Subdomäne "Draußen-Ortung" die P
 Dieser Erkenntnis ergab Änderungen, die unter anderem in den folgenden Iterationen festgehalten werden.
 ### 3. Iteration: Bounded Context
 Der Bounded Context wurde überarbeitet ([Version 4](Bounded-Context#version-4)):
-  - Aggregate zur Speicherung der letzten Positionen aller DVPs hinzugefügt (DVP-Positions-Historie)
-  - Service "Hilfebedürftige DVP herausfinden" aufgrund des neuen Aggregates irrelevant. Daher wurde der Service aus dem Bounded Context entfernt.
+* Aggregate "DVP" zur Speicherung der letzten Positionen aller DVPs hinzugefügt
+* Service "Hilfebedürftige DVP herausfinden" aufgrund des neuen Aggregates irrelevant. Daher wurde der Service aus dem Bounded Context entfernt.
+
 ### 1. Iteration: Konzept REST API
   - Neuen Microservice, der eine Historie der DVP Positionen beinhaltet, in REST Konzept integriert
   - Service "Hilfebedürftige DVP herausfinden" aus API Konzept herausgenommen
@@ -220,7 +222,11 @@ Das gesamte Projekt (Subdomänen-übergreifend) besteht nicht aus einem Monorepo
 
 ## 02.11.2018
 ### 2. Iteration: Bounded Context
-Der Bounded Context wurde überarbeitet ([Version 3](Bounded-Context#version-3))
+Der Bounded Context wurde überarbeitet ([Version 3](Bounded-Context#version-3)):
+* Umbennenung des „Ungewöhnliches Verhalten Event“ in „Ungewöhnliches Verhalten Ereignis" zur Vermeidung von technischen Begriffen
+* Einzeichnung der identifizierten Aggregates in den Bounded Context
+* Service "Hilfsbedürftige DVP herausfinden" hinzugefügt
+
 ### 1. Iteration: Implementierung
 
 Wechsel der Sprache im Code:
@@ -250,7 +256,12 @@ Von der Subdomäne "Draußen-Ortung" bekommt unsere Subdomäne alle DVPs mit ihr
 
 ## 26.10.2018
 ### 1. Iteration: Bounded Context
-Der Bounded Context wurde überarbeitet ([Version 2](Bounded-Context#version-2))
+Der Bounded Context wurde überarbeitet ([Version 2](Bounded-Context#version-2)):
+* Umbennenung des Events in „Ungewöhnliches Verhalten Event“ und Trennung von Sprachnachricht
+* Identifizierung von zwei Aggregates: „UV-Ereignis“ und „AS“
+* Abbildung der verschiedenen Zustände der DVP Listen
+* Farbgebung zur besseren Unterscheidung von Enities und Value Objects
+
 ### 0. Iteration: Implementierung
 Mit der Implementierung der Mircoservices (Anlaufstelle und UV-Event) wurde begonnen. Auf Basis des Bounded Context wurde eine erste Version des Domain-Layers erstellt. Die Microservices werden in Spring Boot implementiert. Eine Persisitierung der Domänenklassen erfolgt mit JPA Notationen. Implementiert wird in englisch.
 
