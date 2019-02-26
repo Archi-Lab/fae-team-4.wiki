@@ -20,9 +20,7 @@ Zu einer Anlaufstelle müssen zusätzlich die Mitarbeiter gepflegt werden. Das b
 | DELETE | /anlaufstellen/{aId}/mitarbeiter/{mId} | Lösche Mitarbeiter einer Anlaufstelle       | Status 204         |
 
 ## Mircoservice "DVP"
-Die Aufgabe des Microservice "DVP" ist es, die GPS-Positionen der DVPs von der Draußen-Ortung entgegenzunehmen und daraus pro DVP eine Queue der x letzten Positionen aller DVPs zu erstellen.
-
-Außerdem generiert er bei einem UV-Ereignis eine Liste von potentiellen DVPs (,die sich in den letzten x Minuten im Umkreis von x Meter um die AS bewegt haben).
+Die vorgehaltenen DVPs können abgerufen werden. 
 
 | Method | URI                                    | Action                                      | Response           |
 |--------|----------------------------------------|---------------------------------------------|--------------------|
