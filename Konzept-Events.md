@@ -65,13 +65,49 @@ _Payload:_ <br/>
 | Name | Typ  | Beschreibung |
 |---|---|---|
 | notlageId | int | ID der Notlage (Fremde Subdomäne) |
-| dvp | DVP | Informationen über DVP (id etc.) |
+| dvp | [DVP](#dvp) | Informationen über DVP (id etc.) |
 | status | String  | Status der Notlage (IN_BEARBEITUNG, BEHOBEN etc.) |
 | origin | String | Name der ursprünglichen Subdomäne |
 | *idOrigin* | String | Enthält ID des UV-Ereignisses |
 | geloest | boolean | Notlage behoben |
 | bestaetigt | boolean | Notlage bestätigt |
 | offen | boolean | Notlage offen |
+| extraData | [extraData](#extradata) | Notlage offen |
+| notlageBestaetigung | [notlageBestaetigung](#notlageBestaetigung) | Notlage offen |
+| notlageLoesung | [notlageLoesung](#notlageLoesung) | Notlage offen |
+
+Beispiel:
+```json
+{
+  "payload":{
+    "notlageId":1,  
+    "dvp":{
+      "dvpID":1442
+    },  
+    "status":"IN_BEARBEITUNG",   
+    "idOrigin":"4",  
+    "geloest":false,  
+    "bestaetigt":false,  
+    "extraData": {
+      "data":"zusatz Info"
+    },  
+    "offen":true,  
+    "notlageBestaetigung":{
+      "istBestaetigt":false,
+      "notlageBestaetigungid":null
+    },  
+    "notlageLoesung":{
+      "istGeloest":false,
+      "notlageLoesungid":null
+    }  
+  },
+  "id":"9ebdc9b8-20a9-469e-be92-e92819e4e004",
+  "time":"2019-02-25T19:40:05.978Z",
+  "type":"tracker-tracked",
+  "version":0,
+  "key":"1df2d81d-c7d0-3981-9049-45af8f76fb6a"
+}
+```
 
 ### Event "Tracker"
 
@@ -90,18 +126,18 @@ _Payload:_ <br/>
 
 | Name | Typ  | Beschreibung |
 |---|---|---|
-| currentPosition | GPS | [GPS-Koordinaten](#gps-koordinaten) der DVP |
+| currentPosition | [GPS](#gps-koordinaten) | GPS-Koordinaten der DVP |
 | trackerId | string | ID des dazugehörigen Trackers  |
 
 Beispiel:
 ```json
 {
-"payload":{
-    "trackerId":"1df2d81d-c7d0-3981-9049-45af8f76fb6a",
-    "currentPosition":{
-        "longitude":6.95576,
-        "latitude":50.94522,
-        "altitude":0.0
+  "payload":{
+      "trackerId":"1df2d81d-c7d0-3981-9049-45af8f76fb6a",
+      "currentPosition":{
+          "longitude":6.95576,
+          "latitude":50.94522,
+          "altitude":0.0
         }
     },
     "id":"9ebdc9b8-20a9-469e-be92-e92819e4e004",
@@ -134,15 +170,15 @@ _Payload:_ <br/>
 
 | Name | Typ  | Beschreibung |
 |---|---|---|
-| vorname | vorname | Vorname der DVP |
-| nachname | nachname | Nachname der DVP |
-| alter | alter | Alter der DVP |
+| vorname | [vorname](#vorname) | Vorname der DVP |
+| nachname | [nachname](#nachname) | Nachname der DVP |
+| alter | [alter](#alter) | Alter der DVP |
 | geschlecht | string | Geschlecht der DVP |
 | id | string | ID der DVP |
 | version | int | Version |
-| einwilligung | einwilligung | Einwilligung der DVP |
-| bild | bild | Pfad zum Bild der DVP |
-| tracker | tracker | Tracker der DVP |
+| einwilligung | [einwilligung](#einwilligung) | Einwilligung der DVP |
+| bild | [bild](#bild) | Pfad zum Bild der DVP |
+| tracker | [tracker](#tracker) | Tracker der DVP |
 | aggregateName | string | Name des Aggregates |
 
 Beispiel (entnommen aus [DVP Event Dokumentation](https://github.com/Archi-Lab/fae-team-2-dementiell-veraenderte-person/wiki/Events)):
