@@ -227,6 +227,32 @@ Beispiel (entnommen aus [DVP Event Dokumentation](https://github.com/Archi-Lab/f
 | longitude | double | Breitengrad der GPS-Koordinaten |
 | altitude | double | Höhe der GPS-Koordinaten |
 
+#### DVP
+
+| Name | Typ | Beschreibung |
+| --- | --- | --- |
+| dvpId | int | Id der DVP |
+
+#### extraData
+
+| Name | Typ | Beschreibung |
+| --- | --- | --- |
+| data | string | zusätzliche Informationen |
+
+#### notlageBestaetigung
+
+| Name | Typ | Beschreibung |
+| --- | --- | --- |
+| istBestaetigt | boolean | Notlage bestätigt |
+| notlageBestaetigungid | string | Id der Bestätigung der Notlage |
+
+#### notlageLoesung
+
+| Name | Typ | Beschreibung |
+| --- | --- | --- |
+| istGeloest | boolean | Notlage gelöst |
+| notlageLoesungid | string | Id der Lösung der Notlage |
+
 #### Vorname
 
 | Name | Typ | Beschreibung |
