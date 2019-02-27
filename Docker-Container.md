@@ -75,5 +75,5 @@ Die Datei beinhaltet alle drei Services.<br/>
 **ports** = Port Mapping, wie auch beim manuellen Starten<br/>
 **context** = Startverzeichnis der einzelnen Services<br/>
 <br/>
-Nach Umstellung von der H2 Datenbank auf [Postgres](https://github.com/Archi-Lab/fae-team-4/wiki/Postgres-Datenbank) hat jeder Microservice ein eigenes Docker Compose File erhalten, um den jeweiligen Service und die zugehörige Datenbank (eigener Docker Container) zu starten.
+Nach Umstellung von der H2 Datenbank auf Postgres hat jeder Microservice ein eigenes Docker Compose File erhalten, um den jeweiligen Service und die zugehörige Datenbank (eigener Docker Container) zu starten.
 
