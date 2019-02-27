@@ -70,10 +70,10 @@ services:
       context: ./uvereignisservice
       dockerfile: Dockerfile
 ```
-
-Die Datei beinhaltet alle drei Services.Im Folgenden werden die verwendeten Befehle kurz erklärt: <br/>
+<br/>
+Die Datei beinhaltet alle drei Services.<br/>
 **ports** = Port Mapping, wie auch beim manuellen Starten<br/>
 **context** = Startverzeichnis der einzelnen Services<br/>
 <br/>
-Nach Umstellung von der H2 Datenbank auf Postgres hat jeder Microservice ein eigenes Docker Compose File erhalten, um den jeweiligen Serivce und die zugeörige Datenbank (eigener Docker Container, siehe Kapitel Postgres) zu starten.
+Nach Umstellung von der H2 Datenbank auf Postgres hat jeder Microservice ein eigenes Docker Compose File erhalten, um den jeweiligen Service und die zugehörige Datenbank (eigener Docker Container, siehe [Kapitel Postgres](https://github.com/Archi-Lab/fae-team-4/wiki/Postgres-Datenbank)) zu starten.
 
