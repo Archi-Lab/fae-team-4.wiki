@@ -46,7 +46,7 @@ Die zu einem UVE zugehörigen DVPs werden jeweils in einem DvpUve gespeichert. E
 | POST   	| /uvereignisse                             	| Erstelle UV-Ereignis                    | Anlaufstelle 	                  |                                                   |
 | GET    	| /uvereignisse/{eId}                       	| Rufe UV-Ereignis ab                    	|                               	| UVEreignis { Anlaufstelle, Sprachnachricht, Status, List&lt;DvpUve> } 	|
 | PATCH/PUT  | /uvereignisse/{eId}                    	| Bearbeite UV-Ereignis                   | List&lt;DvpUve>                 |                                                   |
-| PATCH/PUT  | /uvereignisse/{eId}/senden              	| Markier UVE zum Senden                  | Status                          |                                                   |
+| PATCH/PUT  | /uvereignisse/{eId}/senden              	| Markiere UVE zum Senden                  | Status                          |                                                   |
 | DELETE 	| /uvereignisse/{eId}                       	| Lösche UV-Ereignis                     	|                               	|                                                  	|
 | GET    	| /uvereignisse/{eId}/dvpuve                	| Rufe DvpUves ab                       	|                               	| List&lt;DvpUve>                                 	|
 | POST   	| /uvereignisse/{eId}/dvpuve                	| Erstelle DvpUves                       	| DVPId, Sprachnachricht (Optional)                              	|                                                 	|
