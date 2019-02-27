@@ -6,22 +6,28 @@ Es gibt mehrere Möglichkeiten das UI zu gestalten. Dabei muss die Entscheidung 
 #### UI Varianten
 
 **Frontend Monolith**
+<br/>
 Es gibt nur ein UI für alle Mircoservices. Jeder Microservice nutzt Teile des Frontends.
 
 **Micro Frontends**
-Für jede UI-Komponente gibt es ein Micro-Frontend. Die UI-Komponenten werden dann durch eine technische Schnittstelle vereint. So kann jeder Microservice"zusammengebaut" werden.
-Decomposed UI: Jeder MS hat seine eigene UI --> Redundanz + Höhere Komplexität, aber intelligente Komponenten + besser an User Journey anpassbar
+<br/>
+Für jede UI-Komponente gibt es ein Micro-Frontend. Die UI-Komponenten werden dann durch eine technische Schnittstelle vereint. So kann jeder Microservice "zusammengebaut" werden.
+<br/>
+Decomposed UI: Jeder MS hat seine eigene UI &rarr; Redundanz + Höhere Komplexität, aber intelligente Komponenten + besser an User Journey anpassbar
 
 **Little Frontends**
-Es gibt mehrere UIs, aber weniger als es Microservices gibt. Shared UI: Teile der UI einzelner Microservices werden in Gesamt-UI verwendet (Warenkorb-Widget bspw.).
+<br/>
+Es gibt mehrere UIs, aber weniger als es Microservices gibt.
+<br/>
+Shared UI: Teile der UI einzelner Microservices werden in Gesamt-UI verwendet (z.B.:Warenkorb-Widget).
 
---> **Re-use vs Decomposition**
+&rarr; **Re-use vs Decomposition**
 
 ## Das DUAL-UV-UI
 
 In unserer Subdomäne müssen wir für den Administrator einer Anlaufstelle (z.B. Filialleiter) verwaltende Funktionen zur Verfügung stellen, während wir für die MAS lediglich problemspezifische Funktionen anbieten müssen (Problem = UV tritt auf).
-<br/>
-Das bedeutet, dass wir aufgrund der initialen Anforderungen für die MAS eine Handy-App zur Verfügung stellen müssen, damit sie ein UV melden können. Außerdem brauchen wir ein UI für die AS-Administratoren, damit diese ihre eigene AS mit ihren MAS verwalten können.
+<br/><br/>
+Das bedeutet, dass wir aufgrund der initialen Anforderungen für die MAS eine Handy-App zur Verfügung stellen müssen, damit diese Mitarbeiter ein UV melden können. Außerdem brauchen wir ein UI für die AS-Administratoren, damit diese ihre eigene AS mit ihren MAS verwalten können.
 * **Ziel A**: Ungewöhnliches Verhalten von DVPs schnellstmöglich der entsprechenden Bezugsperson melden.
 * **Ziel B**: AS mit MAS verwalten
 <br/>
@@ -30,14 +36,14 @@ Eine Menüstruktur und Login Verfahren könnten in beiden Fällen wiederverwende
 
 ### Umsetzung
 
-Die MAS-App, also die Anwendung für das Melden eines UVs durch eine MAS, steht mit ihren Funktionen (siehe unten) für sich alleine und hat weder in unserer Subdomäne noch in den anderen Subdomänen Überschneidungen bzgl. des UIs. Lediglich das Login Verfahren könnte für andere Microservices wiederverwendet werden.
+Die MAS-App, also die Anwendung für das Melden eines UVs durch eine MAS, steht mit ihren [Funktionen](#funktionen) für sich alleine. Sie hat weder in unserer Subdomäne noch in den anderen Subdomänen Überschneidungen bzgl. des UIs. Lediglich das Login Verfahren könnte für andere Microservices wiederverwendet werden.
 <br/>Somit muss für diesen Microservice eine eigene UI gebaut werden (eigenes Micro-Frontend). UI-Komponenten könnten jedoch in der späteren Entwicklung von DUAL weiterverwendet und ausgebaut werden (Little UIs), wenn z.B. auch Anwohner/Nachbarn o.Ä. in das Stadtteil-Netzwerk aufgenommen werden würden. <br/>
 &rarr; Das heißt die MAS-App hat in erster Instanz ein eigenes UI, jedoch wäre es im Hinblick auf die weitere Entwicklung sinnvoll je nach Fachlichkeit auch ein Little-Frontend (Shared UI) anzubieten, damit diese für andere Microservices wiederverwendbar wären.
 
 Die AS-Admin-Anwendung, um AS und MAS zu verwalten, könnte durchaus als Shared UI realisiert werden, da auch Microservices anderer Subdomänen Admin-Funktionen benötigen. Hier könnte man verschiedene verwaltende UI-Komponenten zur Verfügung stellen. Für die Administrator-Funktionen wäre außerdem eine Web-App z.B. als SPA (Single Page Application) sinnvoll, da Dateneingaben dort einfacher zu realisieren sind. Diese kann jedoch auch responsive für ein Smartphone designed werden und wäre auch für andere Microservices der anderen Subdomänen nutzbar.<br/>
 
 Wichtig hierbei ist, dass beide Anwendungen eine Login-Funktion benötigen. Hierfür wäre ein übergreifendes "Micro-Frontend" denkbar. Das bedeutet, dass auch andere Subdomänen dieses Login-UI wiederverwenden könnten. Die Funktionen würden dann entsprechend der Rolle des Accounts, mit dem sich der Nutzer einloggt, zur Verfügung gestellt werden. Beispiel: Der Filialleiter einer Bäckerei möchte die Bäckerei (AS) verwalten. Gleichzeitig möchte er aber während seiner Schicht ein UV melden können (als MAS). Entsprechend müssten seinem Account die Rolle des AS-Admins und die einer MAS zugeordnet werden, damit ihm diese Funktionen zur Verfügung gestellt werden könnten. <br/>
-Diesen Rollensystem könnte auch für weitere Admin-Rollen oder zB für die Rolle der Bezugsperson sinnvoll sein.
+Diesen Rollensystem könnte auch für weitere Admin-Rollen oder z.B. für die Rolle der Bezugsperson sinnvoll sein.
 
 
 ### Funktionen
