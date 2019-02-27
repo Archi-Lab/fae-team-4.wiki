@@ -197,9 +197,9 @@ public class Sprachnachricht {
 }
 ```
 ##### Fachliches Problem - Redundanz Sprachnachricht:
-Zunächst wurde die Sprachnachricht sowohl im UVE als auch im DVP_UVE gespeichert. Denn das DVP_UVE muss die SN enthalten, damit diese im Event mitverschickt werden kann und die zu entsprechenden Bezugspersonen sie anhören können. Somit wurde die Sprachnachricht redundant gehalten.
+Zunächst wurde die Sprachnachricht sowohl im UVE als auch im DVP_UVE gespeichert. Denn das DVP_UVE muss die SN enthalten, damit diese im Event mitverschickt werden kann und die entsprechenden Bezugspersonen sie anhören können. Somit wurde die Sprachnachricht redundant gehalten.
 <br/>**&rarr; Finale Lösung**
-<br/>Um eine gute Usabilty zu gewährleisten (wichtig, weil MAS möglichst schnell und einfach ein UV melden können soll), ist die Entscheidung darauf gefallen die Sprachnachricht lokal auf dem Gerät zu speichern bis die MAS das UVE letztendlich absendet. So wird die SN dann in jedem DvpUve gespeichert und im Event mitgesendet, sodass die BP diese anhören kann.
+<br/>Um eine gute Usabilty zu gewährleisten (wichtig, weil MAS möglichst schnell und einfach ein UV melden können soll), ist die Entscheidung darauf gefallen, die Sprachnachricht lokal auf dem Gerät zu speichern bis die MAS das UVE letztendlich absendet. So wird die SN dann in jedem DvpUve gespeichert und im Event mitgesendet, sodass die BP diese anhören kann.
 
 #### Implementierung des REST-Controllers
 Einige Methoden, welche dazu dienen UV-Ereignisse anzulegen und zu bearbeiten, werden automatisch von dem Spring-Framework erzeugt.
