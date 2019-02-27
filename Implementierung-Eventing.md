@@ -1,7 +1,7 @@
 Die bestehenden Microservices wurden um Eventing erweitert. Dafür kommt Apache Kafka zum Einsatz. Grundlage dazu waren die konzeptuell entwickelten Event Definitionen, die zuvor mit den dazugehörigen Subdomänen abgesprochen wurden.
 
 ## Apache Kafka
-Kafka stellt den Message Broker zwischen den einzelnen Microservices dar. Alle Services veröffentlichen dort ihre Daten (Producer) und abonnieren die für sie relevanten Topics, um neue Daten von anderen Services zu erhalten.  Jeder Service sammelt alle Daten, die er für die Bearbeitung von Anfragen benötigt (Consumer), um diese nicht erst bei den anderen Microservices anfragen zu müssen. Für uns ist z.B. wichtig, welche DVPs es gibt und welche TrackerID diesen zugeordnet sind. Sollte eine neue DVP angelegt werden, wird unser Microservice darüber informiert und wir können unsere DVP-Liste um den neuen Eintrag erweitern.
+Kafka stellt den Message Broker zwischen den einzelnen Microservices dar. Alle Services veröffentlichen dort ihre Daten (Producer) und abonnieren die für sie relevanten Topics, um neue Daten von anderen Services zu erhalten.  Jeder Service sammelt die Daten, die er für die Bearbeitung von Anfragen benötigt (Consumer), um diese nicht erst bei den anderen Microservices anfragen zu müssen. Für unsere Subdomäne ist z.B. wichtig, welche DVPs es gibt und welche TrackerID diesen zugeordnet sind. Sollte eine neue DVP angelegt werden, wird unser Microservice darüber informiert und wir können unsere DVP-Liste um den neuen Eintrag erweitern.
 
 ## Implementierung Event-Consumer und -Producer
 
@@ -18,7 +18,7 @@ dependencies {
 ### Consumer
 *1. Consumer Configuration*
 
-Damit Nachrichten konsumiert werden können, müssen zunächst eine ConsumerFactory und eine KafkaListenerContainerFactory konfiguriert werden.
+Damit Nachrichten konsumiert werden können, muss zunächst eine ConsumerFactory und eine KafkaListenerContainerFactory konfiguriert werden.
 
 Die Konfigurationsklasse muss dabei mit der ```@EnableKafka```-Annotation gekennzeichnet werden.
 
@@ -52,7 +52,7 @@ Jeweils eine Bean der ConsumerFactory und der KafkaListenerContainerFactory müs
 
 *2. Consuming Messages*
 
-Der Consumer wird mit der ```@KafkaListener```-Annotation konfiguriert. Dabei wird mit ```topics``` angegeben, von welchen Topic der Consumer die Nachrichten liest.
+Der Consumer wird mit der ```@KafkaListener```-Annotation konfiguriert. Dabei wird mittels ```topics``` angegeben, von welchen Topic der Consumer die Nachrichten liest.
 
 Beispiel: Consumer des DVP-Topics
 ```
@@ -83,7 +83,7 @@ Je nach Event-Typ wird auf die eingegangene Nachricht anders reagiert
 
 *3. Custom Message Converters*
 
-Der Consumer soll nicht nur einen String erhalten, sondern ein benutzerdefiniertes Java-Object.</br> Dazu muss ein entsprechender Deserializer in ConsumerFactory konfiguriert werden.
+Der Consumer soll nicht nur einen String als Message erhalten, sondern ein benutzerdefiniertes Java-Object.</br> Dazu muss ein entsprechender Deserializer in der ConsumerFactory konfiguriert werden.
 
 Beispiel: benutzerdefinierte DVP-Message
 ```
@@ -113,7 +113,7 @@ In der Consumer-Methode (siehe 2. Consuming Messages) wird ein Object dieser Kla
 
 *1. Producer Configuration*
 
-Damit Nachrichten verschickt werden können, muss genau wie vorher bei den Consumern eine Konfigurationsklasse erstellt werden, in welcher sämtliche Konfiguration vorgenommen wird. Hier wird unter anderem definiert, unter welcher URL der Kafka Broker zu erreichen ist.
+Damit Nachrichten verschickt werden können, muss genau wie bei den Consumern eine Konfigurationsklasse erstellt werden, in welcher sämtliche Konfiguration vorgenommen wird. Hier wird unter anderem definiert, unter welcher URL der Kafka Broker zu erreichen ist.
 
 Die Konfigurationsklasse muss dabei mit der ```@Configuration```-Annotation gekennzeichnet werden.
 
@@ -249,4 +249,3 @@ public class KafkaGateway {
     }
 }
 ```
-

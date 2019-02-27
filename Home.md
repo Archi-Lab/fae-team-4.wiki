@@ -55,9 +55,7 @@ Wenn das auf eine oder mehrere DVPs zutrifft, werden Bilder oder Standard-Bilder
 
 ### Technische Sicht
 1. Die MAS drückt den Button in der mobilen Anwendung
-2. Eine Liste aller DVPs, die sich innerhalb der letzten Minute im Umkreis der Anlaufstelle befunden haben, wird zusammengestellt (Potentielle DVPs). Für die potentielle DVPs werden DVP_UVEs (ValueObjects) im UVE angelegt.
-
-Wenn die p-DVP Liste leer ist, bekommt die MAS eine Mitteilung angezeigt, dass sich zurzeit keine DVP in der Nähe der AS aufhält.
+2. Eine Liste aller DVPs, die sich innerhalb der letzten Minute im Umkreis der Anlaufstelle befunden haben, wird zusammengestellt (Potentielle DVPs). Für die potentielle DVPs werden DVP_UVEs (ValueObjects) im UVE angelegt. Wenn die p-DVP Liste leer ist, bekommt die MAS eine Mitteilung angezeigt, dass sich zurzeit keine DVP in der Nähe der AS aufhält.
 3.	Die Bilder der potentiellen DVPs werden anhand der gespeicherten Bild-Urls ausgelesen.
 4. 	Der MAS werden die Bilder der potentiellen DVPs angezeigt. Wurde von einer DVP kein Bild gespeichert, wird ein Standard-Benutzerbild mit Geschlechtserkennung stattdessen verwendet. Die MAS wählt die Bilder (0 bis n) aus, die augenscheinlich die verwirrte DVP darstellen könnte(n)
 5.	Eine Sprachnachricht kann optional von der MAS aufgenommen werden.

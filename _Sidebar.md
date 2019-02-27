@@ -14,7 +14,7 @@
     8. [Christian Fröhlingsdorf](Christian-Fröhlingsdorf-Challenges-in-the-Field-of-Dynamic-UI-Composition-for-Microservices)
     9. [Schlegel & Ionescus &Hammerls](Schlegel-&-Ionescus-&-Hammerls)
 4. [Workshop](Workshop)
-5. [Design Entscheidungen](Decision-Log)
+5. [Decision Log](Decision-Log)
     1. [Bounded Context](Bounded-Context)
     2. [Konzept REST APIs](Konzept-REST-APIs)
     3. [Zustandsdiagramm](Zustandsdiagramm)

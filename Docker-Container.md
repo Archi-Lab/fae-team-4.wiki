@@ -18,13 +18,12 @@ EXPOSE 80
 ADD target/DVP-0.0.1-SNAPSHOT.jar DVP.jar
 ENTRYPOINT ["java", "-jar", "DVP.jar"]
 ```
-Im Folgenden werden die verwendeten Befehle kurz erklärt: <br/>
 **FROM** = Basisimage, in unserem Fall mit Java<br/>
 **EXPOSE** = Port, auf dem der Container kommuniziert. (Intern, Mapping auf einen externen Port in Docker-Compose)<br/>
 **ADD** = Die Jar Datei wird in das Image kopiert.<br/>
 **ENTRYPOINT** = Command um das jar mit java auszuführen.
 
-Im Detail können die Befehler [hier](https://docs.docker.com/engine/reference/builder) eingesehen werden.
+Im Detail können die Befehle [hier](https://docs.docker.com/engine/reference/builder) eingesehen werden.
 
 ## 3. Docker Image erstellen
 Mit dem folgenden Befehl wird das Image erstellt. Der Befehl muss im Verzeichnis des Dockerfiles ausgeführt werden.
@@ -71,7 +70,9 @@ services:
       context: ./uvereignisservice
       dockerfile: Dockerfile
 ```
-
-Die Datei beinhaltet alle drei Services.Im Folgenden werden die verwendeten Befehle kurz erklärt: <br/>
+<br/>
+Die Datei beinhaltet alle drei Services.<br/>
 **ports** = Port Mapping, wie auch beim manuellen Starten<br/>
 **context** = Startverzeichnis der einzelnen Services<br/>
+<br/>
+Nach Umstellung von der H2 Datenbank auf Postgres hat jeder Microservice ein eigenes Docker Compose File erhalten, um den jeweiligen Service und die zugehörige Datenbank (eigener Docker Container, siehe Kapitel Postgres) zu starten.

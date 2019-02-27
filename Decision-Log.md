@@ -1,19 +1,36 @@
 ## 01.02.2019
+### 6. Iteration: Implementierung
+Es wurde ein HAProxy für das Loadbalancing integriert. 
+
+### Überlegung: Umsetzung Danke-Nachricht
+Sind alle DvpUves eines UV-Ereignisses als _gelöst_ markiert, soll der Client über eine generische Nachricht über den neuen Status informiert werden.
+
+Das Senden der Dankenachricht wird über eine Push-Mitteilung wie beispielsweise Firebase Cloud Messaging durchgeführt. Entweder enthält die Nachricht bereits die relevanten Informationen, oder diese informiert den Client darüber, dass neue Informationen zur Verfügung steht und dieser ruft dann aktiv die neuen Daten ab.
+
+### Entscheidung: Speicherung Sprachnachricht
+Um eine gute Usabilty zu gewährleisten, wird die Sprachnachricht lokal auf dem Gerät gespeichert, bis die MAS das UVE absendet. Die Sprachnachricht wird dann in jedem DvpUve gespeichert und im Event mitgesendet, sodass die BP diese anhören kann.
+
+Die Überlegungen zu dieser Entscheidungen können [hier](https://github.com/Archi-Lab/fae-team-4/wiki/Spring-Data-Rest#fachliches-problem---redundanz-sprachnachricht) eingesehen werden.
 
 ## 25.01.2019
 ### 2. Iteration Konzept UI
 Der Vortrag von Christian Fröhlingsdorf hat viele neue Erkenntnisse bzgl. der UI ergeben ([Vortragszusammenfassung einsehen](Christian-Fröhlingsdorf-Challenges-in-the-Field-of-Dynamic-UI-Composition-for-Microservices)).
 <br/> Das Konzept unserer UI bleibt dennoch bestehen.
- <br/><br/>[Hier](Konzept-UI#das-dual-uv-ui) kann das UI-Konzept unserer Subdomäne eingesehen werden.
+ <br/><br/>[Hier](Konzept-UI#das-dual-uv-ui) kann das aktuelle UI-Konzept unserer Subdomäne eingesehen werden.
 
 ## 18.01.2019
 ### 1. Iteration Konzept UI
 Die einzelnen UI-Komponenten wurden anhand von verschiedenen Szenarios herausgestellt.
 <br/>Diese Darstellung ergänzt nun die bereits erstellten Wireframes.    
-<br/>Das UI-Konzept der Subdomäne "Ungewöhnliches Verhalten" kann [hier](Konzept-UI#das-dual-uv-ui) eingesehen werden.
+<br/>Das aktuelle UI-Konzept der Subdomäne "Ungewöhnliches Verhalten" kann [hier](Konzept-UI#das-dual-uv-ui) eingesehen werden.
 
 ### 5. Iteration: Bounded Context
-TBD
+Der Bounded Context wurde überarbeitet ([Version 6](Bounded-Context#version-6)):
+* Value Object "Tracker" wurde hinzugefügt
+
+### 5. Iteration: Implementierung
+IDs werden als UUIDs umgesetzt.
+
 
 ## 11.01.2019
 ### Überlegung: gut strukturierter Monolith vs Mircoservices
@@ -99,42 +116,34 @@ Der Bounded Context wurde überarbeitet ([Version 5](Bounded-Context#version-5))
 ### 2. Iteration: Szenario  
 Aufgrund der Anpassungen am UVEreignis musste das Szenario angepasst werden.
 <br/> Die Speicherung der hilfbedürftigen DVPs in DVP_UVEreignisse wurde hinzugefügt.
-<br/>
+<br/><br/>
 [Hier](https://github.com/Archi-Lab/fae-team-4/wiki#technische-sicht) kann die aktuellste Version des Szenarios eingesehen werden.
 
 ### 3. Iteration: Konzept REST API
 Aufgrund der Anpassungen am UVEreignis musste das Konzept der REST API angepasst werden.
---> TBD
+
+Es ist möglich ein UV-Ereignis zu erstellen, zu bearbeiten und zu löschen. Alle UV-Ereignisse bzw. ein spezielles UV-Ereignis ist abrufbar.
+
+Die zu einem UVE zugehörigen DVPs werden jeweils in einem DvpUve gespeichert. Es ist möglich zu einem UVE ein neues DvpUve hinzuzufügen sowie Bestehende zu löschen. Alle DvpUves eines UVEs bzw. ein spezielles DvpUve eines UVEs ist abrufbar.
 
 [Hier](Konzept-REST-APIs) kann die aktuellste Version des REST API Konzepts eingesehen werden.
 
+Zusätzlich wurde das Zustandsdiagramm überarbeitet ([aktuelles Zustandsdiagramm einsehen](Zustandsdiagramm)).
+
 ### 4. Iteration: Implementierung
-**Änderung an Model "UVEreignis" und Erweiterung um Model "DVP_ UVEreignis":**
+**Änderung Implementierung Models**
+* Model "UVEreignis" wurde an "DVP_UVEreignis" angepasst
+* Erweiterung um Model "DVP_ UVEreignis"
+* Model "DVP" wurde um den Tracker und ein Bild erweitert.
 
-Das Model "UVEreignis" muss angepasst werden. Zusätzlich wird das Model "DVP_ UVEreignis" erstellt. Im folgenden werden die beiden Modelle mit ihren Attributen aufgelistet:
-1. Model "UVEreignis"
-     * Id
-     * Liste DVP_UVEreignis
-     * Sprachnachricht
-     * Zeitstempel
-     * Status (erstellt, abgeschickt, behoben)
-2. Model "DVP_UVEreignis"
-     * DVP
-     * Status (existiert, behoben)
-     * Sprachnachricht
-
-**Änderung an Model "DVP":**
-
-Das DVP-Model erhält zusätzlich die folgenden zwei Attribute:
-* TrackerId
-* BildUrl
+<br/>Die aktuelle Version der Models kann [hier](https://github.com/Archi-Lab/fae-team-4/wiki/Implementierung-Aggregates) eingesehen werden.
 
 **Wechsel der Datenbank: Von H2 zu Postgres**
 <br/>Jeder Microservice wurde um einen Postgres Container erweitert, um von H2 (In-Memory) auf eine persistente Datenbank zu wechseln.
 <br/>Das Vorgehen dabei (aktuellste Version) kann [hier](Postgres-Datenbank) eingesehen werden.
 
 
-**Kafka Implementierung***
+**Kafka Implementierung**
 <br/>Die Umsetzung des Eventings im Code wurde begonnen. Implementiert werden die entsprechenden Comsumer und Producer mithilfe von Apache Kafka.
 <br/>[Hier](Implementierung-eventing) kann die Beschreibung (aktuellste Version) der Implementierung der Event-Schnittstelle eingesehen werden.
 
@@ -144,10 +153,12 @@ Das DVP-Model erhält zusätzlich die folgenden zwei Attribute:
 Die Microservices wurden um je einen Docker-Container erweitert. Das Vorgehen dabei (aktuellste Version) kann [hier](Docker-container) eingesehen werden.
 
 Zusätzlich wurde die Umsetzung der API Konzepte vollendet. [Hier](Spring-data-rest) kann die Beschreibung (aktuellste Version) der Implementierung der REST API eingesehen werden.
+
 ### 2. Iteration: Konzept REST API
-Der Microservice "DVP" benötigt nur die Get-Methode getDVPs (URI: /dvps) mit der Filterung um Latitude, Longitude und Radius. Die GET-Methode getDVP mit Angabe der Id konnte entfernt werden
+Der Microservice "DVP" benötigt nur die Get-Methode getDVPs (URI: /dvps) mit der Filterung um Latitude, Longitude und Radius. Die GET-Methode getDVP mit Angabe der Id konnte entfernt werden.
 
 [Hier](Konzept-REST-APIs) kann die aktuellste Version des REST API Konzepts eingesehen werden.
+
 ### 1. Iteration: Konzept Events
 Die Event-Schnittstelle zwischen unserer Subdomäne und der Subdomäne "Behebung einer Notlage" wurde mit Anwesenheit beider Teams definiert. Dabei ist eine Customer-Supplier-Beziehung mit starker fachlicher Trennung entstanden.
 
@@ -185,21 +196,24 @@ Nach dem Vortrag von Ansgar Brauner hat sich unser Team über UI relevante API G
 
 ## 9.11.2018
 ### Irrtümliche Annahme
-Fälschlicherweise wurde angenommen, dass die Subdomäne "Draußen-Ortung" die Positionen aller DVPs nachhält, sodass diese dort angefragt werden können. Die Subdomäne verschickt jedoch Events, sobald sich die Positionen einer DVP ändert. Das Speichern der Positionsdaten der DVPs muss also von unserer Subdomäne selbst übernommen werden.
+Fälschlicherweise wurde angenommen, dass die Subdomäne "Draußen-Ortung" die Positionen aller DVPs nachhält, sodass diese dort angefragt werden können. Die Subdomäne verschickt jedoch Events, sobald sich die Position einer DVP ändert. Das Speichern der Positionsdaten der DVPs muss also von unserer Subdomäne selbst übernommen werden.
 
 Dieser Erkenntnis ergab Änderungen, die unter anderem in den folgenden Iterationen festgehalten werden.
+
 ### 3. Iteration: Bounded Context
 Der Bounded Context wurde überarbeitet ([Version 4](Bounded-Context#version-4)):
-  - Aggregate zur Speicherung der letzten Positionen aller DVPs hinzugefügt (DVP-Positions-Historie)
-  - Service "Hilfebedürftige DVP herausfinden" aufgrund des neuen Aggregates irrelevant. Daher wurde der Service aus dem Bounded Context entfernt.
+* Aggregate "DVP" zur Speicherung der letzten Positionen aller DVPs hinzugefügt
+* Service "Hilfebedürftige DVP herausfinden" aufgrund des neuen Aggregates irrelevant. Daher wurde der Service aus dem Bounded Context entfernt.
+
 ### 1. Iteration: Konzept REST API
   - Neuen Microservice, der eine Historie der DVP Positionen beinhaltet, in REST Konzept integriert
   - Service "Hilfebedürftige DVP herausfinden" aus API Konzept herausgenommen
-  - Zustandsdiagramm basierend auf einem Szenario erstellt ([Zustandsdiagramm einsehen](Zustandsdiagramm))
+  - Zustandsdiagramm basierend auf einem Szenario erstellt ([aktuelles Zustandsdiagramm einsehen](Zustandsdiagramm))
+
 ### 1. Iteration: Implementierung
 **Implementierung Aggregates:**
 
-Ein neues Projekt für die Positions-Historie der DVPs wurde hinzugefügt. Zudem wurde das Prinzip der expliziten Attribute umgesetzt.
+Der Microservice DVP für die Positions-Historie der DVPs wurde hinzugefügt. Zudem wurde das Prinzip der expliziten Attribute umgesetzt.
 
 [Hier](Implementierung-aggregates) kann die Beschreibung (aktuellste Version) der Implementierung der Aggregates eingesehen werden.
 
@@ -220,7 +234,11 @@ Das gesamte Projekt (Subdomänen-übergreifend) besteht nicht aus einem Monorepo
 
 ## 02.11.2018
 ### 2. Iteration: Bounded Context
-Der Bounded Context wurde überarbeitet ([Version 3](Bounded-Context#version-3))
+Der Bounded Context wurde überarbeitet ([Version 3](Bounded-Context#version-3)):
+* Umbennenung des „Ungewöhnliches Verhalten Event“ in „Ungewöhnliches Verhalten Ereignis" zur Vermeidung von technischen Begriffen
+* Einzeichnung der identifizierten Aggregates in den Bounded Context
+* Service "Hilfsbedürftige DVP herausfinden" hinzugefügt
+
 ### 1. Iteration: Implementierung
 
 Wechsel der Sprache im Code:
@@ -229,7 +247,7 @@ Um keinen Zwiespalt zwischen Ubiquitous Language und dem Code zu haben, erfolgte
 
 ### 0. Iteration Konzept REST API
 
-Die bisher angedachten Geschäftsprozesse wurden skizziert. Die Dokumentation der Entwürfe für "Anlaufstelle", "UV-Ereignis" und "Hilfebedürftige DVP herausfinden" geschah in tabellarischer Form.
+Um die REST APIs zu konzipieren, erfolgte eine Betrachtung der Aggregates und Microservices unserer Subdomäne mit ihren Geschäftsprozessen. Die Dokumentation der REST API geschah in tabellarischer Form.
 
 Im folgenden werden die API Konzepte kurz beschrieben:
 1. Konzept für Service "Anlaufstelle":
@@ -242,7 +260,7 @@ Für das "UV-Ereignis" werden mit der REST API die nötigen CRUD-Operationen zur
 
 Außerdem enthält das UVE eine Liste (Potentielle DVP Liste) mit den potentiell hilfsbedürftigen DVPs. Diese Liste wird durch den MAS gefiltert, indem dieser die Bilder auswählt (0 bis n Bilder), die die hilfsbedürftige Person darstellen könnte. Durch die Filterung wird die Hilfsbeduerftige DVP Liste erstellt. Die Filterung wird von der Rest API abgebildet.
 
-3. Konzept für Service "Hilfbedürftige DVP herausfinden":
+3. Konzept für Service "Hilfsbedürftige DVP herausfinden":
 
 Von der Subdomäne "Draußen-Ortung" bekommt unsere Subdomäne alle DVPs mit ihren dazugehörigen GSP-Daten der letzten x-Minuten. Die Filterung dieser Liste nach den DVPs, die sich in den letzten x Minutem im Umkreis der Anlaufstelle befunden haben (Potentielle DVPs), wird durch die REST API abgebildet.
 
@@ -250,11 +268,17 @@ Von der Subdomäne "Draußen-Ortung" bekommt unsere Subdomäne alle DVPs mit ihr
 
 ## 26.10.2018
 ### 1. Iteration: Bounded Context
-Der Bounded Context wurde überarbeitet ([Version 2](Bounded-Context#version-2))
+Der Bounded Context wurde überarbeitet ([Version 2](Bounded-Context#version-2)):
+* Umbennenung des Events in „Ungewöhnliches Verhalten Event“ und Trennung von Sprachnachricht
+* Identifizierung von zwei Aggregates: „UV-Ereignis“ und „AS“
+* Abbildung der verschiedenen Zustände der DVP Listen
+* Farbgebung zur besseren Unterscheidung von Enities und Value Objects
+
 ### 0. Iteration: Implementierung
 Mit der Implementierung der Mircoservices (Anlaufstelle und UV-Event) wurde begonnen. Auf Basis des Bounded Context wurde eine erste Version des Domain-Layers erstellt. Die Microservices werden in Spring Boot implementiert. Eine Persisitierung der Domänenklassen erfolgt mit JPA Notationen. Implementiert wird in englisch.
 
 [Hier](Implementierung-aggregates) kann die Beschreibung (aktuellste Version) der Implementierung der Aggregates eingesehen werden.
+
 ### 0. Iteration: Szenario    
 Das Szenario, für welches unser Team "Ungewöhnliches Verhalten" zuständig ist, haben wir in einer Schritt-für-Schritt Anleitung schriftlich festgehalten:
 - Die MAS drückt den Button auf ihrer Handy-App

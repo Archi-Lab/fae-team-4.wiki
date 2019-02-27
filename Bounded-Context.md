@@ -1,5 +1,5 @@
 ## Version 6
-In vorherigen Versionen war der Tracker einer DVP, welcher dazu genutzt wird, eine DVP zu orten nicht im Bounded Context enthalten. Aus diesem Grund wurde dieser in Form eines Value Objects zu einer DVP hinzugefügt.
+In vorherigen Versionen war der Tracker einer DVP nicht im Bounded Context enthalten. Dieser wird dazu genutzt, eine DVP zu orten. In Form eines Value Objects wurde der Tracker nun in den Bounded Context aufgenommen.
 
 **Entities:**
 * Anlaufstelle
@@ -19,13 +19,19 @@ In vorherigen Versionen war der Tracker einer DVP, welcher dazu genutzt wird, ei
 
 **Aggregates:** (_root_)
 * _Anlaufstelle (AS)_ mit MAS, AS-Position
-* _UV-Ereignis_ mit Sprachnachricht, Danke-Nachricht, DVP-UVE-Liste, DVP, DVP-Position, DVP-Bild
-* _DVP_ mit Positionsliste
+* _UV-Ereignis_ mit Sprachnachricht, Danke-Nachricht, DVP-UVE-Liste, DVP, DVP-Position, DVP-Bild, Tracker
+* _DVP_ mit Positionsliste und Tracker
 
 ![Context Map](images/ContextMap_200219.png)
 
 ## Version 5
-Bei den vorherigen Versionen wurde angenommen, dass ein UV-Ereignis 1..n DVPs beinhaltet und mitsamt diesen auch verschickt wird, da nicht immer eindeutig bestimmbar ist, welche DVP genau Hilfe benötigt. Schlussendlich soll für jede DVP, welche eventuell Hilfe benötigt, ein gesondertes Ereignis erstellt werden. Diese Ereignis wird "DVP-UVE" genannt und beinhaltet unter anderem die hilfsbedürftige DVP. Jedes UV-Ereignis enthält für jede potenziell hilfsbedürftige DVP ein DVP-UVE. Dieses kann im weiteren Verlauf wieder verworfen werden, wenn sich herausstellen sollte, dass eine DVP doch keine Hilfe benötigt. Infolgedessen wird ein DVP-UVE als Value Object betrachtet. Auch die Subdomäne "Behebung einer Notlage" erhält im Event kein UV-Ereignis, sondern ein DVP-UVE für jede hilfsbedürftige DVP. Zugleich enthält nun das DVP-UVE die benötigte Sprachnachricht, welche schlussendlich von der Subdomäne "Behebung einer Notlage" den Bezugspersonen zugestellt werden soll.
+Bei den vorherigen Versionen wurde angenommen, dass ein UV-Ereignis 1..n DVPs beinhaltet und mitsamt diesen als Event verschickt wird.
+
+Nun soll für jede hilfsbedürftige DVP ein gesondertes Ereignis erstellt werden. Diese Ereignis wird "DVP-UVE" genannt. Das neue Ereignis beinhaltet unter anderem die hilfsbedürftige DVP und die Sprachnachricht.
+
+Jedes UV-Ereignis enthält für jede potenziell hilfsbedürftige DVP ein DVP-UVE. Dieses kann im weiteren Verlauf wieder verworfen werden, wenn sich herausstellen sollte, dass eine DVP doch keine Hilfe benötigt. Infolgedessen wird ein DVP-UVE als Value Object betrachtet.
+
+Dementsprechend erhält die Subdomäne "Behebung einer Notlage" kein UV-Ereignis, sondern ein DVP-UVE für jede hilfsbedürftige DVP.
 
 **Entities:**
 * Anlaufstelle
@@ -50,8 +56,11 @@ Bei den vorherigen Versionen wurde angenommen, dass ein UV-Ereignis 1..n DVPs be
 ![Context Map](images/ContextMap_121218.png)
 
 ## Version 4
-Bei den vorherigen Versionen wurde angenommen, dass die Subdomäne "Draußen-Ortung" die Positionen aller DVPs nachhält und diese dort angefragt werden können. Jedoch verteilt die Subdomäne die Positionen der DVPs in Form von Events. Das bedeutet, dass die "Draußen-Ortung" bei jeder Positionsänderung eines DVPs ein Event feuert.
-Aus diesem Grund musste ein neues Aggregat "DVP" hinzugefügt werden. Aus diesem Aggregat wird ein Service resultieren, welcher die einkommenden Events verarbeitet und für jede DVP eine Positionsliste pflegt. Eine Positionsliste enthält dabei historisierte Positionsangaben einer DVP über einen Zeitraum, welcher einige Minuten umfasst. Historisierte Positionsangaben werden aus dem Grund benötigt, dass sich auffällig verhaltende DVPs wieder von einer Anlaufstelle wegbewegen könnten, bis eine MAS ein UV-Ereignis auslöst. Diese könnten ohne Historisieren nicht korrekt identifiziert werden. Auch die Funktionalität der Filterung anhand von Positionen wurde in diesen neuen Service integriert, sodass der bisher existierende Service "Hilfsbedürftige DVP herausfinden" irrelevant geworden ist.
+Bei den vorherigen Versionen wurde angenommen, dass die Subdomäne "Draußen-Ortung" die Positionen aller DVPs nachhält und diese dort angefragt werden können. Jedoch verteilt die Subdomäne die Positionen der DVPs nur in Form von Events. Das bedeutet, dass die "Draußen-Ortung" bei jeder Positionsänderung eines DVPs ein Event feuert.
+
+Aus diesem Grund musste ein neues Aggregat "DVP" hinzugefügt werden. Aus diesem Aggregat wird ein Service resultieren, welcher die einkommenden Events verarbeitet und für jede DVP eine Positionsliste pflegt. Eine Positionsliste enthält dabei historisierte Positionsangaben einer DVP über einen Zeitraum, welcher einige Minuten umfasst. Historisierte Positionsangaben werden aus dem Grund benötigt, dass sich auffällig verhaltende DVPs wieder von einer Anlaufstelle wegbewegen könnten, bis eine MAS ein UV-Ereignis auslöst. Diese könnten ohne Historisierung nicht korrekt identifiziert werden.
+
+Auch die Funktionalität der Filterung anhand von Positionen wurde in diesen neuen Service integriert, sodass der bisher existierende Service "Hilfsbedürftige DVP herausfinden" irrelevant geworden ist.
 
 **Entities:**
 * Anlaufstelle
@@ -76,11 +85,11 @@ Aus diesem Grund musste ein neues Aggregat "DVP" hinzugefügt werden. Aus diesem
 ![Context Map](images/ContextMap_111218.png)
 
 ## Version 3
-Um technische Begriffe zu vermeiden, wird das UV-Event zum UV-Ereignis umbenannt.
+Um technische Begriffe zu vermeiden, wird das UV-Event umbenannt in UV-Ereignis .
 
 Außerdem wurden die beiden identifizierten Aggregates, welche sich um die Aggregate-Roots „UV-Ereignis“ und „AS“ bilden, in der Abbildung kenntlich gemacht.
 
-Zusätzlich wurde ein Service neu identifiziert. Der Filterprozess, welcher hilfsbedürftige Personen filtert, wird in den Service „Hilfsbedürftige DVP herausfinden“ ausgelagert. Die unterschiedlichen Zustände der DVP-Liste (potentiellen DVPs und hilfsbedürftigen DVPs) wurde in diesem Schritt aus der Abbildung entfernt und werden nun nur noch in Form einer DVP Liste im Zusammenspiel mit dem Service abgebildet. Die Differenzierung der Listen hilft zwar dabei, die fachlichen Vorgänge zu beschreiben, kann kann den Betrachter jedoch verwirren. Daher wird von der Unterscheidung abgesehen.
+Zusätzlich wurde ein Service neu identifiziert. Der Filterprozess, welcher hilfsbedürftige Personen filtert, wird in den Service „Hilfsbedürftige DVP herausfinden“ ausgelagert. Die unterschiedlichen Zustände der DVP-Liste (potentielle DVPs und hilfsbedürftige DVPs) wurde in diesem Schritt aus der Abbildung entfernt und werden nun nur noch in Form einer DVP Liste im Zusammenspiel mit dem Service abgebildet. Die Differenzierung der Listen hilft zwar dabei, die fachlichen Vorgänge zu beschreiben, kann kann den Betrachter jedoch verwirren. Daher wird von der Unterscheidung abgesehen.
 
 **Entities:**
 * Anlaufstelle
@@ -107,10 +116,11 @@ Zusätzlich wurde ein Service neu identifiziert. Der Filterprozess, welcher hilf
 ## Version 2
 Das Event wurde von der Sprachnachricht getrennt und in „Ungewöhnliches Verhalten Event“ (UV-Event) umbenannt. Diese Trennung wurde dadurch begründet, dass beispielsweise Logging-Services zwar UV-Events, aber nicht unbedingt Sprachnachrichten loggen wollen.
 
-Außerdem wurden zwei Aggregate identifiziert, welche sich um die Aggregate-Roots „UV-Ereignis“ und „AS“ bilden.
+Außerdem wurden zwei Aggregates identifiziert, welche sich um die Aggregate-Roots „UV-Ereignis“ und „AS“ bilden.
+
 Zudem erhält auch die Anlaufstelle eine Position. Diese unterscheidet sich von der DVP Position zum Beispiel dadurch, dass diese keinen Zeitpunkt enthält.
 
-Zusätzlich stellt die Abbildung nun auch die verschiedenen Zustände der DVP-Liste dar. Neben der DVP Liste ist nun auch die potentiellen DVP und hilfsbedürftigen DVP Liste abgebildet. Dadurch wird der fachliche Vorgang, welcher dafür verantwortlich ist, hilfsbedürftige demenziell Veränderte zu identifizieren, besser zu verdeutlichen. Bevor ein UV-Event erzeugt werden kann, wird zuerst eine Liste aller DVPs angefordert. Diese Liste wird unter Berücksichtigung der letzten Positionen der DVPs weiter eingeschränkt. Alle DVPs, die sich in der letzten Minute in der Nähe der Anlaufstelle befunden haben, werden als potentiell hilfsbedürftige DVPs eingestuft. Nun wird für jeden dieser DVPs ein Bild von der Subdomäne „DVP“ angefordert, sodass der Mitarbeiter an der Anlaufstelle diejenige Person auswählen kann, welche ein merkwürdig Verhalten aufweist. Je nach Auswahl zählen diese DVPs als hilfsbedürftig und werden in ein UV-Event integriert.
+Zusätzlich stellt die Abbildung nun auch die verschiedenen Zustände der DVP-Liste dar. Neben der DVP Liste ist nun auch die potentielle und hilfsbedürftige DVP Liste abgebildet. Dadurch wird der fachliche Vorgang, welcher dafür verantwortlich ist, hilfsbedürftige demenziell Veränderte zu identifizieren, besser verdeutlicht. Bevor ein UV-Event erzeugt werden kann, wird zuerst eine Liste aller DVPs angefordert. Diese Liste wird unter Berücksichtigung der letzten Positionen der DVPs weiter eingeschränkt. Alle DVPs, die sich in der letzten Minute in der Nähe der Anlaufstelle befunden haben, werden als potentiell hilfsbedürftige DVPs eingestuft. Nun wird für jeden dieser DVPs ein Bild von der Subdomäne „DVP“ angefordert, sodass der Mitarbeiter an der Anlaufstelle diejenige Person auswählen kann, welche ein merkwürdig Verhalten aufweist. Je nach Auswahl zählen diese DVPs als hilfsbedürftig und werden in ein UV-Event integriert.
 
 Schließlich ist über eine Farbgebung erkennbar, welches Geschäftsobjekt als Entity oder als Value Object dient. Da sämtliche Geschäftsobjekte, bis auf das UV-Event, die AS und MAS, nur zur Generierung des UV-Events genutzt werden, werden diese von der Subdomäne „Ungewöhnliches Verhalten“ als Value Objects gesehen.
 

@@ -6,22 +6,23 @@
 
 _abonnierende Subdomäne:_ <br/> Behebung einer Notlage
 
-_Zeitpunkt des Auftretens:_ <br/> Sobald ein MAS ein Ereignis meldet (optional Bilder ausgewählt und eine Sprachnachricht aufgenommen hat), wird das Event versendet. Es wird dabei ein Event pro potentieller DVP erstellt.
+_Zeitpunkt des Auftretens:_ <br/> Sobald ein MAS ein Ereignis meldet (Bilder ausgewählt und optional eine Sprachnachricht aufgenommen hat), wird das Event versendet. Es wird dabei ein Event pro potentieller DVP erstellt.
 
 _Payload:_ <br/>
 
 | Name | Typ  | Beschreibung |
 |---|---|---|
-| UVEventId | int | ID des UV-Ereignisses |
-| DVP | DVP  | potentielle DVP, die sich ungewöhnlich verhält |
-| GPS | GPS | [GPS-Koordinaten](#gps-koordinaten) unter welchen das Ereignis gemeldet wurde (AS GPS) |
+| dvPerson | [dvPerson](#dvPerson) | hilfsbedürftige DVP mit GPS-Koordinaten, unter welchen das Ereignis gemeldet wurde (AS GPS)|
+| sprachnachricht | [sprachnachricht](#sprachnachricht) | Pfad zur aufgenommenen Sprachnachricht|
+| status | string | Status des DvpUves|
+| dvpUveId | string | Id des DvpUves|
 
 Beispiel:
 ```json
 {
    "payload":{
       "dvPerson":{
-         "dvpId":5,
+         "dvpId":"d7351d9a-9965-4335-a324-77aaf0a8af41",
          "bild":{
             "bild":"DVP1ImageURL.png"
          },
@@ -58,20 +59,51 @@ _Subdomäne:_ <br/> Behebung einer Notlage
 
 _Zeitpunkt des Auftretens:_ <br/> Sobald sich der Status der Notlage verändert (Notlage wird bearbeitet, Notlage wurde behoben etc.), wird dieses Event versendet.
 
-_Auswirkung auf Subdomäne UV:_ <br/> Wurde die Notlage behoben, wir dem MAS der AS mittels einer generischen Danke-Nachricht mitgeteilt, dass die Notlage behoben ist. Zudem wird der Zustand des UV-Ereignisses auf "geschlossen" gesetzt.
+_Auswirkung auf Subdomäne UV:_ <br/> Wurde die Notlage behoben, wird der MAS der AS mittels einer generischen Danke-Nachricht mitgeteilt, dass die Notlage behoben ist. Zudem wird der Zustand des UV-Ereignisses auf "geschlossen" gesetzt.
 
 _Payload:_ <br/>
 
 | Name | Typ  | Beschreibung |
 |---|---|---|
 | notlageId | int | ID der Notlage (Fremde Subdomäne) |
-| dvp | DVP | Informationen über DVP (id etc.) |
+| dvp | [DVP](#dvp) | Informationen über DVP (id etc.) |
 | status | String  | Status der Notlage (IN_BEARBEITUNG, BEHOBEN etc.) |
 | origin | String | Name der ursprünglichen Subdomäne |
-| *idOrigin* | String | Enthält ID des UV-Ereignisses |
+| idOrigin | String | Enthält ID des UV-Ereignisses |
 | geloest | boolean | Notlage behoben |
 | bestaetigt | boolean | Notlage bestätigt |
 | offen | boolean | Notlage offen |
+| extraData | [extraData](#extradata) | extra Daten |
+| notlageBestaetigung | [notlageBestaetigung](#notlage-bestätigung) | Bestätigung der Notlage |
+| notlageLoesung | [notlageLoesung](#notlage-lösung) | Lösung der Notlage |
+
+Beispiel: (entnommen aus [Notlage Event Dokumentation](https://github.com/Archi-Lab/fae-team-3/wiki/events_main))
+```json
+{
+  "payload":{
+    "notlageId":1,  
+    "dvp":{
+      "dvpID":1442
+    },  
+    "status":"IN_BEARBEITUNG",   
+    "idOrigin":"4",  
+    "geloest":false,  
+    "bestaetigt":false,  
+    "extraData": {
+      "data":"zusatz Info"
+    },  
+    "offen":true,  
+    "notlageBestaetigung":{
+      "istBestaetigt":false,
+      "notlageBestaetigungid":null
+    },  
+    "notlageLoesung":{
+      "istGeloest":false,
+      "notlageLoesungid":null
+    }  
+  }
+}
+```
 
 ### Event "Tracker"
 
@@ -90,9 +122,27 @@ _Payload:_ <br/>
 
 | Name | Typ  | Beschreibung |
 |---|---|---|
-| GPS | GPS | [GPS-Koordinaten](#gps-koordinaten) der DVP |
-| dvpId | int | ID der zugehörigen DVP  |
+| currentPosition | [GPS](#gps-koordinaten) | GPS-Koordinaten der DVP |
+| trackerId | string | ID des dazugehörigen Trackers  |
 
+Beispiel:
+```json
+{
+  "payload":{
+      "trackerId":"1df2d81d-c7d0-3981-9049-45af8f76fb6a",
+      "currentPosition":{
+          "longitude":6.95576,
+          "latitude":50.94522,
+          "altitude":0.0
+        }
+    },
+    "id":"9ebdc9b8-20a9-469e-be92-e92819e4e004",
+    "time":"2019-02-25T19:40:05.978Z",
+    "type":"tracker-tracked",
+    "version":0,
+    "key":"1df2d81d-c7d0-3981-9049-45af8f76fb6a"
+}
+```
 
 
 ### Event "DVP"
@@ -107,28 +157,90 @@ Event-Typ "dvp-created": Eine neue dementiell veränderte Person wurde hinzugef�
 Event-Typ "dvp-updated": Die Daten einer dementiell veränderten Person haben sich geändert. <br/>
 Event-Typ "dvp-deleted": Eine dementiell veränderte Person wurde entfernt. <br/>
 
-_Auswirkung auf Subdomäne UV:_
+_Auswirkung auf Subdomäne UV:_<br/>
 Event-Typ "dvp-created": Die neue dementiell veränderte Person wird mit ihren Daten hinzugefügt. <br/>
-Event-Typ "dvp-updated": Beziehen sich die Datenänderung auf die Tracker-Id oder die BildUrl wird die in der Subdomäne UV vorgehaltene DVP Instanz dementsprechend angepasst. <br/>
+Event-Typ "dvp-updated": Beziehen sich die Datenänderung auf die Tracker-Id oder die , wird die in der Subdomäne UV vorgehaltene DVP Instanz dementsprechend angepasst. <br/>
 Event-Typ "dvp-deleted": Die in der Subdomäne UV vorgehaltene DVP Instanz wird gelöscht.  <br/>
 
 _Payload:_ <br/>
 
 | Name | Typ  | Beschreibung |
 |---|---|---|
-| vorname | vorname | Vorname der DVP |
-| nachname | nachname | Nachname der DVP |
-| alter | alter | Alter der DVP |
+| vorname | [vorname](#vorname) | Vorname der DVP |
+| nachname | [nachname](#nachname) | Nachname der DVP |
+| alter | [alter](#alter) | Alter der DVP |
 | geschlecht | string | Geschlecht der DVP |
 | id | string | ID der DVP |
 | version | int | Version |
-| einwilligung | einwilligung | Einwilligung der DVP |
-| bild | bild | Bild der DVP |
-| tracker | tracker | Tracker der DVP |
+| einwilligung | [einwilligung](#einwilligung) | Einwilligung der DVP |
+| bild | [bild](#bild) | Pfad zum Bild der DVP |
+| tracker | [tracker](#tracker) | Tracker der DVP |
 | aggregateName | string | Name des Aggregates |
+
+Beispiel (entnommen aus [DVP Event Dokumentation](https://github.com/Archi-Lab/fae-team-2-dementiell-veraenderte-person/wiki/Events)):
+```json
+  {
+    "payload": {
+      "vorname": {
+        "vorname": "Karla"
+      },
+      "nachname": {
+        "nachname": "Kolumna"
+      },
+      "alter": {
+        "alter": 65
+      },
+      "geschlecht": "F",
+      "id": "d7351d9a-9965-4335-a324-77aaf0a8af41",
+      "version": 0,
+      "einwilligung": {
+        "text": "Brauchte ich nie!"
+      },
+      "bild": {
+        "pfad": "Pfad"
+      },
+      "tracker": {
+        "key": "1df2d81d-c7d0-3981-9049-45af8f76fb6a"
+      },
+      "aggregateName": "dvp"
+    },
+    "id": "f2a1be6e-abd3-4b15-9aed-1ec246076272",
+    "time": "2019-01-08T19:33:27.133209Z",
+    "type": "dvp-created",
+    "version": 0,
+    "key": "d7351d9a-9965-4335-a324-77aaf0a8af41"
+  }
+```
 
 
 ### Datenmodelle
+
+#### DVPerson
+
+| Name | Typ | Beschreibung |
+| --- | --- | --- |
+| dvpID | string | Id der DVP |
+| bild | [bild](#bild) | Bild der DVP |
+| position | [position](#position) | Position der DVP |
+
+#### Position
+
+| Name | Typ | Beschreibung |
+| --- | --- | --- |
+| latitude | double | Längengrad der GPS-Koordinaten |
+| longitude | double | Breitengrad der GPS-Koordinaten |
+
+#### Bild
+
+| Name | Typ | Beschreibung |
+| --- | --- | --- |
+| bild | string | Pfad zum Bild der DVP |
+
+#### Sprachnachricht
+
+| Name | Typ | Beschreibung |
+| --- | --- | --- |
+| sprachnachricht | string | Pfad zur Sprachnachricht |
 
 #### GPS Koordinaten
 
@@ -136,6 +248,33 @@ _Payload:_ <br/>
 | --- | --- | --- |
 | latitude | double | Längengrad der GPS-Koordinaten |
 | longitude | double | Breitengrad der GPS-Koordinaten |
+| altitude | double | Höhe der GPS-Koordinaten |
+
+#### DVP
+
+| Name | Typ | Beschreibung |
+| --- | --- | --- |
+| dvpId | int | Id der DVP |
+
+#### ExtraData
+
+| Name | Typ | Beschreibung |
+| --- | --- | --- |
+| data | string | zusätzliche Informationen |
+
+#### Notlage-Bestätigung
+
+| Name | Typ | Beschreibung |
+| --- | --- | --- |
+| istBestaetigt | boolean | Notlage bestätigt |
+| notlageBestaetigungid | string | Id der Bestätigung der Notlage |
+
+#### Notlage-Lösung
+
+| Name | Typ | Beschreibung |
+| --- | --- | --- |
+| istGeloest | boolean | Notlage gelöst |
+| notlageLoesungid | string | Id der Lösung der Notlage |
 
 #### Vorname
 
@@ -160,12 +299,6 @@ _Payload:_ <br/>
 | Name | Typ | Beschreibung |
 | --- | --- | --- |
 | text | string | Einwilligungstext der DVP |
-
-#### Bild
-
-| Name | Typ | Beschreibung |
-| --- | --- | --- |
-| pfad | string | Pfad zum Bild der DVP |
 
 #### Tracker
 
