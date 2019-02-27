@@ -13,9 +13,13 @@ Die restlichen Informationen über die DVP erhält der Service über Events von 
 DVPs in einem Radius (in km) um eine bestimmte Position (Latitude, Longitude) können abgefragt werden.
 
 ### Models:
-* Aufenthaltsort (@Entity)
 * DVP (@Entity)
+* Bild (@Embeddable)
+* Aufenthaltsort (@Entity)
 * Position (@Embeddable)
+  * Latitude (@Embeddable)
+  * Longitude (@Embeddable)
+  * Altitude (@Embeddable)
 
 ### Repositories:
 * AufenthaltsorteRepository (@Repository): erbt von CrudRepository<Aufenthaltsort, Long>
@@ -26,11 +30,20 @@ DVPs in einem Radius (in km) um eine bestimmte Position (Latitude, Longitude) k�
 Der Micorserice Anlaufstellen bietet die Möglichkeit Anlaufstellen mit ihren Mitarbeitern zu pflegen.
 
 ### Models:
-* Adresse (@Embeddable)
 * Anlaufstelle (@Entity)
+  * AnlaufstellenName (@Embeddable)
 * Mitarbeiter (@Entity)
-* Position (@Embeddable)
-* Postleitzahl (@Embeddable)
+  * Vorname (@Embeddable)
+  * Nachname (@Embeddable)
+* Adresse (@Embeddable)
+  * Hausnummer (@Embeddable)
+  * Straße (@Embeddable)
+  * Postleitzahl (@Embeddable)
+  * Stadt (@Embeddable)
+  * Position (@Embeddable)
+    * Latitude (@Embeddable)
+    * Longitude (@Embeddable)
+ 
 
 ### Repositories:
 * AnlaufstelleRepository (@Repository): erbt von CrudRepository<Anlaufstelle, Long>
@@ -40,13 +53,17 @@ Der Micorserice Anlaufstellen bietet die Möglichkeit Anlaufstellen mit ihren Mi
 Der Micorserice erlaubt es Mitarbeitern von Anlaufstellen ungewöhnliches Verhalten von demenziell Veränderten zu melden. Per Event wird die Subdomäne "Behebung einer Notlage" über das ungewöhnliche Verhalten informiert. Diese sind dann dafür zuständig, die Notlage zu beheben, indem die Bezugsperson der DVP über das ungewöhnliche Verhalten benachrichtigt wird.
 
 ### Models:
-* Dankenachricht (@Embeddable)
-* DVPerson (@Embeddable)
-* DvpUve (@Embeddable)
-* Position (@Embeddable)
-* Sprachnachricht (@Embeddable)
-* Status (Enum)
 * UVEreignis (@Entity)
+* DvpUve (@Embeddable)
+* Status (Enum)
+* Dankenachricht (@Embeddable)
+* Sprachnachricht (@Embeddable)
+* DVPerson (@Embeddable)
+* Bild (@Embeddable)
+* Position (@Embeddable)
+  * Latitude (@Embeddable)
+  * Longitude (@Embeddable)
+
 
 ### Repositories:
 * UVEreignisRepository (@Repository): erbt von CrudRepository<UVEreignis, Long>
