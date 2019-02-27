@@ -74,3 +74,6 @@ services:
 Die Datei beinhaltet alle drei Services.Im Folgenden werden die verwendeten Befehle kurz erklärt: <br/>
 **ports** = Port Mapping, wie auch beim manuellen Starten<br/>
 **context** = Startverzeichnis der einzelnen Services<br/>
+<br/>
+Nach Umstellung von der H2 Datenbank auf Postgres hat jeder Microservice ein eigenes Docker Compose File erhalten, um den jeweiligen Serivce und die zugeörige Datenbank (eigener Docker Container, siehe Kapitel Postgres) zu starten.
+
