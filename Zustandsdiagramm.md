@@ -8,7 +8,7 @@ Das Diagramm zeigt den Status des UV-Ereignisses in den verschiedenen Phasen an,
 | Alle DVP-UVEs sind erledigt | UVE erledigt | Das UVE lauscht auf den Empfang des Status für die verknüpften DVP-UVEs. Sofern alle erledigt sind, ist das UVE abgeschlossen. |
 | DN zustellen | **ENDE** | Ist das UVE abgeschlossen, wird die DN an die AS zugestellt. Der Verlauf des UVE ist damit beendet. |
 
-![Zustandsdiagramm](images/zustandsdiagramm.svg?)
+![Zustandsdiagramm](images/zustandsdiagramm.svg)
 
 ## Zustandsdiagramm (REST)
 | Aktion | CRUD-Operation | URI | Beschreibung |
